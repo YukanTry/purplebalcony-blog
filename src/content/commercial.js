@@ -1,11 +1,15 @@
-// Commercial articles ("Del inmueble a la inversión" package): the real-estate activity itself, at
-// /es/inversion-inmobiliaria/<slug>. Spanish only, verbatim from the team-approved text (no Tontin event yet).
+// Commercial articles ("Del inmueble a la inversión" package): the real-estate activity itself. Spanish is the
+// team-approved original (no Tontin event yet); `pt` and `en` are translations with their own slug and folder.
 // Same publication gate as the guides: `legal: 'pending'` = noindex, out of the sitemap, 404 in production.
 // Links to other pages use the guide number (n) or the article id ('C01', 'C02'), shown only while live.
 
 const LINKS = [
   { href: 'https://www.purplebalcony.com/', label: 'Conocer nuestro modelo inmobiliario' },
   { href: 'https://blog.purplebalcony.com/', label: 'Explorar las guías de inversión' },
+];
+const EN_LINKS = [
+  { href: 'https://www.purplebalcony.com/', label: 'Discover our real estate model' },
+  { href: 'https://blog.purplebalcony.com/en', label: 'Explore the investment guides' },
 ];
 const PT_LINKS = [
   { href: 'https://www.purplebalcony.com/', label: 'Conhecer o nosso modelo imobiliário' },
@@ -156,6 +160,73 @@ export const COMMERCIAL_ARTICLES = [
       },
       sources: [],
     },
+    en: {
+      slug: 'real-estate-opportunities-portugal',
+      title: 'The art of spotting real estate opportunities',
+      description: 'Find out where a real estate opportunity in Portugal begins and how Purple Balcony turns properties with potential into investment projects.',
+      h1: 'Great opportunities start before the renovation',
+      intro: [
+        'An old home, a layout that can be improved or a property in a neighbourhood with residential appeal. Where others see a property in need of work, there is the chance to develop a new real estate project.',
+        'At Purple Balcony we are property developers. Our activity starts with buying properties that we then renovate and sell on the Portuguese market.',
+      ],
+      sections: [
+        {
+          h: 'The value of knowing the area',
+          p: [
+            'Location is one of the key elements of a real estate operation. Services, transport links, the urban setting and the features of the housing market all shape the potential of a home.',
+            'From Barreiro, we have been running our real estate activity since 2019, in an area connected to Lisbon and with its own residential identity.',
+            'Knowing the area helps us better understand the potential to transform and sell each property.',
+          ],
+          figure: {
+            src: '/assets/p1.webp',
+            width: 1280,
+            height: 720,
+            alt: 'Aerial view of the Alburrica windmills in Barreiro, on the Tagus estuary.',
+            caption: 'Barreiro, on the south bank of the Tagus.',
+          },
+        },
+        {
+          h: 'Looking beyond what is already there',
+          p: [
+            'A home does not have to keep its original look for ever.',
+            'A more practical layout, better light or updated installations can considerably change the experience of the people who live there.',
+            'The economic interest of a renovation lies in the relationship between the purchase price, the cost of the transformation and the value the market may place on the finished property.',
+          ],
+          guideCta: { n: 'C02', label: 'The potential of transforming a home' },
+          cycle: {
+            title: 'Long before it becomes an investment',
+            stages: [
+              ['Location', 'Understanding the area and the features of the housing market.'],
+              ['Transformation potential', 'Identifying ways to improve a home.'],
+              ['Real estate activity', 'Linking purchase, renovation and sale.'],
+            ],
+            cta: { href: 'https://www.purplebalcony.com/investors', label: 'Discover our real estate opportunities' },
+          },
+        },
+        {
+          h: 'Taking part from the start',
+          p: [
+            'At Purple Balcony we invest our own capital in the projects we develop and give investors the chance to join through a profit-sharing agreement (associação em participação).',
+            'Each opportunity has its own economic features, expected duration and participation terms.',
+            'Most of our projects let you take part from €1,000.',
+          ],
+          guideCta: { n: 8, label: 'See how to take part in our projects' },
+        },
+      ],
+      faqs: [],
+      closing: {
+        h: 'Discover where your next investment begins',
+        p: 'Explore our real estate opportunities and get to know the properties that make up our activity in Portugal.',
+        links: [{ href: 'https://www.purplebalcony.com/investors', label: 'Discover our real estate projects' }, ...EN_LINKS],
+        guideLinks: [
+          { n: 18, label: 'From purchase price to sale value' },
+          { n: 13, label: 'How we manage each real estate project' },
+          { n: 20, label: 'New real estate opportunities for your company' },
+        ],
+        note: 'Investment is subject to the terms of each project. Capital and results are not guaranteed.',
+      },
+      sources: [],
+    },
   },
   {
     id: 'C02',
@@ -292,10 +363,74 @@ export const COMMERCIAL_ARTICLES = [
       },
       sources: [],
     },
+    en: {
+      slug: 'real-estate-renovation-investment',
+      title: 'A new life for properties',
+      description: 'Find out how Purple Balcony transforms homes in Portugal through real estate renovation projects and how you can take part in these operations.',
+      h1: 'From an old home to a new beginning',
+      intro: [
+        'Transforming a property is much more than renovating its walls. It means rethinking its spaces, recovering its potential and adapting it to the needs of people looking for a home.',
+        'At Purple Balcony we develop real estate projects that cover that whole process: from purchase to renovation and sale.',
+        'A real estate activity you can take part in too.',
+      ],
+      showcase: {
+        title: 'A new life for every space',
+        images: [
+          { src: '/assets/guias/apartamento-portugues-antes-rehabilitacion-ilustracion.webp', alt: 'Illustration of the interior of a Portuguese apartment before renovation.', caption: 'Before · A space waiting to be transformed' },
+          { src: '/assets/guias/apartamento-portugues-despues-rehabilitacion-ilustracion.webp', alt: 'Illustration of the same apartment after renovation.', caption: 'After · A new way of living in it' },
+        ],
+        imageNote: 'Visual representation only.',
+        disclaimer: 'Sequence generated with artificial intelligence to illustrate the concept of real estate renovation. It does not show an actual Purple Balcony project.',
+        cta: { href: 'https://www.purplebalcony.com/investors', label: 'Discover our projects' },
+      },
+      sections: [
+        {
+          h: 'A new way of living in the same space',
+          p: [
+            'Renovation makes it possible to rethink how a home works.',
+            'An open-plan kitchen, better-used spaces, contemporary finishes or new installations are examples of how a renovation can change the way a property is seen and used.',
+            'Each property offers different possibilities. The aim is to create a home that finds its place in the housing market.',
+          ],
+        },
+        {
+          h: 'Transformation as an economic activity',
+          p: [
+            'The value of a renovation is not limited to how it looks.',
+            'The purchase cost, the investment needed to carry out the works and the sale price are all part of the same economic operation.',
+            'The developer’s job is to manage that path, from the first decisions to the sale of the property.',
+            'The result will depend on the actual costs, how the project is carried out and market conditions.',
+          ],
+          guideCta: { n: 18, label: 'How a project’s result is worked out' },
+        },
+        {
+          h: 'An investment taking shape',
+          p: [
+            'As an investor, you can share economically in the projects developed by Purple Balcony without personally taking on the management of the renovation.',
+            'During the works, our monthly reports show how each project is progressing, what work is under way and what comes next.',
+            'We manage the real estate activity and also invest our own capital.',
+          ],
+          guideCta: { n: 7, label: 'See how we follow the progress of each project' },
+        },
+      ],
+      faqs: [],
+      closing: {
+        h: 'Discover the potential of transformation',
+        p: 'Every property has a story and new possibilities.',
+        p2: 'Get to know Purple Balcony’s projects and find out how to take part in our real estate activity in Portugal.',
+        links: [{ href: 'https://www.purplebalcony.com/investors', label: 'Explore the investment opportunities' }, ...EN_LINKS],
+        guideLinks: [
+          { n: 'C01', label: 'How we identify real estate opportunities' },
+          { n: 8, label: 'Taking part in a real estate operation' },
+          { n: 13, label: 'How we manage each real estate project' },
+        ],
+        note: 'The progress of each project and its economic result depend on the terms of the operation. The capital invested is not guaranteed.',
+      },
+      sources: [],
+    },
   },
 ];
 
-// Each language has its own folder; Spanish keeps its slug at the top level, Portuguese in `article.pt.slug`.
+// Each language has its own folder; Spanish keeps its slug at the top level, other languages in `article[locale].slug`.
 export const COMMERCIAL_FOLDER = { es: '/inversion-inmobiliaria', pt: '/investimento-imobiliario', en: '/real-estate-investment' };
 const slugOf = (article, locale) => (locale === 'es' ? article.slug : article[locale]?.slug);
 export const commercialPath = (article, locale = 'es') => `${COMMERCIAL_FOLDER[locale]}/${slugOf(article, locale)}`;
