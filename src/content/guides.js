@@ -805,6 +805,187 @@ export const GUIDES = [
       ],
     },
   },
+  {
+    n: 12,
+    // Editorial slug (the cluster plan had salida-anticipada; never published). The search intent lives in the
+    // description and the FAQs.
+    slug: 'horizonte-inversion-inmobiliaria',
+    event: 88950,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: 'El valor del tiempo en una inversión inmobiliaria',
+      // 161 characters, approved expressly as written.
+      description: 'Conoce cuánto tiempo permanece comprometido tu capital en Purple Balcony, cómo elegir el horizonte de tu inversión y qué condiciones de salida prevé el contrato.',
+      h1: 'De la compra a la venta: una inversión con su propio ritmo',
+      intro: [
+        'Invertir con Purple Balcony significa participar en una operación inmobiliaria que tiene su propio horizonte temporal, desde la adquisición del inmueble hasta su venta y liquidación.',
+        'Nuestros contratos se celebran por un plazo determinado y no ofrecen una retirada anticipada ordinaria del capital. Por eso, la duración prevista es una de las condiciones que puedes valorar antes de elegir un proyecto.',
+        'Imagina que encuentras una vivienda con potencial de transformación. Adquirirla, rehabilitarla y comercializarla requiere tiempo, y esas etapas son las que dan contenido a la inversión.',
+        'Nosotros nos encargamos de desarrollar la operación mientras tú participas en su resultado económico mediante un contrato de asociación en participación.',
+        'Conocer el recorrido del proyecto te permite entender por qué la aportación permanece vinculada a la actividad inmobiliaria hasta su liquidación y distinguir ese momento del calendario inicialmente previsto.',
+      ],
+      sections: [
+        {
+          h: 'Tu capital participa en un ciclo inmobiliario completo',
+          p: [
+            'En Purple Balcony desarrollamos proyectos de compra, rehabilitación y venta de inmuebles. Antes de participar, puedes consultar la duración prevista y las condiciones de cada oportunidad.',
+            'Una vez realizada tu aportación, no tienes que dirigir la obra ni gestionar personalmente la venta de la vivienda.',
+            'Durante la rehabilitación, los informes mensuales permiten conocer los avances del proyecto.',
+            'Cuando se vende el inmueble, cerramos las cuentas de la operación y calculamos la liquidación correspondiente a tu participación.',
+            'El plazo estimado sirve para entender el horizonte de la inversión, pero no equivale a una fecha garantizada de pago. Tanto la duración efectiva como el resultado económico pueden variar respecto de lo previsto.',
+          ],
+          cycle: {
+            title: 'De una oportunidad inmobiliaria a una vivienda transformada',
+            stages: [
+              ['Adquisición', 'Identificación y compra del inmueble.'],
+              ['Rehabilitación', 'Transformación del inmueble y seguimiento del proyecto.'],
+              ['Comercialización y venta', 'Presentación de la vivienda rehabilitada al mercado.'],
+              ['Liquidación', 'Cierre de cuentas y distribución del resultado contractual.'],
+            ],
+            claim: 'Tú participas en el proyecto. Nosotros gestionamos la transformación.',
+            cta: { href: 'https://www.purplebalcony.com/investors', label: 'Descubrir las oportunidades' },
+            notice: 'La duración y el resultado dependen de cada operación. El capital invertido no está garantizado.',
+          },
+        },
+        {
+          h: 'Elige un horizonte temporal que encaje con tus planes',
+          p: [
+            'La duración de un proyecto es una característica que puedes comparar al explorar nuestras oportunidades inmobiliarias.',
+            'Si dos operaciones presentan horizontes distintos, conocer sus calendarios permite comprender cómo se distribuiría en el tiempo el compromiso de capital. Participar en proyectos con distintas duraciones no garantiza que las liquidaciones se produzcan en las fechas previstas.',
+            'En la planificación de una inversión de este tipo, conviene considerar la posibilidad de que la operación necesite algunos meses adicionales.',
+            'Los fondos reservados para emergencias o gastos con fecha comprometida requieren una disponibilidad que este modelo no ofrece.',
+            'Purple Balcony no contempla una retirada anticipada ordinaria ni ofrece un mecanismo habitual para vender tu posición a otro inversor.',
+          ],
+          // Shown only while guide 8 is live in this environment.
+          guideCta: { n: 8, label: 'Conoce cómo participar en nuestros proyectos' },
+        },
+        {
+          h: 'Qué prevé el contrato cuando cambian las circunstancias',
+          p: [
+            'El artículo 30.1 del Decreto-Lei 231/81, de 28 de julio, permite la resolución unilateral anticipada de contratos de plazo determinado por justa causa.',
+            'Si esta deriva de una conducta dolosa o culposa de una parte, el artículo 30.2 prevé la indemnización por los perjuicios causados por la extinción. No equivale a un derecho ordinario de retirada.',
+            'El artículo 28 contempla reglas específicas en caso de fallecimiento. Con carácter general, los herederos pueden declarar la extinción dentro de los 90 días siguientes, salvo estipulación contractual distinta, acuerdo aplicable o régimen especial previsto en la ley.',
+            'El capital no está garantizado: puedes perder parte o la totalidad de la aportación.',
+            'No es un depósito bancario ni está cubierto por el Fondo de Garantía de Depósitos portugués. Según el encuadre comunicado por Purple Balcony, tampoco se enmarca en el crowdfunding regulado por el Reglamento (UE) 2020/1503.',
+          ],
+        },
+      ],
+      faqs: [
+        ['¿Puedo salir de mi inversión antes de que termine el proyecto?', 'Purple Balcony no contempla una retirada anticipada ordinaria. La ley prevé la resolución unilateral por justa causa en determinadas circunstancias, que deben valorarse conforme al contrato y a la legislación aplicable.'],
+        ['¿Puedo vender mi posición a otro inversor?', 'Nuestro modelo no ofrece un mecanismo ordinario de cesión o reventa de la posición. Cualquier supuesto excepcional debe examinarse conforme a las cláusulas contractuales y a la legislación aplicable.'],
+        ['¿Y si necesito disponer del dinero antes de la liquidación?', 'El capital permanece comprometido hasta la liquidación conforme al contrato. La necesidad personal de disponer de dinero no genera por sí sola un derecho de retirada anticipada.'],
+        ['¿Cuándo se liquida mi inversión inmobiliaria?', 'Después de la venta del inmueble y del cierre de cuentas del proyecto. El importe depende del resultado y del contrato, por lo que la recuperación íntegra del capital no está garantizada.'],
+        ['¿Qué sucede con mi participación en caso de fallecimiento?', 'El artículo 28 del Decreto-Lei 231/81 contempla, como regla general, la posibilidad de que los herederos declaren la extinción dentro de los 90 días siguientes al fallecimiento. Deben comprobarse las condiciones del contrato y las excepciones legales. Ese plazo no constituye una fecha de pago garantizada.'],
+        ['¿Puedo participar en proyectos con diferentes duraciones?', 'Puedes consultar y comparar los horizontes temporales de las oportunidades disponibles. Cada operación tiene sus condiciones y su calendario puede variar, por lo que no se garantiza la disponibilidad del dinero en una fecha concreta.'],
+      ],
+      closing: {
+        h: 'Encuentra tu próxima oportunidad inmobiliaria',
+        p: 'Explora las oportunidades inmobiliarias de Purple Balcony y conoce el recorrido previsto de cada proyecto.',
+        p2: 'Puedes consultar su duración, las condiciones de participación y el contrato antes de aportar capital. Así podrás comprender cómo se desarrolla la operación inmobiliaria y valorar su horizonte temporal junto con sus posibles resultados y riesgos.',
+        links: [
+          { href: 'https://www.purplebalcony.com/investors', label: 'Consultar las oportunidades de inversión' },
+          { href: 'https://www.purplebalcony.com/', label: 'Conocer nuestro modelo de inversión' },
+          { href: 'https://app.purplebalcony.com/', label: 'Acceder al área del inversor' },
+        ],
+        // Shown only while guide 7 is live in this environment.
+        guideLinks: [{ n: 7, label: 'Descubre cómo seguimos la evolución de cada rehabilitación' }],
+      },
+      sourcesTitle: 'Fuentes jurídicas e institucionales',
+      sources: [
+        { label: 'Decreto-Lei 231/81, de 28 de julio, Diário da República de Portugal', detail: 'Artículo 27: causas de extinción de la asociación en participación. Artículo 28: reglas aplicables en caso de fallecimiento. Artículo 30.1: resolución unilateral anticipada por justa causa. Artículo 30.2: indemnización cuando la causa de extinción deriva de una conducta dolosa o culposa.' },
+        { label: 'Reglamento (UE) 2020/1503', detail: 'Referencia del aviso legal común del clúster.' },
+        { label: 'Purple Balcony', detail: 'Información institucional, oportunidades de inversión y aplicación.' },
+      ],
+    },
+  },
+  {
+    n: 13,
+    // Editorial slug (the cluster plan had riesgos-y-como-los-gestionamos; never published). The search intent
+    // ("riesgos") lives in the description and the first FAQ.
+    slug: 'gestion-proyectos-inmobiliarios',
+    event: 88951,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: 'El oficio inmobiliario detrás de cada inversión',
+      description: 'Descubre cómo Purple Balcony gestiona sus proyectos inmobiliarios en Portugal, qué riesgos implica la asociación en participación y cómo se informa al inversor.',
+      h1: 'El trabajo que convierte un inmueble en una oportunidad',
+      intro: [
+        'En Purple Balcony desarrollamos proyectos de compra, rehabilitación y venta de inmuebles, en los que también participamos con capital propio.',
+        'Cada operación conlleva riesgos relacionados con la ejecución de la obra, las condiciones del mercado, la disponibilidad del capital y la situación de la propia promotora.',
+        'Nuestro conocimiento de la zona, el seguimiento de la rehabilitación y la rendición de cuentas forman parte de la manera en que gestionamos e informamos sobre los proyectos.',
+        'Detrás de una vivienda rehabilitada hay decisiones que empiezan mucho antes de que llegue al mercado. Adquirir el inmueble, coordinar su transformación y comercializarlo son tareas que asumimos como promotora.',
+        'Tú puedes participar en el resultado económico de esa actividad mediante un contrato de asociación en participación. Conocer el trabajo que hay detrás de cada oportunidad permite entender tanto su potencial como las circunstancias que pueden afectar a su resultado.',
+      ],
+      sections: [
+        {
+          h: 'Conocer el lugar donde empieza cada proyecto',
+          p: [
+            'Nuestra actividad se desarrolla en la Margem Sul, la orilla sur del Tajo, donde trabajamos desde 2019.',
+            'La experiencia en una zona concreta permite conocer el entorno en el que se adquieren, rehabilitan y comercializan los inmuebles.',
+            'No se trata únicamente de transformar una vivienda, sino de entender el mercado al que se dirige una vez terminada.',
+            'La evolución de ese mercado sigue siendo uno de los factores que condicionan el resultado de la operación.',
+            'Por ejemplo, una vivienda rehabilitada puede necesitar más tiempo para encontrar comprador o venderse por un importe inferior al previsto.',
+            'El conocimiento local aporta contexto a la gestión inmobiliaria, pero no permite garantizar el precio ni el momento de la venta.',
+          ],
+        },
+        {
+          h: 'Una rehabilitación que puedes seguir mientras toma forma',
+          p: [
+            'Cuando un inmueble entra en rehabilitación, el presupuesto y el calendario pueden verse afectados por dificultades que surjan durante los trabajos.',
+            'En Purple Balcony gestionamos la ejecución de la obra y mantenemos informado al inversor sobre su evolución.',
+            'El día 1 de cada mes, durante la rehabilitación, enviamos un informe por correo electrónico y lo dejamos disponible en el área del inversor.',
+            'Incluye un resumen, los próximos pasos, los desafíos del periodo y un mensaje del gestor del proyecto.',
+            'Si surge una dificultad, ese seguimiento permite conocerla y entender cómo evoluciona la operación.',
+            'Los informes complementan la obligación de información del asociante prevista en el artículo 26 del Decreto-Lei 231/81, de 28 de julio. No evitan por sí mismos los sobrecostes o retrasos.',
+          ],
+        },
+        {
+          h: 'Compartimos la actividad inmobiliaria y rendimos cuentas',
+          p: [
+            'Aportamos capital propio a cada proyecto que desarrollamos. Nuestra participación económica está vinculada a la operación, aunque las condiciones de la promotora y del asociado pueden ser distintas.',
+            'También existe el riesgo de que Purple Balcony tenga dificultades para cumplir sus obligaciones.',
+            'Antes de invertir, puedes consultar la duración prevista y las condiciones contractuales.',
+            'El modelo no ofrece una retirada anticipada ordinaria: el capital permanece comprometido hasta la liquidación conforme al contrato.',
+            'Tras la venta cerramos las cuentas, cuya rendición regula el artículo 31 del Decreto-Lei 231/81.',
+            'El capital no está garantizado y puedes perder parte o la totalidad de tu aportación.',
+            'No es un depósito bancario ni está cubierto por el Fondo de Garantía de Depósitos portugués. Según el encuadre comunicado por Purple Balcony, tampoco se enmarca en el crowdfunding regulado por el Reglamento (UE) 2020/1503.',
+          ],
+          // Reusable institutional block (src/content/pillars.js), before the FAQs.
+          pillars: true,
+        },
+      ],
+      faqs: [
+        ['¿Qué riesgos tiene invertir con Purple Balcony?', 'Los principales están relacionados con los retrasos y sobrecostes de obra, el precio y el plazo de venta, la falta de liquidez anticipada y la capacidad de Purple Balcony para cumplir sus obligaciones. El resultado depende de la operación y el contrato.'],
+        ['¿Cuál es el peor escenario para mi aportación?', 'Puedes perder la totalidad del capital aportado. El artículo 25.4 del Decreto-Lei 231/81 establece como regla general ese límite de pérdidas, aunque la ley admite excepciones contractuales, incluida la responsabilidad ilimitada cuya prueba exige constancia escrita. Debes revisar el contrato.'],
+        ['¿Purple Balcony también arriesga su propio capital?', 'Sí. Invertimos capital propio en cada proyecto que desarrollamos. Esto no significa que las condiciones económicas de todas las partes sean idénticas ni constituye una garantía para el inversor.'],
+        ['¿Cómo conozco las dificultades de la rehabilitación?', 'Durante la obra recibes un informe el día 1 de cada mes. El apartado de desafíos comunica las dificultades del periodo, junto con los avances y los próximos pasos.'],
+        ['¿Qué aporta repartir el capital entre varios proyectos?', 'Participar en varias operaciones puede reducir la concentración en un único inmueble. Sin embargo, no elimina los riesgos compartidos por los proyectos, como los del mercado o los de la propia promotora, ni proporciona liquidez inmediata.'],
+        ['¿Qué información puedo revisar antes de invertir?', 'Puedes consultar las características de cada oportunidad, la duración prevista y las condiciones del contrato. La disponibilidad futura del capital y el riesgo de pérdida son aspectos que forman parte de esa revisión.'],
+      ],
+      closing: {
+        h: 'Descubre el potencial de nuestros próximos proyectos',
+        p: 'Cada proyecto inmobiliario comienza con una oportunidad de transformación. Descubre los inmuebles que desarrollamos en Purple Balcony, conoce sus condiciones y el trabajo que realizamos como promotora.',
+        p2: 'Entender cómo se genera el resultado, cómo participamos y cómo informamos sobre la operación permite valorar una oportunidad inmobiliaria con una visión más completa.',
+        links: [
+          { href: 'https://www.purplebalcony.com/investors', label: 'Descubrir las oportunidades de inversión' },
+          { href: 'https://www.purplebalcony.com/', label: 'Conocer nuestro modelo inmobiliario' },
+          { href: 'https://blog.purplebalcony.com/', label: 'Explorar el blog de Purple Balcony' },
+        ],
+        // Shown only while guide 8 is live in this environment.
+        guideLinks: [{ n: 8, label: 'Conoce cómo participar en nuestros proyectos' }],
+      },
+      sourcesTitle: 'Fuentes jurídicas e institucionales',
+      sources: [
+        { label: 'Decreto-Lei 231/81, de 28 de julio, Diário da República de Portugal', detail: 'Artículo 21: asociación en participación. Artículo 23.2: prueba escrita de determinadas cláusulas sobre pérdidas y responsabilidad. Artículo 25.4: límite general de participación en las pérdidas. Artículo 26: obligaciones del asociante. Artículo 31: rendición de cuentas.' },
+        { label: 'Reglamento (UE) 2020/1503', detail: 'Referencia del aviso legal común del clúster.' },
+        { label: 'Purple Balcony', detail: 'Información institucional, oportunidades de inversión y blog.' },
+      ],
+    },
+  },
 ];
 
 // The folder each language uses for the cluster (only Spanish exists today).

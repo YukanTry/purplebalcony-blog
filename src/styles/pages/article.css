@@ -168,3 +168,21 @@
 .transformacao-cta{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .transformacao-cta p{flex:1 1 280px;font-size:16px}
 @media (max-width:720px){.transformacao-grid{grid-template-columns:1fr}.transformacao-cta .btn{flex:1 1 100%}}
+
+/* Guia 12: ciclo imobiliário · Guia 13: os quatro pilares (bloco institucional reutilizável) */
+.ciclo,.pilares{margin:28px 0 8px;padding:20px;border-radius:var(--r-lg);background:#fff;box-shadow:0 0 0 1px var(--border)}
+.ciclo-titulo,.pilares-titulo{font:700 clamp(20px,2vw,24px)/1.25 var(--serif);color:var(--ink)}
+.pilares-sub{margin-top:6px;color:var(--muted);font-size:16px}
+.texto .ciclo ol{list-style:none;counter-reset:etapa;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.texto .ciclo li{counter-increment:etapa;padding:44px 12px 12px;background:var(--purple-pale);border-radius:var(--r-md);display:grid;align-content:start;gap:4px;font-size:14.5px;line-height:1.4}
+.texto .ciclo li::before{content:counter(etapa);top:12px;left:12px;width:24px;height:24px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font:700 12px/1 var(--sans)}
+.ciclo strong,.pilares strong{color:var(--ink)}
+.ciclo-cta{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.ciclo-cta p{flex:1 1 260px;font-size:16px}
+.ciclo-aviso,.pilares-aviso{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.texto .pilares ul{margin:16px 0 18px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.texto .pilares li{padding:16px;background:var(--purple-pale);border-radius:var(--r-md);display:grid;align-content:start;gap:6px;font-size:15px;line-height:1.45}
+.texto .pilares li::before{display:none}
+.pilares li a{font-weight:600;font-size:14.5px}
+@media (max-width:860px){.texto .ciclo ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.texto .ciclo ol,.texto .pilares ul{grid-template-columns:1fr}.ciclo-cta .btn{flex:1 1 100%}}

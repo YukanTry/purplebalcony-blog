@@ -1,6 +1,9 @@
 import { ArticleBodyFrame } from '@/components/articles/ArticleBodyFrame';
 import { DocChecklist } from '@/components/guides/DocChecklist';
 import { RenovationShowcase } from '@/components/guides/RenovationShowcase';
+import { PropertyCycle } from '@/components/guides/PropertyCycle';
+import { InvestmentModelPillars } from '@/components/guides/InvestmentModelPillars';
+import { INVESTMENT_MODEL_PILLARS } from '@/content/pillars';
 import { TrackedLink } from '@/components/guides/TrackedLink';
 import { LiquidationCalculator } from '@/components/tools/LiquidationCalculator';
 import { LiquidationExample } from '@/components/tools/LiquidationExample';
@@ -93,6 +96,14 @@ export const GuideBody = ({ locale, shared, t, n, path, toolHref, guideHref = ()
             </p>
           )}
           {s.steps && <ol className="fases">{s.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
+          {s.cycle && <PropertyCycle data={s.cycle} context={context} />}
+          {s.pillars && (
+            <InvestmentModelPillars
+              content={INVESTMENT_MODEL_PILLARS[locale]}
+              links={Object.fromEntries(INVESTMENT_MODEL_PILLARS[locale].pillars.filter((p) => p.guide).map((p) => [p.guide, guideHref(p.guide)]))}
+              context={context}
+            />
+          )}
         </section>
       ))}
 

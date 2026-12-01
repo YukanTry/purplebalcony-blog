@@ -1,26 +1,13 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { track } from '@/lib/track';
+import { useTrackView } from '@/hooks/useTrackView';
 
 // Before/after visual (guide 11). The disclaimers are part of the visible content, under each image and under
 // the whole component, never only in alt text. Reports one view when it scrolls into sight, and the CTA click.
 export const RenovationShowcase = ({ data, context }) => {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      track('renovation_visual_component_view', context);
-      io.disconnect();
-    }, { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
+  const ref = useTrackView('renovation_visual_component_view', context);
   return (
     <section className="transformacao" aria-labelledby="transformacao-titulo" ref={ref}>
       <p className="transformacao-titulo" id="transformacao-titulo">{data.title}</p>
