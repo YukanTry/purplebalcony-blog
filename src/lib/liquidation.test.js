@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateIllustrativeLiquidation as calc, convertResult, illustrativeDeclaration, parseAmount } from './liquidation.js';
+import { calculateIllustrativeLiquidation as calc, convertResult, illustrativeDeclaration, illustrativeTaxScenarios, parseAmount } from './liquidation.js';
 
 // Mandatory cases from the Comodín 01 brief (simplified model, not historical or expected results). Cents.
 const CASES = [
@@ -42,6 +42,20 @@ test('guide 16 declaration scenarios match the brief', async () => {
   assert.equal(scenarios[0].id, 'aggregation-standard');
   assert.equal(form.incomeCode, 'E10');
   assert.doesNotMatch(form.payerTaxId, /\d/);
+});
+
+// Guide 17: 280 / 346 / 173 € of tax, +66 / −107 € against the withholding, 720 / 654 / 827 € after tax. Cents.
+test('guide 17 tax scenarios match the brief', async () => {
+  const { GUIDES } = await import('../content/guides.js');
+  const data = GUIDES.find((g) => g.n === 17).es.sections.find((s) => s.taxComparison).taxComparison;
+  assert.equal(data.marginalRatePct, 34.6);
+  const got = illustrativeTaxScenarios(data).map((r) => [r.base, r.tax, r.difference, r.net, r.withheld]);
+  assert.deepEqual(got, [
+    [100000, 28000, 0, 72000, 28000],
+    [100000, 34600, 6600, 65400, 28000],
+    [50000, 17300, -10700, 82700, 28000],
+  ]);
+  assert.ok(data.scenarios.find((s) => s.inclusionPct === 50).conditional);
 });
 
 test('euros and percent give the same result', () => {

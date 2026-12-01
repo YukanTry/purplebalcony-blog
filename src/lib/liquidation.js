@@ -60,6 +60,20 @@ export const illustrativeDeclaration = ({ capital, grossIncome, inclusionPct }) 
   return { ...r, declared: Math.round((Math.max(r.gross, 0) * inclusionPct) / 100), withheld: r.tax };
 };
 
+// Guide 17: the same gross income under three isolated treatments: final 28 % withholding, englobamento of the full
+// income, and englobamento with the art. 40-A inclusion. Only the guide's simplified example (one marginal rate for
+// the whole extra base, everything else unchanged): never a tax return, never a refund. Amounts in cents.
+export const illustrativeTaxScenarios = ({ grossIncome, marginalRatePct, scenarios }) => {
+  const gross = toCents(grossIncome);
+  const withheld = Math.round((gross * ILLUSTRATIVE_TAX_RATE_PCT) / 100);
+  return scenarios.map((s) => {
+    const base = Math.round((gross * s.inclusionPct) / 100);
+    const ratePct = s.finalWithholding ? ILLUSTRATIVE_TAX_RATE_PCT : marginalRatePct;
+    const tax = Math.round((base * ratePct) / 100);
+    return { ...s, gross, base, ratePct, tax, withheld, difference: tax - withheld, net: gross - tax };
+  });
+};
+
 // Unit switch keeping the same economic result: euros ⇄ percent of capital.
 export const convertResult = ({ capital, result, from, to }) => {
   if (from === to || !isNumber(capital) || capital <= 0 || !isNumber(result)) return result;

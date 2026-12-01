@@ -235,5 +235,21 @@
 .decl-form dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .decl-nota{margin-top:12px;font-size:15px}
 .decl-oficial{margin-top:12px;font-size:14px;color:var(--ink)}
+.escenarios-datos{margin-top:12px;font-size:15px}
+.texto .escenarios-barras{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
+.texto .escenarios-barras li{padding:0}
+.texto .escenarios-barras li::before{display:none}
+.escenarios-fila{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.escenarios-fila span{display:grid}
+.escenarios-fila small{font-size:14px;color:var(--muted)}
+.escenarios-fila b{font:800 20px var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
+.escenarios-barras i{display:block;height:14px;margin-top:6px;border-radius:99px;background:#c9c3d6}
+.escenarios-barras li:nth-child(2) i{background:#a9a2b8}
+.escenarios-barras .is-cond i{background:var(--purple)}
+.escenarios-barras .is-cond b{color:var(--purple)}
+.escenarios-barras p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.tramos-sub{margin-top:4px;font-size:14px;color:var(--muted)}
+.tramos .tabela{margin-top:12px}
+.tramos tr.is-destaque th,.tramos tr.is-destaque td{background:var(--purple-pale);font-weight:700}
 .fontes-nota{font-size:15px;color:var(--muted)}
 @media (max-width:560px){.desglose-top{grid-template-columns:1fr}.desglose .btn{width:100%}}

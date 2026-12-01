@@ -2,6 +2,11 @@
 // editorially in Tontin, verbatim. `legal: 'approved'` only after the lawyer/accountant and Pedro sign it off:
 // until then a guide stays out of production, the sitemap and the blog index (see isGuideLive).
 
+import { IRS_PT_MAINLAND_2026 as IRS_2026 } from './irs.js';
+
+// Marginal rate of the guide 17 example: one of the 2026 brackets, taken from the central table.
+const EXAMPLE_MARGINAL_RATE_PCT = IRS_2026.marginalRates[5][1];
+
 
 const CTA = [
   { href: 'https://www.purplebalcony.com/investors', label: 'Consultar las oportunidades de inversión' },
@@ -1071,6 +1076,7 @@ export const GUIDES = [
           { n: 8, label: 'Descubre cómo participar en nuestros proyectos' },
           { n: 15, label: 'Cómo funciona la retención del IRS' },
           { n: 16, label: 'Tu inversión en la declaración anual' },
+          { n: 17, label: 'Retención definitiva o englobamento' },
         ],
         toolLink: 'Explora un ejemplo de liquidación inmobiliaria',
       },
@@ -1173,6 +1179,7 @@ export const GUIDES = [
         guideLinks: [
           { n: 14, label: 'Descubre cómo tributan los rendimientos de tu inversión' },
           { n: 16, label: 'Cómo declarar los rendimientos inmobiliarios' },
+          { n: 17, label: 'El englobamento de los rendimientos' },
         ],
         toolLink: 'Explora un ejemplo de liquidación inmobiliaria',
       },
@@ -1306,6 +1313,7 @@ export const GUIDES = [
         // Shown only while each guide / the calculator is live in this environment (guide 19 does not exist yet).
         guideLinks: [
           { n: 14, label: 'Descubre cómo tributan los rendimientos inmobiliarios' },
+          { n: 17, label: 'Cómo funciona el artículo 40-A' },
           { n: 19, label: 'Conoce la documentación fiscal de tu inversión' },
         ],
         toolLink: 'Explora un ejemplo de liquidación inmobiliaria',
@@ -1316,6 +1324,127 @@ export const GUIDES = [
         { label: 'Modelo 3 del IRS, Anexo E, Portal das Finanças', detail: 'Cuadros 4A y 4B, opción por el englobamento (campos 01 y 02), código E10, identificación de la entidad pagadora y del titular, rendimientos y retenciones en la fuente.' },
         { label: 'Portaria 104/2026/1, de 5 de marzo, Diário da República', detail: 'Artículo 1.2.a: el modelo del Anexo E se mantiene en vigor y sus instrucciones se actualizan para la campaña.' },
         { label: 'Código del IRS portugués, Portal das Finanças', detail: 'Artículo 5.2.l: categoría E. Artículo 22.5: alcance del englobamento. Artículo 40-A, apartados 1 a 3: inclusión del 50 % del rendimiento elegible. Artículo 58: dispensa de presentación de la declaración. Artículo 71: tasa liberatoria (71.1.a), opción por el englobamento (71.9) y retención como pago a cuenta (71.10). Artículo 119.3: emisión del documento acreditativo a solicitud expresa.' },
+        { label: 'Purple Balcony', detail: 'Información institucional, oportunidades de inversión, aplicación y blog.' },
+      ],
+    },
+  },
+  {
+    n: 17,
+    slug: 'acumular-con-otros-ingresos',
+    event: 88955,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: 'Una inversión, distintas formas de tributar',
+      description: 'Descubre cuándo puede convenir el englobamento en el IRS portugués, cómo funciona el artículo 40-A y qué implica integrar los demás rendimientos de capital.',
+      h1: 'El rendimiento de tu inversión dentro de tus cuentas anuales',
+      intro: [
+        'El englobamento permite integrar los rendimientos de una inversión inmobiliaria en el cálculo general del IRS portugués, en lugar de mantener la retención definitiva del 28 %.',
+        'En determinadas circunstancias, el artículo 40-A permite computar únicamente el 50 % del rendimiento elegible. La conveniencia de esta opción depende del conjunto de tus ingresos y de las condiciones fiscales aplicables.',
+        'En Purple Balcony desarrollamos operaciones de adquisición, rehabilitación y venta de inmuebles. Cuando una operación genera un rendimiento para el asociado, conocer su tratamiento fiscal permite comprender mejor el resultado económico de la participación.',
+        'Esta guía se centra en personas físicas residentes fiscales en Portugal continental que invierten fuera de su actividad empresarial o profesional.',
+        'Veremos cómo se relacionan la retención, los tipos progresivos del IRS y la posible inclusión parcial del rendimiento, cuya aplicación concreta a Purple Balcony debe confirmarse.',
+      ],
+      sections: [
+        {
+          h: 'Dos maneras de integrar la fiscalidad en tu inversión',
+          p: [
+            'En el régimen general del artículo 71 del Código del IRS, los rendimientos de capital comprendidos en esta norma están sujetos a una retención liberatoria del 28 %.',
+            'Si mantienes ese régimen, la retención tiene carácter definitivo para el rendimiento en cuestión. Si optas por el englobamento conforme a los apartados 9 y 10, el impuesto retenido pasa a ser un pago a cuenta.',
+            'El rendimiento declarable se integra entonces en el cálculo progresivo del IRS.',
+            'Según el artículo 68, en su redacción de noviembre de 2026, los tipos marginales generales van del 12,2 % al 48 %.',
+            'El artículo 68-A prevé además tipos adicionales de solidaridad para determinados niveles de renta. El tipo marginal no es el tipo medio que grava todos tus ingresos.',
+          ],
+          // Reusable table from src/content/irs.js; the 34,6 % bracket is the one the example below uses.
+          brackets: {
+            irs: IRS_2026,
+            highlightPct: EXAMPLE_MARGINAL_RATE_PCT,
+            title: 'Tipos marginales generales del IRS portugués',
+            caption: 'Tipos marginales generales del IRS, ejercicio 2026',
+            note: 'Los tipos marginales se aplican progresivamente al rendimiento sujeto a tributación, no directamente sobre la totalidad del salario bruto. La tabla no incluye los tipos adicionales de solidaridad ni las particularidades de otros regímenes fiscales.',
+            solidarityIntro: 'Tipos adicionales de solidaridad (artículo 68-A), en los supuestos previstos legalmente:',
+            source: 'Código del IRS, artículos 68 y 68-A, Portal das Finanças',
+          },
+          // Shown only while guide 15 is live in this environment.
+          guideCta: { n: 15, label: 'Descubre cómo se calcula la retención del IRS' },
+        },
+        {
+          h: 'El artículo 40-A: cuando solo se integra una parte del rendimiento',
+          p: [
+            'El artículo 40-A.3 contempla computar el 50 % de los rendimientos elegibles de la asociación en participación cuando se opta por englobar.',
+            'Exige, entre otras condiciones, una entidad con sede o dirección efectiva en Portugal, sujeta y no exenta de IRC, un beneficiario residente y rendimientos distribuidos efectivamente tributados.',
+            'Debemos confirmar su aplicación a Purple Balcony.',
+            'Imagina un rendimiento bruto de 1.000 €, con 280 € retenidos.',
+            'Si toda la base adicional tributa al tipo marginal del 34,6 %, vigente para uno de los tramos de 2026, integrar el rendimiento íntegro supondría 346 € de impuesto adicional teórico.',
+            'Si procede integrar únicamente 500 €, serían 173 €.',
+            'Frente a los 280 € retenidos, las diferencias ilustrativas serían 66 € adicionales o 107 € favorables, respectivamente.',
+            'El ejemplo mantiene constantes los demás factores fiscales y no representa una liquidación real ni garantiza una devolución.',
+          ],
+          // Figures from src/lib/liquidation.js (illustrativeTaxScenarios); the rate from the 2026 table.
+          taxComparison: {
+            label: 'Ejemplo ilustrativo',
+            title: 'Una inversión, distintas perspectivas fiscales',
+            grossIncome: 1000,
+            marginalRatePct: EXAMPLE_MARGINAL_RATE_PCT,
+            scenarios: [
+              { id: 'final-withholding', label: 'Retención definitiva', column: 'Retención definitiva', inclusionPct: 100, finalWithholding: true, description: 'El rendimiento queda sujeto a la tributación liberatoria aplicable, sin integrarse mediante el englobamento.' },
+              { id: 'standard-aggregation', label: 'Englobamento ordinario', column: 'Englobamento ordinario', inclusionPct: 100, description: 'El rendimiento íntegro se incorpora al cálculo general del IRS bajo las hipótesis simplificadas del ejemplo.' },
+              { id: 'conditional-article-40a', label: 'Englobamento con artículo 40-A', column: 'Con artículo 40-A*', inclusionPct: IRS_2026.article40A.inclusionPct, conditional: true, description: 'Si se cumplen todos los requisitos legales, únicamente el 50 % del rendimiento elegible se integra en el cálculo progresivo del IRS. La aplicación concreta de este tratamiento a Purple Balcony está pendiente de validación profesional.' },
+            ],
+            highlight: {
+              text: 'Diferencia teórica favorable respecto a la retención definitiva',
+              note: 'Si se cumplen todos los requisitos legales y se mantienen constantes los demás factores fiscales del ejemplo.',
+            },
+            disclaimer: 'Ejemplo hipotético con un tipo marginal del 34,6 % y sin cambios en deducciones u otros ingresos. No constituye una simulación completa del IRS ni garantiza una devolución. La aplicación del artículo 40-A a Purple Balcony está pendiente de validación.',
+            capitalNotice: 'Los rendimientos de las inversiones y la recuperación del capital no están garantizados.',
+            tableNote: '*Supuesto condicionado al cumplimiento del artículo 40-A. Comparación aislada, no liquidación completa del IRS.',
+            cta: { href: 'https://www.purplebalcony.com/investors', label: 'Descubrir las oportunidades de inversión' },
+          },
+        },
+        {
+          h: 'La perspectiva que aporta el conjunto de tus ingresos',
+          p: [
+            'La decisión de englobar no se toma únicamente a partir del rendimiento de un proyecto.',
+            'El artículo 22.5 del Código del IRS establece que la opción abarca la totalidad de los rendimientos de la misma categoría en el alcance previsto legalmente.',
+            'Por eso también importan los intereses de depósitos, los dividendos y otros rendimientos de capital que deban integrarse.',
+            'La progresividad, las deducciones, la situación familiar y los demás ingresos pueden modificar el resultado final.',
+            'Antes de presentar el Modelo 3, compara con tu profesional fiscal la declaración completa con y sin englobamento, utilizando las opciones de simulación del Portal das Finanças cuando estén disponibles.',
+            'Si optas por englobar los rendimientos descritos, consulta nuestra guía del Anexo E para identificar los datos declarables.',
+          ],
+          // Shown only while guide 16 is live in this environment.
+          guideCta: { n: 16, label: 'Conoce cómo trasladar tus rendimientos al Anexo E' },
+        },
+      ],
+      faqs: [
+        ['¿El englobamento siempre permite pagar menos IRS?', 'No. Depende de la inclusión fiscal aplicable al rendimiento, los tipos progresivos y el efecto de integrar los demás rendimientos de capital. La comparación debe hacerse sobre la declaración completa.'],
+        ['¿El artículo 40-A significa que solo pago la mitad de los impuestos?', 'No. Si se cumplen sus requisitos, se integra el 50 % del rendimiento elegible en el cálculo del IRS. El impuesto definitivo depende del conjunto de la situación fiscal.'],
+        ['¿Purple Balcony cumple los requisitos del artículo 40-A?', 'La norma contempla los rendimientos de la asociación en participación, pero su aplicación concreta exige verificar las condiciones de la entidad y la tributación efectiva de los rendimientos distribuidos. Esta comprobación está pendiente.'],
+        ['¿Puedo recuperar parte de los 280 € retenidos en el ejemplo?', 'Al optar por el englobamento, la retención pasa a ser un pago a cuenta. Si la liquidación anual resulta favorable, puede existir una devolución, pero los 107 € del ejemplo son una diferencia teórica y no un reembolso garantizado.'],
+        ['¿Puedo englobar solo el rendimiento de un proyecto de Purple Balcony?', 'La opción abarca los rendimientos de la misma categoría dentro del alcance previsto en el artículo 22.5. Deben considerarse también los demás rendimientos de capital que correspondan.'],
+        ['¿Cómo puedo comprobar qué opción fiscal encaja con mi situación?', 'Reúne tu documentación de rendimientos y retenciones, revisa las instrucciones del Anexo E y compara ambos tratamientos en la declaración completa con tu profesional fiscal.'],
+      ],
+      closing: {
+        h: 'Descubre todas las dimensiones de una oportunidad inmobiliaria',
+        p: 'Cada oportunidad inmobiliaria tiene sus propias condiciones económicas.',
+        p2: 'En Purple Balcony puedes conocer los proyectos que desarrollamos y el funcionamiento de su liquidación antes de participar. Explora nuestras guías fiscales para entender la retención, la declaración anual y los documentos que necesitas revisar con tu profesional fiscal.',
+        links: [
+          { href: 'https://www.purplebalcony.com/investors', label: 'Descubrir las oportunidades de inversión' },
+          { href: 'https://www.purplebalcony.com/', label: 'Conocer nuestro modelo inmobiliario' },
+          { href: 'https://blog.purplebalcony.com/', label: 'Explorar las guías de inversión' },
+        ],
+        // Shown only while each guide / the calculator is live in this environment (guide 19 does not exist yet).
+        guideLinks: [
+          { n: 14, label: 'Conoce cómo tributan los rendimientos de tu inversión' },
+          { n: 19, label: 'La documentación de tus rendimientos y retenciones' },
+        ],
+        toolLink: 'Explora un ejemplo de liquidación inmobiliaria',
+      },
+      sourcesTitle: 'Fuentes fiscales y oficiales',
+      sourcesNote: 'Normativa consultada el 1 de diciembre de 2026. Tipos del ejercicio 2026 para Portugal continental, pendientes de revisión profesional.',
+      sources: [
+        { label: 'Código del IRS portugués, Portal das Finanças', detail: 'Artículo 22.5: alcance del englobamento. Artículo 40-A, apartados 1 a 3: inclusión del 50 % del rendimiento elegible. Artículo 68: tipos generales progresivos del ejercicio 2026, con la modificación del Decreto-Lei 212/2026, de 4 de noviembre. Artículo 68-A: tipos adicionales de solidaridad. Artículo 71: tasa liberatoria del 28 % (71.1.a), opción por el englobamento (71.9) y retención como pago a cuenta (71.10). Artículo 119: documentación de rendimientos y retenciones.' },
+        { label: 'Modelo 3 del IRS, Anexo E, Portal das Finanças', detail: 'Declaración de los rendimientos cuando se opta por el englobamento.' },
         { label: 'Purple Balcony', detail: 'Información institucional, oportunidades de inversión, aplicación y blog.' },
       ],
     },

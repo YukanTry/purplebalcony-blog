@@ -4,6 +4,8 @@ import { RenovationShowcase } from '@/components/guides/RenovationShowcase';
 import { PropertyCycle } from '@/components/guides/PropertyCycle';
 import { SettlementBreakdown } from '@/components/guides/SettlementBreakdown';
 import { TaxDeclarationIllustration } from '@/components/guides/TaxDeclarationIllustration';
+import { TaxScenarioComparison } from '@/components/guides/TaxScenarioComparison';
+import { IncomeTaxBrackets } from '@/components/guides/IncomeTaxBrackets';
 import { InvestmentModelPillars } from '@/components/guides/InvestmentModelPillars';
 import { INVESTMENT_MODEL_PILLARS } from '@/content/pillars';
 import { TrackedLink } from '@/components/guides/TrackedLink';
@@ -108,6 +110,8 @@ export const GuideBody = ({ locale, shared, t, n, path, toolHref, guideHref = ()
             </section>
           )}
           {s.declaration && <TaxDeclarationIllustration data={s.declaration} context={context} />}
+          {s.brackets && <IncomeTaxBrackets irs={s.brackets.irs} highlightPct={s.brackets.highlightPct} data={s.brackets} />}
+          {s.taxComparison && <TaxScenarioComparison data={s.taxComparison} context={context} />}
           {s.pillars && (
             <InvestmentModelPillars
               content={INVESTMENT_MODEL_PILLARS[locale]}
