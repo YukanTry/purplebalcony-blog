@@ -154,3 +154,17 @@
 .texto .formulas dd{margin:0}
 @media (max-width:820px){.calc-standalone{grid-template-columns:1fr}.texto .formulas div{grid-template-columns:1fr;gap:2px}}
 .sec-intro{padding-bottom:16px}.sec-calc{padding-top:8px;padding-bottom:8px}.sec-pos{padding-top:24px}
+
+/* Guia 11: antes e depois (imagens ilustrativas geradas por IA, com avisos visíveis) */
+.transformacao{margin:32px 0 8px;padding:20px;border-radius:var(--r-lg);background:#fff;box-shadow:0 0 0 1px var(--border)}
+.transformacao-titulo{font:700 clamp(20px,2vw,24px)/1.25 var(--serif);color:var(--ink)}
+.transformacao-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.transformacao figure{margin:0;display:grid;gap:8px}
+.transformacao img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-md);display:block}
+.transformacao figcaption{display:grid;gap:2px;font-size:15px;line-height:1.4}
+.transformacao figcaption strong{color:var(--ink)}
+.transformacao figcaption span{font-size:13.5px;color:var(--muted)}
+.transformacao-aviso{margin-top:14px;font-size:14px;color:var(--ink);background:var(--purple-pale);border-radius:var(--r-md);padding:10px 12px}
+.transformacao-cta{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.transformacao-cta p{flex:1 1 280px;font-size:16px}
+@media (max-width:720px){.transformacao-grid{grid-template-columns:1fr}.transformacao-cta .btn{flex:1 1 100%}}

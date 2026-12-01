@@ -717,6 +717,94 @@ export const GUIDES = [
       ],
     },
   },
+  {
+    n: 11,
+    // Planned cluster URL kept (matches the main keyword); the brief's alternative was invertir-junto-a-purple-balcony.
+    slug: 'puedo-perder-mas-de-lo-invertido',
+    event: 88948,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: 'Invertir junto a Purple Balcony: capital y responsabilidad',
+      description: 'Descubre cómo participas en proyectos inmobiliarios junto a Purple Balcony, qué responsabilidades asume la promotora y cómo se define tu compromiso económico.',
+      h1: 'Invertir junto a Purple Balcony: qué implica tu aportación',
+      intro: [
+        'Participar en una inversión inmobiliaria junto a Purple Balcony significa aportar capital a un proyecto que nosotros desarrollamos y en el que también invertimos recursos propios.',
+        'La legislación portuguesa establece como regla general que las pérdidas del asociado se limitan a su aportación, aunque el contrato puede establecer condiciones de responsabilidad diferentes.',
+        'Imagina una vivienda con potencial de transformación. Para convertirla en una oportunidad inmobiliaria es necesario adquirirla, coordinar los trabajos de rehabilitación y encontrar un comprador.',
+        'En Purple Balcony asumimos esa actividad como promotora. Tú puedes participar en su resultado económico mediante un contrato de asociación en participación, sin tener que comprar personalmente la vivienda ni dirigir los trabajos.',
+        'La aportación, los criterios de reparto y las responsabilidades de cada parte quedan definidos por el contrato.',
+        'Así puedes conocer desde el inicio qué papel tienes en la operación y cómo se vincula tu inversión con el trabajo que realizamos.',
+      ],
+      // AI-generated, illustrative images (not a Purple Balcony project), shown right after the intro with
+      // their visible disclaimers. Swap for authorised real photos later without touching the layout.
+      showcase: {
+        title: 'El potencial de una transformación inmobiliaria',
+        images: [
+          { src: '/assets/guias/apartamento-portugues-antes-rehabilitacion-ilustracion.webp', alt: 'Representación ilustrativa del interior de un apartamento portugués antes de una rehabilitación.', caption: 'El potencial del inmueble.' },
+          { src: '/assets/guias/apartamento-portugues-despues-rehabilitacion-ilustracion.webp', alt: 'Representación ilustrativa del interior de un apartamento portugués después de una rehabilitación.', caption: 'La transformación inmobiliaria.' },
+        ],
+        imageNote: 'Solo representación visual.',
+        disclaimer: 'Imágenes generadas mediante inteligencia artificial, únicamente con fines ilustrativos. No representan un proyecto real de Purple Balcony.',
+        ctaTitle: 'Participa en la transformación de inmuebles',
+        ctaText: 'Conoce los proyectos que desarrollamos y en los que también invertimos capital propio.',
+        cta: { href: 'https://www.purplebalcony.com/investors', label: 'Descubrir las oportunidades' },
+      },
+      sections: [
+        {
+          h: 'Una promotora que también participa con su propio capital',
+          p: [
+            'En Purple Balcony no nos limitamos a presentar oportunidades inmobiliarias. Desarrollamos los proyectos, gestionamos la rehabilitación y nos encargamos de su comercialización.',
+            'Además, aportamos capital propio a cada operación. La actividad que da origen al resultado económico es, por tanto, la misma en la que participan nuestros inversores, aunque las condiciones económicas de cada parte pueden ser diferentes.',
+            'Por ejemplo, cuando una vivienda necesita una intervención adicional, somos nosotros quienes gestionamos la contratación del proveedor.',
+            'El asociado no pasa a formar parte de ese contrato por el mero hecho de invertir en el proyecto. El coste de los trabajos influye en el resultado de la operación, que se distribuye según las condiciones pactadas.',
+          ],
+        },
+        {
+          h: 'Un contrato que define el alcance de tu compromiso económico',
+          p: [
+            'La asociación en participación está regulada en Portugal por el Decreto-Lei 231/81, de 28 de julio.',
+            'Su artículo 25.4 establece que, como regla general, la participación en las pérdidas se limita al valor aportado. El artículo 25.1 admite un régimen diferente y el artículo 23.2 exige prueba escrita para las cláusulas que establezcan responsabilidad ilimitada o excluyan la participación en las pérdidas.',
+            'Antes de firmar el contrato de tu proyecto, puedes revisar el importe de tu aportación, los criterios de reparto y las condiciones de responsabilidad.',
+            'Cuando un mismo contrato comprende varios ejercicios, el artículo 25.7 contempla la deducción de pérdidas anteriores de los beneficios posteriores, dentro del límite de responsabilidad del asociado.',
+            'Esto no implica compensar automáticamente resultados de proyectos independientes.',
+          ],
+          // Shown only while guide 8 is live in this environment.
+          guideCta: { n: 8, label: 'Conoce cómo participar en nuestros proyectos' },
+        },
+        {
+          h: 'Conoce la actividad inmobiliaria que hay detrás de tu inversión',
+          p: [
+            'El historial de una promotora permite conocer el tipo de operaciones que desarrolla y cómo transforma los inmuebles.',
+            'En Purple Balcony puedes explorar las oportunidades de inversión y conocer nuestra actividad antes de participar. Cada proyecto tiene sus propias condiciones y su resultado se determina al cerrar las cuentas de la operación.',
+            'Los resultados pasados no garantizan resultados futuros. El capital permanece invertido hasta la liquidación conforme al contrato y puedes perder parte o la totalidad de tu aportación.',
+            'No se trata de un depósito bancario ni está cubierto por el Fondo de Garantía de Depósitos portugués. Según el encuadre comunicado por Purple Balcony, el modelo tampoco se encuentra dentro del régimen de crowdfunding regulado por el Reglamento (UE) 2020/1503.',
+          ],
+        },
+      ],
+      faqs: [
+        ['¿El asociado puede perder más de lo que invirtió?', 'La regla general del artículo 25.4 limita las pérdidas al valor aportado. La ley contempla excepciones contractuales, incluida la responsabilidad ilimitada cuya prueba requiere constancia escrita. Debes comprobar qué establece tu contrato.'],
+        ['Si aumenta el coste de la obra, ¿tengo que aportar más dinero?', 'Un sobrecoste no genera por sí solo una obligación de aportar más dinero. El alcance de tu compromiso económico depende de las condiciones de aportación y responsabilidad de tu contrato.'],
+        ['¿Purple Balcony también aporta dinero al proyecto?', 'Sí. Invertimos capital propio en cada proyecto que desarrollamos. Las condiciones de participación de la promotora y del asociado pueden ser distintas.'],
+        ['¿Tengo que responder frente a los proveedores de la obra?', 'Purple Balcony gestiona la contratación de los proveedores. La participación como asociado no te convierte por sí sola en parte de esos contratos, sin perjuicio de las obligaciones personales que puedas haber asumido o de otras normas aplicables.'],
+        ['¿Cómo se tienen en cuenta las pérdidas de ejercicios anteriores?', 'El artículo 25.7 prevé su deducción de los beneficios posteriores correspondientes al mismo contrato, dentro del límite de responsabilidad del asociado.'],
+        ['¿La aportación de capital propio de Purple Balcony garantiza mi inversión?', 'No. Nuestra participación económica en el proyecto no garantiza la recuperación de tu capital ni una rentabilidad determinada.'],
+      ],
+      closing: {
+        h: 'Descubre las oportunidades de Purple Balcony',
+        p: 'Si te interesa participar en la transformación de un inmueble junto a una promotora que también invierte capital propio, descubre las oportunidades de Purple Balcony.',
+        p2: 'Conoce la operación inmobiliaria que hay detrás de cada proyecto y consulta las condiciones que definen tu aportación y tu participación en su resultado.',
+        links: CTA,
+      },
+      sourcesTitle: 'Fuentes jurídicas e institucionales',
+      sources: [
+        { label: 'Decreto-Lei 231/81, de 28 de julio, Diário da República de Portugal', detail: 'Artículo 21: asociación en participación. Artículo 23.2: prueba escrita de determinadas cláusulas contractuales. Artículo 25.1: régimen de participación en ganancias y pérdidas. Artículo 25.4: límite general de participación en las pérdidas. Artículo 25.7: compensación entre ejercicios del mismo contrato. Artículo 26: obligaciones del asociante.' },
+        { label: 'Reglamento (UE) 2020/1503', detail: 'Referencia del aviso legal común del clúster.' },
+        { label: 'Purple Balcony', detail: 'Información institucional, modelo de inversión, oportunidades y aplicación.' },
+      ],
+    },
+  },
 ];
 
 // The folder each language uses for the cluster (only Spanish exists today).

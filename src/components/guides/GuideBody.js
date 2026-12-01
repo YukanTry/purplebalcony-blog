@@ -1,5 +1,6 @@
 import { ArticleBodyFrame } from '@/components/articles/ArticleBodyFrame';
 import { DocChecklist } from '@/components/guides/DocChecklist';
+import { RenovationShowcase } from '@/components/guides/RenovationShowcase';
 import { TrackedLink } from '@/components/guides/TrackedLink';
 import { LiquidationCalculator } from '@/components/tools/LiquidationCalculator';
 import { LiquidationExample } from '@/components/tools/LiquidationExample';
@@ -23,6 +24,8 @@ export const GuideBody = ({ locale, shared, t, n, path, toolHref, guideHref = ()
   return (
     <ArticleBodyFrame locale={locale} shared={shared}>
       {t.intro.map((p, i) => <p key={p} className={i === 0 ? 'lead' : undefined}>{p}</p>)}
+
+      {t.showcase && <RenovationShowcase data={t.showcase} context={context} />}
 
       {t.process && (
         <section className="pasos" aria-labelledby="pasos-titulo">
