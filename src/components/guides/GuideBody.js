@@ -16,6 +16,7 @@ import { TrackedLink } from '@/components/guides/TrackedLink';
 import { LiquidationCalculator } from '@/components/tools/LiquidationCalculator';
 import { LiquidationExample } from '@/components/tools/LiquidationExample';
 import { guideContext } from '@/lib/track';
+import { GUIDE_UI } from '@/i18n/messages/guideUi';
 
 // Click event by destination: our app or the opportunities page on www; anything else is a plain link.
 const linkEvent = (href) => {
@@ -30,7 +31,7 @@ const linkEvent = (href) => {
 // `toolHref` is the calculator page when it is live in this environment (else no link to it); `guideHref(n)`
 // gives another guide's path only while that guide is live, so no link ever points to an unpublished page.
 export const GuideBody = ({ locale, shared, t, n, path, cluster, toolHref, guideHref = () => null }) => {
-  const context = guideContext({ n, path, cluster });
+  const context = guideContext({ n, path, cluster, locale });
   const guideLinks = (t.closing.guideLinks ?? []).map((g) => ({ ...g, href: guideHref(g.n) })).filter((g) => g.href);
   return (
     <ArticleBodyFrame locale={locale} shared={shared}>
@@ -93,8 +94,8 @@ export const GuideBody = ({ locale, shared, t, n, path, cluster, toolHref, guide
               <figcaption>{s.card.note}</figcaption>
             </figure>
           )}
-          {s.example && <LiquidationExample data={s.example} />}
-          {s.calculator && <LiquidationCalculator variant="embedded" location={`guide_${n}`} sourcePage={path} fullPageHref={toolHref} />}
+          {s.example && <LiquidationExample data={s.example} locale={locale} />}
+          {s.calculator && <LiquidationCalculator variant="embedded" location={`guide_${n}`} sourcePage={path} fullPageHref={toolHref} locale={locale} />}
           {s.checklist && <DocChecklist data={s.checklist} context={context} />}
           {s.cta && (
             <p className="guia-cta">
@@ -105,7 +106,7 @@ export const GuideBody = ({ locale, shared, t, n, path, cluster, toolHref, guide
           )}
           {s.steps && <ol className="fases">{s.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
           {s.cycle && <PropertyCycle data={s.cycle} context={context} />}
-          {s.settlement && <SettlementBreakdown data={s.settlement} context={context} />}
+          {s.settlement && <SettlementBreakdown data={s.settlement} context={context} locale={locale} />}
           {s.numbered && (
             <section className="pasos" aria-label={s.numbered.title}>
               <p className="pasos-titulo">{s.numbered.title}</p>
@@ -113,12 +114,12 @@ export const GuideBody = ({ locale, shared, t, n, path, cluster, toolHref, guide
               <p className="pasos-aviso">{s.numbered.note}</p>
             </section>
           )}
-          {s.declaration && <TaxDeclarationIllustration data={s.declaration} context={context} />}
-          {s.brackets && <IncomeTaxBrackets irs={s.brackets.irs} highlightPct={s.brackets.highlightPct} data={s.brackets} />}
-          {s.taxComparison && <TaxScenarioComparison data={s.taxComparison} context={context} />}
-          {s.certificate && <SettlementToCertificate data={s.certificate} context={context} />}
-          {s.corporateRates && <CorporateTaxRates irc={s.corporateRates.irc} data={s.corporateRates} />}
-          {s.participationExemption && <ParticipationExemption data={s.participationExemption} context={context} />}
+          {s.declaration && <TaxDeclarationIllustration data={s.declaration} context={context} locale={locale} />}
+          {s.brackets && <IncomeTaxBrackets irs={s.brackets.irs} highlightPct={s.brackets.highlightPct} data={s.brackets} locale={locale} />}
+          {s.taxComparison && <TaxScenarioComparison data={s.taxComparison} context={context} locale={locale} />}
+          {s.certificate && <SettlementToCertificate data={s.certificate} context={context} locale={locale} />}
+          {s.corporateRates && <CorporateTaxRates irc={s.corporateRates.irc} data={s.corporateRates} locale={locale} />}
+          {s.participationExemption && <ParticipationExemption data={s.participationExemption} context={context} locale={locale} />}
           {/* `pillars: true` is the institutional block (src/content/pillars.js); an object brings its own texts. */}
           {s.pillars && (
             <InvestmentModelPillars
@@ -140,7 +141,7 @@ export const GuideBody = ({ locale, shared, t, n, path, cluster, toolHref, guide
 
       {t.faqs.length > 0 && (
         <>
-          <h2>Preguntas frecuentes</h2>
+          <h2>{GUIDE_UI[locale].faq}</h2>
           <dl className="faq">
             {t.faqs.map(([q, a]) => (
               <div key={q}><dt>{q}</dt><dd>{a}</dd></div>

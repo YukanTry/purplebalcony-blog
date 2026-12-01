@@ -2,67 +2,106 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { EXAMPLE, ILLUSTRATIVE_TAX_RATE_PCT as RATE, calculateIllustrativeLiquidation, convertResult, parseAmount } from '@/lib/liquidation';
+import { HTML_LANG } from '@/i18n/config';
 import { track } from '@/lib/track';
 
-// Spanish only for now; translations will localize these strings, never the maths.
-const T = {
-  capital: 'Capital aportado',
-  result: 'Resultado hipotético',
-  unitEur: 'En euros',
-  unitPct: 'En porcentaje',
-  scenarios: 'Escenarios hipotéticos',
-  reset: 'Restablecer ejemplo',
-  example: 'Valores iniciales: ejemplo educativo de la guía 9 (5.000 € y +10 %).',
-  rows: {
+// Texts per language; the maths never changes with the language. Scenarios keep the same visual weight: none is
+// presented as recommended or typical.
+const TEXTS = {
+  es: {
     capital: 'Capital aportado',
-    recovered: 'Capital recuperado en el supuesto ilustrativo',
-    grossGain: 'Ganancia bruta',
-    grossLoss: 'Pérdida bruta',
-    tax: `Retención fiscal ilustrativa (${RATE} %)`,
-    netGain: 'Ganancia neta',
-    netLoss: 'Pérdida neta',
-    liquidation: 'Liquidación total hipotética',
-    netPct: 'Resultado neto sobre la aportación',
+    result: 'Resultado hipotético',
+    unitEur: 'En euros',
+    unitPct: 'En porcentaje',
+    scenarios: 'Escenarios hipotéticos',
+    reset: 'Restablecer ejemplo',
+    example: 'Valores iniciales: ejemplo educativo de la guía 9 (5.000 € y +10 %).',
+    rows: {
+      capital: 'Capital aportado',
+      recovered: 'Capital recuperado en el supuesto ilustrativo',
+      grossGain: 'Ganancia bruta',
+      grossLoss: 'Pérdida bruta',
+      tax: `Retención fiscal ilustrativa (${RATE} %)`,
+      netGain: 'Ganancia neta',
+      netLoss: 'Pérdida neta',
+      liquidation: 'Liquidación total hipotética',
+      netPct: 'Resultado neto sobre la aportación',
+    },
+    barRecovered: 'Capital recuperado',
+    barGain: 'Ganancia neta',
+    barLoss: 'Pérdida hipotética',
+    zero: 'En este supuesto, el importe recuperado sería cero.',
+    warnTool: 'Esta herramienta es exclusivamente ilustrativa. Los resultados dependen de los valores introducidos y no representan previsiones de rentabilidad de Purple Balcony.',
+    warnTax: `El cálculo utiliza como hipótesis la retención general del ${RATE} % para una persona física residente fiscal en Portugal que invierte fuera de una actividad empresarial. No determina tu obligación fiscal definitiva.`,
+    warnRisk: 'El capital invertido no está garantizado y existe riesgo de pérdida parcial o total. La calculadora presupone pérdidas limitadas a la aportación y no contempla posibles excepciones contractuales.',
+    full: 'Explora diferentes escenarios con nuestra calculadora de liquidación inmobiliaria',
+    errors: {
+      capital_required: 'Introduce el capital aportado.',
+      capital_positive: 'El capital debe ser mayor que cero.',
+      capital_too_large: 'Introduce un capital menor.',
+      result_required: 'Introduce un resultado hipotético.',
+      result_too_large: 'Introduce un porcentaje menor.',
+      loss_exceeds_capital: 'En esta versión simplificada, la pérdida no puede superar el capital aportado.',
+    },
+    scenarioList: [['Pérdida total', -100], ['Pérdida parcial', -20], ['Resultado neutro', 0], ['Ganancia hipotética', 10], ['Ganancia hipotética', 20]],
   },
-  barRecovered: 'Capital recuperado',
-  barGain: 'Ganancia neta',
-  barLoss: 'Pérdida hipotética',
-  zero: 'En este supuesto, el importe recuperado sería cero.',
-  warnTool: 'Esta herramienta es exclusivamente ilustrativa. Los resultados dependen de los valores introducidos y no representan previsiones de rentabilidad de Purple Balcony.',
-  warnTax: `El cálculo utiliza como hipótesis la retención general del ${RATE} % para una persona física residente fiscal en Portugal que invierte fuera de una actividad empresarial. No determina tu obligación fiscal definitiva.`,
-  warnRisk: 'El capital invertido no está garantizado y existe riesgo de pérdida parcial o total. La calculadora presupone pérdidas limitadas a la aportación y no contempla posibles excepciones contractuales.',
-  full: 'Explora diferentes escenarios con nuestra calculadora de liquidación inmobiliaria',
-  errors: {
-    capital_required: 'Introduce el capital aportado.',
-    capital_positive: 'El capital debe ser mayor que cero.',
-    capital_too_large: 'Introduce un capital menor.',
-    result_required: 'Introduce un resultado hipotético.',
-    result_too_large: 'Introduce un porcentaje menor.',
-    loss_exceeds_capital: 'En esta versión simplificada, la pérdida no puede superar el capital aportado.',
+  pt: {
+    capital: 'Capital investido',
+    result: 'Resultado hipotético',
+    unitEur: 'Em euros',
+    unitPct: 'Em percentagem',
+    scenarios: 'Cenários hipotéticos',
+    reset: 'Repor o exemplo',
+    example: 'Valores iniciais: exemplo educativo do guia 9 (5 000 € e +10 %).',
+    rows: {
+      capital: 'Capital investido',
+      recovered: 'Capital recuperado no cenário ilustrativo',
+      grossGain: 'Ganho bruto',
+      grossLoss: 'Perda bruta',
+      tax: `Retenção fiscal ilustrativa (${RATE} %)`,
+      netGain: 'Ganho líquido',
+      netLoss: 'Perda líquida',
+      liquidation: 'Liquidação total hipotética',
+      netPct: 'Resultado líquido sobre o capital investido',
+    },
+    barRecovered: 'Capital recuperado',
+    barGain: 'Ganho líquido',
+    barLoss: 'Perda hipotética',
+    zero: 'Neste cenário, o montante recuperado seria zero.',
+    warnTool: 'Esta ferramenta é exclusivamente ilustrativa. Os resultados dependem dos valores introduzidos e não representam previsões de rentabilidade da Purple Balcony.',
+    warnTax: `O cálculo utiliza como hipótese a retenção geral de ${RATE} % para uma pessoa singular residente fiscal em Portugal que investe fora de uma atividade empresarial. Não determina a sua obrigação fiscal definitiva.`,
+    warnRisk: 'O capital investido não está garantido e existe risco de perda parcial ou total. A calculadora pressupõe perdas limitadas ao capital investido e não contempla eventuais exceções contratuais.',
+    full: 'Explore diferentes cenários com a nossa calculadora de liquidação imobiliária',
+    errors: {
+      capital_required: 'Introduza o capital investido.',
+      capital_positive: 'O capital tem de ser superior a zero.',
+      capital_too_large: 'Introduza um capital menor.',
+      result_required: 'Introduza um resultado hipotético.',
+      result_too_large: 'Introduza uma percentagem menor.',
+      loss_exceeds_capital: 'Nesta versão simplificada, a perda não pode ser superior ao capital investido.',
+    },
+    scenarioList: [['Perda total', -100], ['Perda parcial', -20], ['Resultado neutro', 0], ['Ganho hipotético', 10], ['Ganho hipotético', 20]],
   },
 };
 
-// Same visual weight for every scenario: none is presented as recommended or typical.
-const SCENARIOS = [
-  ['Pérdida total', -100],
-  ['Pérdida parcial', -20],
-  ['Resultado neutro', 0],
-  ['Ganancia hipotética', 10],
-  ['Ganancia hipotética', 20],
-];
+const formatters = (locale) => {
+  const eur = new Intl.NumberFormat(HTML_LANG[locale], { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+  const pct = new Intl.NumberFormat(HTML_LANG[locale], { maximumFractionDigits: 2, useGrouping: 'always' });
+  return {
+    money: (cents) => eur.format(cents / 100),
+    signedPct: (n) => `${n > 0 ? '+' : ''}${pct.format(n)} %`,
+    formatInput: (n) => pct.format(n),
+  };
+};
 
-const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
-const pct = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2, useGrouping: 'always' });
-const money = (cents) => eur.format(cents / 100);
-const signedPct = (n) => `${n > 0 ? '+' : ''}${pct.format(n)} %`;
-const formatInput = (n) => pct.format(n);
-
-export const LiquidationCalculator = ({ variant = 'embedded', location, sourcePage, fullPageHref, cta }) => {
+export const LiquidationCalculator = ({ variant = 'embedded', location, sourcePage, fullPageHref, cta, locale = 'es' }) => {
+  const T = TEXTS[locale];
+  const { money, signedPct, formatInput } = formatters(locale);
   const [capitalText, setCapitalText] = useState(formatInput(EXAMPLE.capital));
   const [resultText, setResultText] = useState(formatInput(EXAMPLE.result));
   const [unit, setUnit] = useState(EXAMPLE.unit);
   const started = useRef(false);
-  const context = { tool_id: 'liquidation_calculator', component_location: location, source_page: sourcePage, content_locale: 'es' };
+  const context = { tool_id: 'liquidation_calculator', component_location: location, source_page: sourcePage, content_locale: locale };
   const standalone = variant === 'standalone';
 
   // Fires once per page view; no amounts ever leave the page.
@@ -121,7 +160,7 @@ export const LiquidationCalculator = ({ variant = 'embedded', location, sourcePa
         {standalone && (
           <div className="calc-escenarios" role="group" aria-label={T.scenarios}>
             <p>{T.scenarios}</p>
-            {SCENARIOS.map(([label, value]) => (
+            {T.scenarioList.map(([label, value]) => (
               <button key={value} type="button" onClick={() => pickScenario(value)}>{label} ({signedPct(value)})</button>
             ))}
           </div>

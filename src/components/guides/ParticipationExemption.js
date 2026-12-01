@@ -1,19 +1,20 @@
 'use client';
 
+import { formatEuros } from '@/lib/format';
+import { GUIDE_UI } from '@/i18n/messages/guideUi';
 import { useTrackView } from '@/hooks/useTrackView';
 
 // Guide 20: the effect of one eligible illustrative income on taxable profit, without and with art. 51.4 IRC. Both
 // bars share one scale; the zero is an empty track, nothing exaggerated. It is never the company's total tax, and
 // art. 51.4 never implies the art. 97 withholding dispensation (shown apart).
-const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
-const money = (cents) => eur.format(cents / 100);
-
-export const ParticipationExemption = ({ data, context }) => {
+export const ParticipationExemption = ({ data, context, locale = 'es' }) => {
+  const t = GUIDE_UI[locale].exemption;
+  const money = (cents) => formatEuros(locale, cents / 100);
   const ref = useTrackView('article_51_explanation_view', context);
   const gross = Math.round(data.grossIncome * 100);
   const rows = [
     { ...data.ordinary, amount: gross },
-    { ...data.conditional, amount: 0, details: [['Rendimiento elegible', money(gross)], ['Ajuste fiscal ilustrativo', `−${money(gross)}`]] },
+    { ...data.conditional, amount: 0, details: [[t.eligible, money(gross)], [t.adjustment, `−${money(gross)}`]] },
   ];
   return (
     <section className="desglose escenarios" aria-labelledby="art51-titulo" ref={ref}>

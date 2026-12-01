@@ -1,8 +1,10 @@
+import { notFound } from 'next/navigation';
 import { HTML_LANG, localePath } from '@/i18n/config';
 import { articlesMessages } from '@/i18n/messages/articles';
 import { commonMessages } from '@/i18n/messages/common';
-import { GUIDES, guidePath, isGuideApproved, isGuideLive } from '@/content/guides';
-import { COMMERCIAL_ARTICLES, commercialPath } from '@/content/commercial';
+import { GUIDE_UI } from '@/i18n/messages/guideUi';
+import { GUIDES, GUIDE_LOCALES, guidePath, isGuideApproved, isGuideLive } from '@/content/guides';
+import { COMMERCIAL_ARTICLES, commercialPath, findCommercial } from '@/content/commercial';
 import { LIQUIDATION_TOOL, toolPath } from '@/content/tools';
 import { env } from '@/config/env';
 import { buildMetadata, absoluteUrl, SITE_URL } from '@/lib/seo';
@@ -11,28 +13,35 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { FixedCta } from '@/components/layout/FixedCta';
 import { GuideBody } from '@/components/guides/GuideBody';
 
-// Shared page for the Spanish editorial pages: cluster 1 guides (/es/contrato/<slug>) and the commercial
-// articles (/es/inversion-inmobiliaria/<slug>). Same publication gate for both (see isGuideLive).
-const LOCALE = 'es';
+// Shared page for the editorial pages in Spanish and European Portuguese: cluster 1 guides (/es/contrato/<slug>,
+// /contrato/<slug>) and the commercial articles (/es/inversion-inmobiliaria/<slug>, /investimento-imobiliario/<slug>).
+// Same publication gate for every language (see isGuideLive).
 const PILLAR_PATH = '/artigo-contrato-associacao-participacao';
+const hasLocale = (entry, locale) => locale === 'es' || Boolean(entry[locale]);
 
-// Path of a page (guide number, or commercial article id such as 'C01') only while it is live here; null
-// otherwise, so no link ever points to an unpublished page.
-export const liveClusterHref = (key) => {
+// Path of a page (guide number, or commercial article id such as 'C01') in this language, only while it is live
+// and translated; null otherwise, so no link ever points to an unpublished or missing page.
+export const liveClusterHref = (locale) => (key) => {
   const isGuide = typeof key === 'number';
   const target = isGuide ? GUIDES.find((g) => g.n === key) : COMMERCIAL_ARTICLES.find((a) => a.id === key);
-  if (!target || !isGuideLive(target, env.VERCEL_ENV)) return null;
-  return localePath(LOCALE, isGuide ? guidePath(target) : commercialPath(target));
+  if (!target || !hasLocale(target, locale) || !isGuideLive(target, env.VERCEL_ENV)) return null;
+  return localePath(locale, isGuide ? guidePath(target, locale) : commercialPath(target, locale));
 };
 
-export const clusterMetadata = (entry, path) => {
-  const t = entry[LOCALE];
-  const metadata = buildMetadata({ locale: LOCALE, path, type: 'article', title: t.title, description: t.description, index: isGuideApproved(entry) });
-  const url = absoluteUrl(LOCALE, path);
+// The language versions of an entry, as absolute URLs (hreflang); x-default is Portuguese when it exists.
+const versions = (entry, pathOf) => {
+  const urls = Object.fromEntries(GUIDE_LOCALES.filter((l) => hasLocale(entry, l)).map((l) => [l, absoluteUrl(l, pathOf(entry, l))]));
+  return { urls, languages: { ...Object.fromEntries(Object.entries(urls).map(([l, u]) => [HTML_LANG[l], u])), 'x-default': urls.pt ?? urls.es } };
+};
+
+export const clusterMetadata = (entry, locale, pathOf) => {
+  const t = entry[locale];
+  const path = pathOf(entry, locale);
+  const metadata = buildMetadata({ locale, path, type: 'article', title: t.title, description: t.description, index: isGuideApproved(entry) });
   return {
     ...metadata,
     // hreflang only for the versions that exist.
-    alternates: { canonical: url, languages: { [HTML_LANG[LOCALE]]: url, 'x-default': url } },
+    alternates: { canonical: absoluteUrl(locale, path), languages: versions(entry, pathOf).languages },
     openGraph: { ...metadata.openGraph, publishedTime: entry.published, modifiedTime: entry.modified },
   };
 };
@@ -45,11 +54,12 @@ const faqSchema = (faqs) => ({
 
 // `kicker` and `label` go in the hero; `withPillar` adds the contract pillar to the breadcrumbs (guides only);
 // `id` is the guide number or article id used for links and tracking.
-export const ClusterArticle = ({ entry, id, path, kicker, label, cluster, withPillar }) => {
-  const t = entry[LOCALE];
-  const shared = articlesMessages[LOCALE];
-  const common = commonMessages[LOCALE];
-  const url = absoluteUrl(LOCALE, path);
+export const ClusterArticle = ({ entry, id, locale, pathOf, kicker, label, cluster, withPillar }) => {
+  const t = entry[locale];
+  const shared = articlesMessages[locale];
+  const common = commonMessages[locale];
+  const path = pathOf(entry, locale);
+  const url = absoluteUrl(locale, path);
 
   const posting = {
     '@context': 'https://schema.org',
@@ -59,10 +69,10 @@ export const ClusterArticle = ({ entry, id, path, kicker, label, cluster, withPi
     url,
     mainEntityOfPage: url,
     image: `${SITE_URL}/og-image.jpg`,
-    inLanguage: HTML_LANG[LOCALE],
+    inLanguage: HTML_LANG[locale],
     datePublished: entry.published,
     dateModified: entry.modified,
-    isPartOf: { '@type': 'Blog', '@id': `${SITE_URL}/#blog`, url: absoluteUrl(LOCALE, '/') },
+    isPartOf: { '@type': 'Blog', '@id': `${SITE_URL}/#blog`, url: absoluteUrl(locale, '/') },
     author: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'Purple Balcony', url: wwwUrl('/') },
     publisher: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'Purple Balcony', url: wwwUrl('/') },
     ...(t.sources.length ? { citation: t.sources.map((s) => s.label) } : {}),
@@ -74,8 +84,8 @@ export const ClusterArticle = ({ entry, id, path, kicker, label, cluster, withPi
       {t.faqs.length > 0 && <JsonLd data={faqSchema(t.faqs)} />}
       <JsonLd data={breadcrumbs([
         { name: common.home, url: wwwUrl('/') },
-        { name: common.blog, url: absoluteUrl(LOCALE, '/') },
-        ...(withPillar ? [{ name: shared.cards.contract.title, url: absoluteUrl(LOCALE, PILLAR_PATH) }] : []),
+        { name: common.blog, url: absoluteUrl(locale, '/') },
+        ...(withPillar ? [{ name: shared.cards.contract.title, url: absoluteUrl(locale, PILLAR_PATH) }] : []),
         { name: t.h1, url },
       ])} />
       <section className="hero hero-pagina hero-artigo" aria-labelledby="h-hero">
@@ -86,16 +96,43 @@ export const ClusterArticle = ({ entry, id, path, kicker, label, cluster, withPi
         </div>
       </section>
       <GuideBody
-        locale={LOCALE}
+        locale={locale}
         shared={shared}
         t={t}
         n={id}
         path={path}
         cluster={cluster}
-        toolHref={isGuideLive(LIQUIDATION_TOOL, env.VERCEL_ENV) ? localePath(LOCALE, toolPath(LIQUIDATION_TOOL)) : null}
-        guideHref={liveClusterHref}
+        // The calculator page exists in Spanish only for now.
+        toolHref={locale === 'es' && isGuideLive(LIQUIDATION_TOOL, env.VERCEL_ENV) ? localePath(locale, toolPath(LIQUIDATION_TOOL)) : null}
+        guideHref={liveClusterHref(locale)}
       />
       <FixedCta label={common.investNow} />
     </main>
   );
 };
+
+// Commercial article route for one language (each language has its own folder name).
+export const commercialRoute = (locale) => ({
+  generateStaticParams: () => COMMERCIAL_ARTICLES
+    .filter((a) => hasLocale(a, locale) && isGuideLive(a, env.VERCEL_ENV))
+    .map((a) => ({ locale, article: locale === 'es' ? a.slug : a[locale].slug })),
+  generateMetadata: async ({ params }) => {
+    const article = findCommercial((await params).article, locale);
+    return article ? clusterMetadata(article, locale, commercialPath) : {};
+  },
+  Page: async ({ params }) => {
+    const article = findCommercial((await params).article, locale);
+    if (!article) notFound();
+    return (
+      <ClusterArticle
+        entry={article}
+        id={article.id}
+        locale={locale}
+        pathOf={commercialPath}
+        kicker={GUIDE_UI[locale].commercialKicker}
+        label="Purple Balcony"
+        cluster="inversion-inmobiliaria"
+      />
+    );
+  },
+});

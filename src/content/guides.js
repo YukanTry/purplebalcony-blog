@@ -4,6 +4,7 @@
 
 import { IRS_PT_MAINLAND_2026 as IRS_2026 } from './irs.js';
 import { IRC_PT_MAINLAND as IRC } from './irc.js';
+import { GUIDES_PT } from './guides-pt.js';
 
 // Marginal rate of the guide 17 example: one of the 2026 brackets, taken from the central table.
 const EXAMPLE_MARGINAL_RATE_PCT = IRS_2026.marginalRates[5][1];
@@ -1837,10 +1838,15 @@ export const GUIDES = [
   },
 ];
 
-// The folder each language uses for the cluster (only Spanish exists today).
-export const GUIDE_FOLDER = { es: '/contrato' };
-export const guidePath = (guide) => `${GUIDE_FOLDER.es}/${guide.slug}`;
-export const findGuide = (slug) => GUIDES.find((g) => g.slug === slug);
+// European Portuguese versions (translations of the approved Spanish text): `guide.pt`, with its own slug.
+for (const g of GUIDES) if (GUIDES_PT[g.n]) g.pt = GUIDES_PT[g.n];
+
+// The folder each language uses for the cluster; Spanish keeps its slug at the top level, other languages in theirs.
+export const GUIDE_FOLDER = { es: '/contrato', pt: '/contrato' };
+export const GUIDE_LOCALES = ['es', 'pt'];
+export const slugOf = (guide, locale = 'es') => (locale === 'es' ? guide.slug : guide[locale]?.slug);
+export const guidePath = (guide, locale = 'es') => `${GUIDE_FOLDER[locale]}/${slugOf(guide, locale)}`;
+export const findGuide = (slug, locale = 'es') => GUIDES.find((g) => slugOf(g, locale) === slug);
 export const isGuideApproved = (guide) => guide.legal === 'approved';
 
 // Production only serves approved guides; previews and local dev show all of them for review.

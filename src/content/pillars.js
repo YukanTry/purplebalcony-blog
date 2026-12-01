@@ -14,4 +14,17 @@ export const INVESTMENT_MODEL_PILLARS = {
     cta: { href: 'https://www.purplebalcony.com/investors', label: 'Descubre nuestros proyectos' },
     notice: 'La participación está sujeta a las condiciones contractuales. El capital invertido no está garantizado.',
   },
+  // Translation of the Spanish block, pending the client's review like the Spanish original.
+  pt: {
+    title: 'Muito mais do que uma oportunidade de investimento',
+    subtitle: 'Conheça o trabalho que desenvolvemos por trás de cada projeto imobiliário.',
+    pillars: [
+      { key: 'local', title: 'Conhecimento local', text: 'Uma atividade imobiliária centrada na Margem Sul.' },
+      { key: 'capital', title: 'Capital próprio', text: 'Participamos economicamente nos projetos que desenvolvemos.', guide: 11, linkLabel: 'Descubra como investir com a Purple Balcony' },
+      { key: 'reports', title: 'Acompanhamento mensal', text: 'Acompanhe a evolução da reabilitação a partir da área do investidor.', guide: 7, linkLabel: 'Saiba como acompanhamos a evolução de cada reabilitação' },
+      { key: 'accounts', title: 'Prestação de contas', text: 'Participação económica ligada ao resultado de cada operação.', guide: 9, linkLabel: 'Saiba como é feita a liquidação' },
+    ],
+    cta: { href: 'https://www.purplebalcony.com/investors', label: 'Descubra os nossos projetos' },
+    notice: 'A participação está sujeita às condições contratuais. O capital investido não está garantido.',
+  },
 };

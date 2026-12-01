@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { ILLUSTRATIVE_TAX_RATE_PCT as RATE, calculateIllustrativeLiquidation } from '@/lib/liquidation';
+import { formatEuros } from '@/lib/format';
+import { GUIDE_UI } from '@/i18n/messages/guideUi';
 import { track } from '@/lib/track';
 import { useTrackView } from '@/hooks/useTrackView';
 
@@ -10,14 +12,14 @@ import { useTrackView } from '@/hooks/useTrackView';
 // - presets (guide 15): `examples` + `initial`, a selector that only switches which fixed example is shown, and a
 //   table with every example, always in the server HTML (crawlable, readable without JS).
 // The figures come from the shared calculation (cents, central 28% rate), never typed per page or per language.
-const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
-const money = (cents) => eur.format(cents / 100);
 // `ratePct` and `taxLabel` give the corporate variant (guide 20: 25 % IRC withholding on account); by default the
 // individual one (central 28 % IRS rate).
-export const SettlementBreakdown = ({ data, context }) => {
+export const SettlementBreakdown = ({ data, context, locale = 'es' }) => {
+  const t = GUIDE_UI[locale].settlement;
+  const money = (cents) => formatEuros(locale, cents / 100);
   const ref = useTrackView(data.viewEvent ?? 'settlement_breakdown_view', context);
   const rate = data.ratePct ?? RATE;
-  const taxLabel = data.taxLabel ?? 'Retención IRS';
+  const taxLabel = data.taxLabel ?? t.taxIrs;
   const settle = (e) => calculateIllustrativeLiquidation({ capital: e.contributedCapital, result: e.grossIncome, unit: 'eur', ratePct: rate });
   const examples = data.examples ?? [{ id: 'static', contributedCapital: data.contributedCapital, grossIncome: data.grossIncome }];
   const [selected, setSelected] = useState(data.initial ?? examples[0].id);
@@ -36,8 +38,8 @@ export const SettlementBreakdown = ({ data, context }) => {
       <p className="desglose-etiqueta">{data.label}</p>
       <p className="desglose-titulo" id="desglose-titulo">{data.title}</p>
       {presets && (
-        <div className="desglose-selector" role="group" aria-label="Ejemplo de aportación">
-          <span>Ejemplo de aportación</span>
+        <div className="desglose-selector" role="group" aria-label={t.selector}>
+          <span>{t.selector}</span>
           {examples.map((e) => (
             <button key={e.id} type="button" aria-pressed={e.id === selected} onClick={() => select(e.id)}>
               {money(settle(e).capital)}
@@ -46,8 +48,8 @@ export const SettlementBreakdown = ({ data, context }) => {
         </div>
       )}
       <dl className="desglose-top" aria-live={presets ? 'polite' : undefined}>
-        <div><dt>Capital aportado</dt><dd>{money(r.capital)}</dd></div>
-        <div><dt>Rendimiento bruto hipotético</dt><dd>{money(r.gross)}</dd></div>
+        <div><dt>{t.contributed}</dt><dd>{money(r.capital)}</dd></div>
+        <div><dt>{t.gross}</dt><dd>{money(r.gross)}</dd></div>
       </dl>
       {/* Distribution of the gross income only (not of the capital), with text labels so colour is not needed. */}
       <div className="desglose-barra" aria-hidden="true">
@@ -55,33 +57,33 @@ export const SettlementBreakdown = ({ data, context }) => {
         <i className="b-ret" style={{ width: `${rate}%` }} />
       </div>
       <ul className="desglose-legenda">
-        <li><span className="dot b-net" />Rendimiento después de retención: {money(r.net)}</li>
+        <li><span className="dot b-net" />{t.net}: {money(r.net)}</li>
         <li><span className="dot b-ret" />{taxLabel}: {money(r.tax)}</li>
       </ul>
       {presets ? (
         <dl className="desglose-filas">
-          <div><dt>Restitución íntegra del capital</dt><dd>{money(r.recovered)}</dd></div>
-          <div><dt>Rendimiento después de retención</dt><dd>{money(r.net)}</dd></div>
+          <div><dt>{t.restitution}</dt><dd>{money(r.recovered)}</dd></div>
+          <div><dt>{t.net}</dt><dd>{money(r.net)}</dd></div>
         </dl>
       ) : (
         <div className="tabela-scroll">
           <table className="tabela">
-            <caption>Desglose de la liquidación</caption>
+            <caption>{t.caption}</caption>
             <tbody>
-              <tr><th scope="row">Capital aportado</th><td>{money(r.capital)}</td></tr>
-              <tr><th scope="row">Rendimiento bruto hipotético</th><td>{money(r.gross)}</td></tr>
-              <tr><th scope="row">{taxLabel} del {rate} %</th><td>−{money(r.tax)}</td></tr>
-              <tr><th scope="row">Rendimiento después de retención</th><td>{money(r.net)}</td></tr>
-              <tr><th scope="row">Restitución íntegra del capital</th><td>{money(r.recovered)}</td></tr>
-              <tr><th scope="row">Importe total recibido</th><td>{money(r.liquidation)}</td></tr>
+              <tr><th scope="row">{t.contributed}</th><td>{money(r.capital)}</td></tr>
+              <tr><th scope="row">{t.gross}</th><td>{money(r.gross)}</td></tr>
+              <tr><th scope="row">{t.rateOf(taxLabel, rate)}</th><td>−{money(r.tax)}</td></tr>
+              <tr><th scope="row">{t.net}</th><td>{money(r.net)}</td></tr>
+              <tr><th scope="row">{t.restitution}</th><td>{money(r.recovered)}</td></tr>
+              <tr><th scope="row">{t.total}</th><td>{money(r.liquidation)}</td></tr>
             </tbody>
           </table>
         </div>
       )}
       <p className="desglose-total">
-        <span>Importe recibido en este ejemplo</span>
+        <span>{t.received}</span>
         <strong>{money(r.liquidation)}</strong>
-        <small>Incluye la restitución del capital ({money(r.recovered)}) y el rendimiento después de retención ({money(r.net)}).</small>
+        <small>{t.includes(money(r.recovered), money(r.net))}</small>
       </p>
       {data.explanation && <p className="decl-nota">{data.explanation}</p>}
       <p className="desglose-aviso">{data.disclaimer}</p>
@@ -95,14 +97,14 @@ export const SettlementBreakdown = ({ data, context }) => {
       {presets && (
         <div className="tabela-scroll desglose-comparativa">
           <table className="tabela" aria-describedby="desglose-nota">
-            <caption>Los tres ejemplos de liquidación</caption>
+            <caption>{t.examplesCaption}</caption>
             <thead>
               <tr>
-                <th scope="col">Capital aportado</th>
-                <th scope="col">Rendimiento bruto hipotético</th>
-                <th scope="col">Retención IRS</th>
-                <th scope="col">Rendimiento después de retención</th>
-                <th scope="col">Importe recibido</th>
+                <th scope="col">{t.contributed}</th>
+                <th scope="col">{t.gross}</th>
+                <th scope="col">{taxLabel}</th>
+                <th scope="col">{t.net}</th>
+                <th scope="col">{t.receivedShort}</th>
               </tr>
             </thead>
             <tbody>

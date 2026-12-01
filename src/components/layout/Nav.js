@@ -3,20 +3,31 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { LOCALES, LOCALE_NAMES, HTML_LANG, localePath } from '@/i18n/config';
 import { APP_URL, wwwUrl } from '@/lib/organization';
 import { pagePath } from '@/lib/pagePath';
 
 const SOLID_AFTER_PX = 40;
 
+// "locale path|locale path" from the page's hreflang links (the language versions that exist). Read on every render
+// of the client, so it follows client-side navigation; the server renders without it.
+const readAlternates = () => Array.from(document.querySelectorAll('link[rel="alternate"][hreflang]'))
+  .map((link) => [LOCALES.find((l) => HTML_LANG[l] === link.getAttribute('hreflang')), new URL(link.href).pathname])
+  .filter(([l]) => l)
+  .map(([l, p]) => `${l} ${p}`)
+  .join('|');
+const noSubscribe = () => () => {};
+
 // Every page except the blog lives on www: those are absolute links, the blog ones stay inside the subdomain.
 export const Nav = ({ locale, t }) => {
   const path = pagePath(usePathname());
-  // Cluster 1 guides and tools exist only in Spanish for now: other languages go to their blog index, not a 404.
-  const spanishOnly = ['/contrato/', '/herramientas/', '/inversion-inmobiliaria/'].some((p) => path.startsWith(p));
-  const inBlog = path === '/' || path.startsWith('/artigo-') || spanishOnly;
-  const langHref = (l) => localePath(l, spanishOnly && l !== 'es' ? '/' : path);
+  // Cluster pages exist in some languages only, each with its own slug: the switcher follows the page's hreflang
+  // links (read once mounted) and sends any other language to its blog index, never to a 404.
+  const clusterPage = ['/contrato/', '/herramientas/', '/inversion-inmobiliaria/', '/investimento-imobiliario/'].some((p) => path.startsWith(p));
+  const inBlog = path === '/' || path.startsWith('/artigo-') || clusterPage;
+  const alternates = Object.fromEntries(useSyncExternalStore(noSubscribe, readAlternates, () => '').split('|').filter(Boolean).map((x) => x.split(' ')));
+  const langHref = (l) => (clusterPage ? alternates[l] ?? localePath(l, '/') : localePath(l, path));
   const [openDrop, setOpenDrop] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);

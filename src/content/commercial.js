@@ -159,6 +159,8 @@ export const COMMERCIAL_ARTICLES = [
   },
 ];
 
-export const COMMERCIAL_FOLDER = { es: '/inversion-inmobiliaria' };
-export const commercialPath = (article) => `${COMMERCIAL_FOLDER.es}/${article.slug}`;
-export const findCommercial = (slug) => COMMERCIAL_ARTICLES.find((a) => a.slug === slug);
+// Each language has its own folder; Spanish keeps its slug at the top level, Portuguese in `article.pt.slug`.
+export const COMMERCIAL_FOLDER = { es: '/inversion-inmobiliaria', pt: '/investimento-imobiliario' };
+const slugOf = (article, locale) => (locale === 'es' ? article.slug : article[locale]?.slug);
+export const commercialPath = (article, locale = 'es') => `${COMMERCIAL_FOLDER[locale]}/${slugOf(article, locale)}`;
+export const findCommercial = (slug, locale = 'es') => COMMERCIAL_ARTICLES.find((a) => slugOf(a, locale) === slug);

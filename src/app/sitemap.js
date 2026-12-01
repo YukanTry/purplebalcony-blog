@@ -11,15 +11,16 @@ const PAGES = [
   ...ARTICLES.map((a) => ({ path: `/${a.slug}`, changeFrequency: 'monthly', priority: 0.8, lastModified: a.modified })),
 ];
 
-// Cluster 1 guides and the Comodín 01 calculator: Spanish only, and only once approved.
-const spanishEntry = (path, modified) => {
-  const url = absoluteUrl('es', path);
-  return { url, changeFrequency: 'monthly', priority: 0.7, lastModified: modified, alternates: { languages: { es: url } } };
+// Cluster 1 guides, commercial articles and the Comodín 01 calculator, only once approved: one <url> per language
+// version that exists (Spanish, and Portuguese where translated), each listing the others (hreflang).
+const clusterEntries = (entry, pathOf) => {
+  const urls = Object.fromEntries(['es', 'pt'].filter((l) => l === 'es' || entry[l]).map((l) => [l, absoluteUrl(l, pathOf(entry, l))]));
+  return Object.values(urls).map((url) => ({ url, changeFrequency: 'monthly', priority: 0.7, lastModified: entry.modified, alternates: { languages: urls } }));
 };
 const guideEntries = () => [
-  ...GUIDES.filter(isGuideApproved).map((g) => spanishEntry(guidePath(g), g.modified)),
-  ...COMMERCIAL_ARTICLES.filter(isGuideApproved).map((a) => spanishEntry(commercialPath(a), a.modified)),
-  ...(isGuideApproved(LIQUIDATION_TOOL) ? [spanishEntry(toolPath(LIQUIDATION_TOOL), LIQUIDATION_TOOL.modified)] : []),
+  ...GUIDES.filter(isGuideApproved).flatMap((g) => clusterEntries(g, guidePath)),
+  ...COMMERCIAL_ARTICLES.filter(isGuideApproved).flatMap((a) => clusterEntries(a, commercialPath)),
+  ...(isGuideApproved(LIQUIDATION_TOOL) ? clusterEntries(LIQUIDATION_TOOL, toolPath) : []),
 ];
 
 // One <url> per locale, each listing every language version (hreflang) plus x-default.

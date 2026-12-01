@@ -1,10 +1,12 @@
+import { GUIDE_UI } from '@/i18n/messages/guideUi';
+
 // Static, illustrative liquidation statement (guide 9): readable without JavaScript, never a real document.
-export const LiquidationExample = ({ data }) => {
+export const LiquidationExample = ({ data, locale = 'es' }) => {
   const total = data.bar.capital + data.bar.net;
   return (
     <figure className="liquidacao">
       <table className="tabela">
-        <caption>Ejemplo ilustrativo de liquidación</caption>
+        <caption>{GUIDE_UI[locale].exampleCaption}</caption>
         <tbody>
           {data.rows.map(([label, amount]) => <tr key={label}><th scope="row">{label}</th><td>{amount}</td></tr>)}
         </tbody>
