@@ -176,6 +176,9 @@
 .texto .ciclo ol{list-style:none;counter-reset:etapa;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .texto .ciclo ol:has(.ciclo-formula),.texto .ciclo ol:has(> li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
 .texto .ciclo li:has(.ciclo-formula){grid-column:1/-1}
+.texto .ciclo ol:has(> li:nth-child(5)){grid-template-columns:1fr}
+.ciclo-sub{margin-top:4px;font-size:15px;color:var(--muted)}
+.ciclo-momento{font-size:12.5px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:.04em}
 .texto .ciclo .ciclo-formula{list-style:none;margin:6px 0;padding:10px 12px;display:grid;gap:2px;background:#fff;border-radius:var(--r-md)}
 .texto .ciclo .ciclo-formula li{counter-increment:none;padding:0;background:none;border-radius:0;display:block;font-size:14.5px}
 .texto .ciclo .ciclo-formula li::before{display:none}

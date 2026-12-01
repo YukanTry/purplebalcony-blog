@@ -6,6 +6,7 @@ import { SettlementBreakdown } from '@/components/guides/SettlementBreakdown';
 import { TaxDeclarationIllustration } from '@/components/guides/TaxDeclarationIllustration';
 import { TaxScenarioComparison } from '@/components/guides/TaxScenarioComparison';
 import { IncomeTaxBrackets } from '@/components/guides/IncomeTaxBrackets';
+import { SettlementToCertificate } from '@/components/guides/SettlementToCertificate';
 import { InvestmentModelPillars } from '@/components/guides/InvestmentModelPillars';
 import { INVESTMENT_MODEL_PILLARS } from '@/content/pillars';
 import { TrackedLink } from '@/components/guides/TrackedLink';
@@ -92,13 +93,6 @@ export const GuideBody = ({ locale, shared, t, n, path, cluster, toolHref, guide
               </TrackedLink>
             </p>
           )}
-          {s.guideCta && guideHref(s.guideCta.n) && (
-            <p className="guia-cta">
-              <TrackedLink className="btn btn-outline" href={guideHref(s.guideCta.n)} event="investment_related_article_click" position="section" context={context}>
-                {s.guideCta.label}
-              </TrackedLink>
-            </p>
-          )}
           {s.steps && <ol className="fases">{s.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
           {s.cycle && <PropertyCycle data={s.cycle} context={context} />}
           {s.settlement && <SettlementBreakdown data={s.settlement} context={context} />}
@@ -112,6 +106,15 @@ export const GuideBody = ({ locale, shared, t, n, path, cluster, toolHref, guide
           {s.declaration && <TaxDeclarationIllustration data={s.declaration} context={context} />}
           {s.brackets && <IncomeTaxBrackets irs={s.brackets.irs} highlightPct={s.brackets.highlightPct} data={s.brackets} />}
           {s.taxComparison && <TaxScenarioComparison data={s.taxComparison} context={context} />}
+          {s.certificate && <SettlementToCertificate data={s.certificate} context={context} />}
+          {/* Link to a related page after the section's components, only while that page is live. */}
+          {s.guideCta && guideHref(s.guideCta.n) && (
+            <p className="guia-cta">
+              <TrackedLink className="btn btn-outline" href={guideHref(s.guideCta.n)} event="investment_related_article_click" position="section" context={context}>
+                {s.guideCta.label}
+              </TrackedLink>
+            </p>
+          )}
           {s.pillars && (
             <InvestmentModelPillars
               content={INVESTMENT_MODEL_PILLARS[locale]}

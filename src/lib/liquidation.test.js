@@ -58,6 +58,16 @@ test('guide 17 tax scenarios match the brief', async () => {
   assert.ok(data.scenarios.find((s) => s.inclusionPct === 50).conditional);
 });
 
+// Guide 19: the settlement shows 5.360 € received; the certificate only 500 € gross and 140 € withheld (no capital).
+test('guide 19 settlement and certificate stay consistent with guides 15 and 16', async () => {
+  const { GUIDES } = await import('../content/guides.js');
+  const { example } = GUIDES.find((g) => g.n === 19).es.sections.find((s) => s.certificate).certificate;
+  const r = calc({ capital: example.capital, result: example.grossIncome, unit: 'eur' });
+  assert.deepEqual([r.recovered, r.gross, r.tax, r.net, r.liquidation], [500000, 50000, 14000, 36000, 536000]);
+  const g16 = GUIDES.find((g) => g.n === 16).es.sections.find((s) => s.declaration).declaration.example;
+  assert.deepEqual(example, g16);
+});
+
 test('euros and percent give the same result', () => {
   assert.equal(calc({ capital: 5000, result: 500, unit: 'eur' }).liquidation, 536000);
   assert.equal(convertResult({ capital: 5000, result: 10, from: 'percent', to: 'eur' }), 500);
