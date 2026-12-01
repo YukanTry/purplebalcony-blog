@@ -14,7 +14,7 @@ const PAGES = [
 // Cluster 1 guides, commercial articles and the Comodín 01 calculator, only once approved: one <url> per language
 // version that exists (Spanish, and Portuguese where translated), each listing the others (hreflang).
 const clusterEntries = (entry, pathOf) => {
-  const urls = Object.fromEntries(['es', 'pt'].filter((l) => l === 'es' || entry[l]).map((l) => [l, absoluteUrl(l, pathOf(entry, l))]));
+  const urls = Object.fromEntries(['es', 'pt', 'en'].filter((l) => l === 'es' || entry[l]).map((l) => [l, absoluteUrl(l, pathOf(entry, l))]));
   return Object.values(urls).map((url) => ({ url, changeFrequency: 'monthly', priority: 0.7, lastModified: entry.modified, alternates: { languages: urls } }));
 };
 const guideEntries = () => [

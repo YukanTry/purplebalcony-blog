@@ -82,6 +82,43 @@ const TEXTS = {
     },
     scenarioList: [['Perda total', -100], ['Perda parcial', -20], ['Resultado neutro', 0], ['Ganho hipotético', 10], ['Ganho hipotético', 20]],
   },
+  en: {
+    capital: 'Capital invested',
+    result: 'Hypothetical result',
+    unitEur: 'In euros',
+    unitPct: 'As a percentage',
+    scenarios: 'Hypothetical scenarios',
+    reset: 'Reset example',
+    example: 'Starting values: the educational example of guide 9 (€5,000 and +10%).',
+    rows: {
+      capital: 'Capital invested',
+      recovered: 'Capital recovered in the illustrative case',
+      grossGain: 'Gross gain',
+      grossLoss: 'Gross loss',
+      tax: `Illustrative tax withholding (${RATE}%)`,
+      netGain: 'Net gain',
+      netLoss: 'Net loss',
+      liquidation: 'Total hypothetical settlement',
+      netPct: 'Net result on the capital invested',
+    },
+    barRecovered: 'Capital recovered',
+    barGain: 'Net gain',
+    barLoss: 'Hypothetical loss',
+    zero: 'In this case, the amount recovered would be zero.',
+    warnTool: 'This tool is purely illustrative. The results depend on the values entered and are not Purple Balcony return forecasts.',
+    warnTax: `The calculation assumes the general ${RATE}% withholding for an individual tax resident in Portugal investing outside a business activity. It does not determine your final tax liability.`,
+    warnRisk: 'The capital invested is not guaranteed and there is a risk of partial or total loss. The calculator assumes losses limited to the amount invested and does not cover possible contractual exceptions.',
+    full: 'Explore different scenarios with our real estate settlement calculator',
+    errors: {
+      capital_required: 'Enter the capital invested.',
+      capital_positive: 'The capital must be greater than zero.',
+      capital_too_large: 'Enter a smaller amount of capital.',
+      result_required: 'Enter a hypothetical result.',
+      result_too_large: 'Enter a smaller percentage.',
+      loss_exceeds_capital: 'In this simplified version, the loss cannot exceed the capital invested.',
+    },
+    scenarioList: [['Total loss', -100], ['Partial loss', -20], ['Neutral result', 0], ['Hypothetical gain', 10], ['Hypothetical gain', 20]],
+  },
 };
 
 const formatters = (locale) => {
@@ -89,7 +126,7 @@ const formatters = (locale) => {
   const pct = new Intl.NumberFormat(HTML_LANG[locale], { maximumFractionDigits: 2, useGrouping: 'always' });
   return {
     money: (cents) => eur.format(cents / 100),
-    signedPct: (n) => `${n > 0 ? '+' : ''}${pct.format(n)} %`,
+    signedPct: (n) => `${n > 0 ? '+' : ''}${pct.format(n)}${locale === 'en' ? '' : ' '}%`,
     formatInput: (n) => pct.format(n),
   };
 };

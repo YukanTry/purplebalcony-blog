@@ -1,21 +1,21 @@
 import { formatEuros } from '@/lib/format';
 import { HTML_LANG } from '@/i18n/config';
-import { GUIDE_UI } from '@/i18n/messages/guideUi';
+import { GUIDE_UI, formatPct } from '@/i18n/messages/guideUi';
 
 // Reusable table of the general IRS marginal rates for one tax year (src/content/irs.js), server-rendered.
 // `highlightPct` marks the bracket a guide's example uses, never a recommended one. Year, region, review date,
 // source and review status always visible: a 2026 table is not a rule for later years.
-const pct = (n) => `${String(n).replace('.', ',')} %`;
 
 export const IncomeTaxBrackets = ({ irs, highlightPct, data, locale = 'es' }) => {
   const t = GUIDE_UI[locale].brackets;
+  const pct = (n) => formatPct(locale, n);
   const amount = (n) => formatEuros(locale, n);
   const date = new Intl.DateTimeFormat(HTML_LANG[locale], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(irs.referenceDate));
   const label = (upper, lower) => (lower == null ? t.upTo(amount(upper)) : upper == null ? t.over(amount(lower)) : t.between(amount(lower), amount(upper)));
   return (
     <section className="desglose tramos" aria-labelledby="tramos-titulo">
       <p className="desglose-titulo" id="tramos-titulo">{data.title}</p>
-      <p className="tramos-sub">{t.year(irs.taxYear, irs.taxRegion)}</p>
+      <p className="tramos-sub">{t.year(irs.taxYear, GUIDE_UI[locale].region ?? irs.taxRegion)}</p>
       <div className="tabela-scroll">
         <table className="tabela" aria-describedby="tramos-nota">
           <caption>{data.caption}</caption>

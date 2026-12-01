@@ -24,7 +24,7 @@ export const Nav = ({ locale, t }) => {
   const path = pagePath(usePathname());
   // Cluster pages exist in some languages only, each with its own slug: the switcher follows the page's hreflang
   // links (read once mounted) and sends any other language to its blog index, never to a 404.
-  const clusterPage = ['/contrato/', '/herramientas/', '/inversion-inmobiliaria/', '/investimento-imobiliario/'].some((p) => path.startsWith(p));
+  const clusterPage = ['/contrato/', '/agreement/', '/herramientas/', '/inversion-inmobiliaria/', '/investimento-imobiliario/', '/real-estate-investment/'].some((p) => path.startsWith(p));
   const inBlog = path === '/' || path.startsWith('/artigo-') || clusterPage;
   const alternates = Object.fromEntries(useSyncExternalStore(noSubscribe, readAlternates, () => '').split('|').filter(Boolean).map((x) => x.split(' ')));
   const langHref = (l) => (clusterPage ? alternates[l] ?? localePath(l, '/') : localePath(l, path));

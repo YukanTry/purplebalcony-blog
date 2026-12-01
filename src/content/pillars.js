@@ -27,4 +27,16 @@ export const INVESTMENT_MODEL_PILLARS = {
     cta: { href: 'https://www.purplebalcony.com/investors', label: 'Descubra os nossos projetos' },
     notice: 'A participação está sujeita às condições contratuais. O capital investido não está garantido.',
   },
+  en: {
+    title: 'Much more than an investment opportunity',
+    subtitle: 'See the work we do behind every real estate project.',
+    pillars: [
+      { key: 'local', title: 'Local knowledge', text: 'A real estate business focused on the Margem Sul, south of Lisbon.' },
+      { key: 'capital', title: 'Own capital', text: 'We take an economic stake in the projects we develop.', guide: 11, linkLabel: 'See how to invest alongside Purple Balcony' },
+      { key: 'reports', title: 'Monthly updates', text: 'Follow the renovation from the investor area.', guide: 7, linkLabel: 'See how we report on every renovation' },
+      { key: 'accounts', title: 'Accountability', text: 'An economic stake tied to the result of each operation.', guide: 9, linkLabel: 'See how the settlement works' },
+    ],
+    cta: { href: 'https://www.purplebalcony.com/investors', label: 'Discover our projects' },
+    notice: 'Participation is subject to the contract terms. The capital invested is not guaranteed.',
+  },
 };

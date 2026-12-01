@@ -35,14 +35,17 @@ const shape = (v) => {
 };
 const withoutSlug = (entry) => Object.fromEntries(Object.entries(entry).filter(([k]) => k !== 'slug'));
 
-test('Portuguese versions mirror the Spanish structure and figures', async () => {
+test('Portuguese and English versions mirror the Spanish structure and figures', async () => {
   const { COMMERCIAL_ARTICLES } = await import('./commercial.js');
-  for (const e of [...GUIDES, ...COMMERCIAL_ARTICLES].filter((x) => x.pt)) {
-    assert.ok(e.pt.slug, `${e.n ?? e.id}: Portuguese slug missing`);
-    assert.deepEqual(shape(withoutSlug(e.pt)), shape(e.es), `${e.n ?? e.id}: Portuguese structure or figures differ`);
+  for (const lang of ['pt', 'en']) {
+    for (const e of [...GUIDES, ...COMMERCIAL_ARTICLES].filter((x) => x[lang])) {
+      assert.ok(e[lang].slug, `${e.n ?? e.id}: ${lang} slug missing`);
+      assert.deepEqual(shape(withoutSlug(e[lang])), shape(e.es), `${e.n ?? e.id}: ${lang} structure or figures differ`);
+    }
   }
   assert.equal(findGuide('o-que-deve-incluir-o-contrato', 'pt').n, 3);
   assert.equal(guidePath(GUIDES.find((g) => g.n === 3), 'pt'), '/contrato/o-que-deve-incluir-o-contrato');
+  assert.equal(guidePath(GUIDES.find((g) => g.n === 3), 'en'), '/agreement/what-the-agreement-must-include');
 });
 
 test('guides under legal review never reach production', () => {

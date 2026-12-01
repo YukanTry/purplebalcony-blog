@@ -1,20 +1,20 @@
 import { formatEuros } from '@/lib/format';
 import { HTML_LANG } from '@/i18n/config';
-import { GUIDE_UI } from '@/i18n/messages/guideUi';
+import { GUIDE_UI, formatPct } from '@/i18n/messages/guideUi';
 
 // Reusable view of the general IRC rates per tax year (src/content/irc.js), server-rendered. The reference year is
 // highlighted with the reduced rate for eligible companies; later years are shown as legislated, not as fixed.
-const pct = (n) => `${String(n).replace('.', ',')} %`;
 
 export const CorporateTaxRates = ({ irc, data, locale = 'es' }) => {
   const t = GUIDE_UI[locale].irc;
+  const pct = (n) => formatPct(locale, n);
   const bt = GUIDE_UI[locale].brackets;
   const date = new Intl.DateTimeFormat(HTML_LANG[locale], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(irc.referenceDate));
   const reference = irc.generalRates.find(([year]) => year === irc.referenceYear);
   return (
     <section className="desglose tramos" aria-labelledby="irc-titulo">
       <p className="desglose-titulo" id="irc-titulo">{data.title}</p>
-      <p className="tramos-sub">{irc.taxRegion} · {t.regime}</p>
+      <p className="tramos-sub">{GUIDE_UI[locale].region ?? irc.taxRegion} · {t.regime}</p>
       <dl className="desglose-top">
         <div><dt>{t.general(irc.referenceYear)}</dt><dd>{pct(reference[1])}</dd></div>
         <div><dt>{t.reduced}</dt><dd>{pct(irc.reducedRate.ratePct)}</dd></div>

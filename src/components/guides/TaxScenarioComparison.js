@@ -2,17 +2,17 @@
 
 import { illustrativeTaxScenarios } from '@/lib/liquidation';
 import { formatEuros } from '@/lib/format';
-import { GUIDE_UI } from '@/i18n/messages/guideUi';
+import { GUIDE_UI, formatPct } from '@/i18n/messages/guideUi';
 import { track } from '@/lib/track';
 import { useTrackView } from '@/hooks/useTrackView';
 
 // Guide 17: three fixed fiscal treatments of the same illustrative income, side by side. No inputs and no simulator:
 // bars on one common scale from zero, the conditional (art. 40-A) case in the brand colour, and a table with every
 // figure in the server HTML. The highlighted difference is theoretical, never a refund.
-const pct = (n) => `${String(n).replace('.', ',')} %`;
 
 export const TaxScenarioComparison = ({ data, context, locale = 'es' }) => {
   const t = GUIDE_UI[locale].scenarios;
+  const pct = (n) => formatPct(locale, n);
   const money = (cents) => formatEuros(locale, cents / 100);
   const signed = (cents) => (cents > 0 ? `+${money(cents)}` : cents < 0 ? `−${money(-cents)}` : money(0));
   const ref = useTrackView('tax_scenario_comparison_view', context);

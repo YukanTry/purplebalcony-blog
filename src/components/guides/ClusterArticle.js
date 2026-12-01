@@ -3,7 +3,7 @@ import { HTML_LANG, localePath } from '@/i18n/config';
 import { articlesMessages } from '@/i18n/messages/articles';
 import { commonMessages } from '@/i18n/messages/common';
 import { GUIDE_UI } from '@/i18n/messages/guideUi';
-import { GUIDES, GUIDE_LOCALES, guidePath, isGuideApproved, isGuideLive } from '@/content/guides';
+import { GUIDES, GUIDE_LOCALES, findGuide, guidePath, isGuideApproved, isGuideLive, slugOf } from '@/content/guides';
 import { COMMERCIAL_ARTICLES, commercialPath, findCommercial } from '@/content/commercial';
 import { LIQUIDATION_TOOL, toolPath } from '@/content/tools';
 import { env } from '@/config/env';
@@ -110,6 +110,34 @@ export const ClusterArticle = ({ entry, id, locale, pathOf, kicker, label, clust
     </main>
   );
 };
+
+// Guide route for the languages served by one folder (/contrato: es and pt; /agreement: en).
+export const guideRoute = (locales) => ({
+  generateStaticParams: () => GUIDES
+    .filter((g) => isGuideLive(g, env.VERCEL_ENV))
+    .flatMap((g) => locales.filter((l) => slugOf(g, l)).map((locale) => ({ locale, guide: slugOf(g, locale) }))),
+  generateMetadata: async ({ params }) => {
+    const { locale, guide: slug } = await params;
+    const guide = locales.includes(locale) ? findGuide(slug, locale) : null;
+    return guide ? clusterMetadata(guide, locale, guidePath) : {};
+  },
+  Page: async ({ params }) => {
+    const { locale, guide: slug } = await params;
+    const guide = locales.includes(locale) ? findGuide(slug, locale) : null;
+    if (!guide) notFound();
+    return (
+      <ClusterArticle
+        entry={guide}
+        id={guide.n}
+        locale={locale}
+        pathOf={guidePath}
+        kicker={GUIDE_UI[locale].contractKicker}
+        label={`Purple Balcony · ${GUIDE_UI[locale].guide} ${guide.n}`}
+        withPillar
+      />
+    );
+  },
+});
 
 // Commercial article route for one language (each language has its own folder name).
 export const commercialRoute = (locale) => ({
