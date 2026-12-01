@@ -431,6 +431,117 @@ export const GUIDES = [
       ],
     },
   },
+  {
+    n: 8,
+    slug: 'como-invertir',
+    event: 88944,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: 'Cómo invertir por asociación en participación en Portugal',
+      // 162 characters as approved; a 159-character proposal is waiting for the team's OK.
+      description: 'Descubre cómo invertir en proyectos inmobiliarios de Purple Balcony: qué documentos necesitas, cómo elegir un inmueble, firmar el contrato y activar tu inversión.',
+      h1: 'Cómo se invierte: del registro en la app a la firma del contrato',
+      intro: [
+        'Para invertir por asociación en participación con Purple Balcony, crea una cuenta en nuestra aplicación, valida tu identidad y elige un proyecto inmobiliario.',
+        'Después podrás leer y firmar el contrato, realizar la transferencia y esperar a que nuestro equipo confirme el ingreso y active tu inversión. Necesitarás un número de identificación fiscal portugués (NIF), un documento de identidad y un IBAN.',
+        'Quizá hayas encontrado una vivienda en rehabilitación que te interesa y quieras saber qué necesitas para participar en su resultado económico.',
+        'No tienes que comprar personalmente el inmueble ni encargarte de la obra: nosotros gestionamos la operación inmobiliaria y tu participación queda definida en un contrato vinculado al proyecto.',
+        'Todo el recorrido, desde el registro hasta la firma, se realiza a través de la aplicación. Antes de aportar dinero, podrás conocer las condiciones de la inversión, su duración y los riesgos que supone participar en ella.',
+      ],
+      // Shown right after the intro.
+      process: {
+        title: 'Del registro a tu primera inversión',
+        subtitle: 'Conoce los pasos para participar en un proyecto inmobiliario de Purple Balcony.',
+        steps: [
+          ['Crea tu cuenta', 'Regístrate en la aplicación de Purple Balcony.'],
+          ['Valida tu identidad', 'Presenta tu NIF portugués y tu documento de identidad. Nuestro equipo revisará la información.'],
+          ['Elige tu proyecto inmobiliario', 'Consulta las oportunidades disponibles y las condiciones de participación. Indica el importe que quieres aportar.'],
+          ['Lee y firma el contrato', 'Consulta las condiciones de la operación y firma el contrato de asociación en participación en la aplicación.'],
+          ['Realiza la transferencia', 'Envía el importe a la cuenta indicada después de firmar el contrato.'],
+          ['Activación de tu inversión', 'Nuestro equipo confirma la recepción de la transferencia y activa tu participación en el proyecto.'],
+        ],
+        ctas: [
+          { href: 'https://app.purplebalcony.com/', label: 'Crear mi cuenta', primary: true },
+          { href: 'https://www.purplebalcony.com/investors', label: 'Conocer las oportunidades' },
+        ],
+        note: 'El capital invertido no está garantizado. Consulta las condiciones y riesgos de cada proyecto.',
+      },
+      sections: [
+        {
+          h: 'Crea tu cuenta y prepara la documentación',
+          p: [
+            'El primer paso es registrarte en la aplicación de Purple Balcony.',
+            'Para validar tu identidad necesitas el NIF portugués y el Cartão de Cidadão, o bien otro documento de identidad. También necesitarás el IBAN de la cuenta en la que se efectuarán los pagos correspondientes a tu inversión.',
+            'Nuestro equipo revisa la información y aprueba la cuenta una vez completada la validación. Este proceso suele llevar pocos días hábiles, aunque el plazo puede variar.',
+            'Tener la documentación preparada te permite comenzar el registro con los datos necesarios.',
+            'Crear una cuenta no significa que hayas realizado una inversión: la participación se activa después de seleccionar el proyecto, firmar su contrato y confirmar la transferencia.',
+          ],
+          // Orientative only: it asks for nothing and stores nothing.
+          checklist: {
+            title: '¿Tienes todo preparado?',
+            subtitle: 'Documentación necesaria para iniciar tu proceso de inversión.',
+            items: ['NIF portugués.', 'Cartão de Cidadão u otro documento de identidad.', 'IBAN de la cuenta donde recibirás los pagos.'],
+            done: 'Tienes preparada la documentación básica para iniciar el registro.',
+            cta: { href: 'https://app.purplebalcony.com/', label: 'Crear mi cuenta' },
+          },
+        },
+        {
+          h: 'Elige un proyecto y conoce el contrato antes de invertir',
+          p: [
+            'Con tu cuenta validada puedes consultar los proyectos disponibles y elegir la operación inmobiliaria en la que te interesa participar.',
+            'Indica el importe que quieres aportar según las condiciones de esa oportunidad. La mayoría de nuestros proyectos admite aportaciones desde 1.000 €, pero debes consultar el mínimo concreto antes de decidir.',
+            'Por ejemplo, si una vivienda en rehabilitación encaja con tus intereses, puedes revisar las condiciones económicas de su proyecto y el contrato de asociación en participación correspondiente.',
+            'Lee cómo se determina tu parte del resultado, qué duración se contempla y qué riesgos asumes.',
+            'La firma se realiza en la aplicación antes de transferir el dinero. Una vez aprobada tu identidad, puedes firmar y ordenar la transferencia el mismo día, sin que ello garantice la activación inmediata.',
+          ],
+          cta: { href: 'https://www.purplebalcony.com/investors', label: 'Explorar los proyectos de Purple Balcony' },
+        },
+        {
+          h: 'De la transferencia al seguimiento de tu inversión',
+          p: [
+            'Después de firmar el contrato, realiza la transferencia a la cuenta indicada. Cuando nuestro equipo confirma la recepción del dinero, activa tu inversión.',
+            'A partir de entonces, durante la obra, recibes un informe el día 1 de cada mes por correo electrónico y en el área del inversor.',
+            'Al finalizar el proyecto recibes la liquidación conforme al resultado y a las condiciones contractuales.',
+            'El capital permanece invertido hasta el final del proyecto y no está garantizado: puedes perder parte o la totalidad de la aportación.',
+            'No se trata de un depósito bancario ni está cubierto por el Fondo de Garantía de Depósitos portugués. Según el encuadre comunicado por Purple Balcony, tampoco se encuentra dentro del régimen de crowdfunding regulado por el Reglamento (UE) 2020/1503.',
+          ],
+          steps: [
+            'Inversión activa.',
+            'Informes mensuales durante la rehabilitación.',
+            'Consulta de informes en el área del inversor.',
+            'Finalización del proyecto.',
+            'Liquidación conforme al resultado y las condiciones contractuales.',
+          ],
+        },
+      ],
+      faqs: [
+        ['¿Cuál es la inversión mínima en Purple Balcony?', 'La mayoría de los proyectos admite aportaciones desde 1.000 €. Comprueba el importe mínimo y las demás condiciones de la oportunidad concreta en la que te interesa participar.'],
+        ['¿Qué documentos necesito para invertir?', 'Necesitas un NIF portugués, el Cartão de Cidadão u otro documento de identidad y el IBAN de la cuenta donde se efectuarán los pagos correspondientes a tu inversión.'],
+        ['¿Cuánto tarda la validación de mi identidad?', 'Habitualmente lleva pocos días hábiles, aunque puede variar. La cuenta debe estar aprobada antes de continuar con la firma del contrato.'],
+        ['¿Puedo leer el contrato antes de transferir el dinero?', 'Sí. Puedes consultar y firmar el contrato de asociación en participación en la aplicación antes de realizar la transferencia.'],
+        ['¿Cuándo empieza mi inversión en el proyecto?', 'La inversión se activa cuando nuestro equipo confirma la recepción de la transferencia y realiza la activación. Firmar el contrato u ordenar la transferencia no equivale por sí solo a tener una inversión activa.'],
+        ['¿Cómo puedo seguir el proyecto después de invertir?', 'Durante la obra recibes un informe el día 1 de cada mes por correo electrónico y en el área del inversor. Al finalizar el proyecto recibes la liquidación según el resultado y el contrato.'],
+      ],
+      closing: {
+        h: 'Descubre las oportunidades inmobiliarias de Purple Balcony',
+        p: 'Si quieres conocer las oportunidades inmobiliarias de Purple Balcony, explora los proyectos y consulta sus condiciones.',
+        p2: 'Puedes crear tu cuenta y preparar la documentación necesaria para acceder al proceso de inversión. Antes de firmar y transferir dinero, revisa el contrato, la duración prevista y los riesgos de la operación.',
+        links: [
+          { href: 'https://app.purplebalcony.com/', label: 'Acceder a la aplicación de Purple Balcony' },
+          { href: 'https://www.purplebalcony.com/investors', label: 'Consultar las oportunidades de inversión' },
+          { href: 'https://www.purplebalcony.com/', label: 'Conocer nuestro modelo de inversión' },
+        ],
+      },
+      sourcesTitle: 'Fuentes jurídicas e institucionales',
+      sources: [
+        { label: 'Purple Balcony', detail: 'Web institucional, oportunidades de inversión y aplicación.' },
+        { label: 'Decreto-Lei 231/81, de 28 de julio, Diário da República de Portugal', detail: 'Artículo 21: noción de asociación en participación. Artículo 23: forma del contrato. Artículo 24: aportaciones del asociado. Artículo 25: participación en ganancias y pérdidas. Artículo 26: obligaciones del asociante. Artículo 31: rendición de cuentas.' },
+        { label: 'Reglamento (UE) 2020/1503', detail: 'Referencia del aviso legal común del clúster.' },
+      ],
+    },
+  },
 ];
 
 // The folder each language uses for the cluster (only Spanish exists today).

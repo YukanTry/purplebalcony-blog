@@ -1,60 +1,108 @@
 import { ArticleBodyFrame } from '@/components/articles/ArticleBodyFrame';
+import { DocChecklist } from '@/components/guides/DocChecklist';
+import { TrackedLink } from '@/components/guides/TrackedLink';
+import { guideContext } from '@/lib/track';
 
-// The approved text of a cluster guide, as plain strings: intro, H2 sections (with an optional table),
-// visible FAQs, the closing with its links, and the sources (named, never linked: no authority to other
-// sites). The shared legal note comes from the frame.
-export const GuideBody = ({ locale, shared, t }) => (
-  <ArticleBodyFrame locale={locale} shared={shared}>
-    {t.intro.map((p, i) => <p key={p} className={i === 0 ? 'lead' : undefined}>{p}</p>)}
+// Click event by destination: our app or the opportunities page on www; anything else is a plain link.
+const linkEvent = (href) => {
+  if (href.startsWith('https://app.purplebalcony.com')) return 'investor_app_click';
+  if (href.includes('purplebalcony.com/investors')) return 'investment_opportunities_click';
+  return 'guide_link_click';
+};
 
-    {t.sections.map((s) => (
-      <section key={s.h} aria-label={s.h}>
-        <h2>{s.h}</h2>
-        {s.p.map((p) => <p key={p}>{p}</p>)}
-        {s.table && (
-          <div className="tabela-scroll">
-            <table className="tabela">
-              <caption>{s.table.caption}</caption>
-              <thead><tr>{s.table.head.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
-              <tbody>
-                {s.table.rows.map(([first, ...rest]) => (
-                  <tr key={first}><th scope="row">{first}</th>{rest.map((c, i) => <td key={i}>{c}</td>)}</tr>
-                ))}
-              </tbody>
-            </table>
+// The approved text of a cluster guide, as plain strings: intro (with an optional process component),
+// H2 sections (optional table, report card, checklist, CTA or steps), visible FAQs, the closing with its
+// links, and the sources (named, never linked: no authority to other sites). The legal note comes from the frame.
+export const GuideBody = ({ locale, shared, t, n, path }) => {
+  const context = guideContext({ n, path });
+  return (
+    <ArticleBodyFrame locale={locale} shared={shared}>
+      {t.intro.map((p, i) => <p key={p} className={i === 0 ? 'lead' : undefined}>{p}</p>)}
+
+      {t.process && (
+        <section className="pasos" aria-labelledby="pasos-titulo">
+          <p className="pasos-titulo" id="pasos-titulo">{t.process.title}</p>
+          <p className="pasos-sub">{t.process.subtitle}</p>
+          <ol>{t.process.steps.map(([h, text]) => <li key={h}><strong>{h}</strong><span>{text}</span></li>)}</ol>
+          <div className="pasos-acoes">
+            {t.process.ctas.map((c) => (
+              <TrackedLink
+                key={c.href}
+                className={c.primary ? 'btn btn-gold' : 'btn btn-outline'}
+                href={c.href}
+                event={c.primary ? 'investment_registration_cta_click' : linkEvent(c.href)}
+                position="process"
+                context={context}
+              >
+                {c.label}
+              </TrackedLink>
+            ))}
           </div>
-        )}
-        {s.card && (
-          <figure className="informe">
-            <header><strong>{s.card.title}</strong><span>{s.card.subtitle}</span></header>
-            <dl>{s.card.blocks.map(([h, text]) => <div key={h}><dt>{h}</dt><dd>{text}</dd></div>)}</dl>
-            <ul>{s.card.foot.map((f) => <li key={f}>{f}</li>)}</ul>
-            <figcaption>{s.card.note}</figcaption>
-          </figure>
-        )}
-        {s.steps && <ol className="fases">{s.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
-      </section>
-    ))}
+          <p className="pasos-aviso">{t.process.note}</p>
+        </section>
+      )}
 
-    <h2>Preguntas frecuentes</h2>
-    <dl className="faq">
-      {t.faqs.map(([q, a]) => (
-        <div key={q}><dt>{q}</dt><dd>{a}</dd></div>
+      {t.sections.map((s) => (
+        <section key={s.h} aria-label={s.h}>
+          <h2>{s.h}</h2>
+          {s.p.map((p) => <p key={p}>{p}</p>)}
+          {s.table && (
+            <div className="tabela-scroll">
+              <table className="tabela">
+                <caption>{s.table.caption}</caption>
+                <thead><tr>{s.table.head.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+                <tbody>
+                  {s.table.rows.map(([first, ...rest]) => (
+                    <tr key={first}><th scope="row">{first}</th>{rest.map((c, i) => <td key={i}>{c}</td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {s.card && (
+            <figure className="informe">
+              <header><strong>{s.card.title}</strong><span>{s.card.subtitle}</span></header>
+              <dl>{s.card.blocks.map(([h, text]) => <div key={h}><dt>{h}</dt><dd>{text}</dd></div>)}</dl>
+              <ul>{s.card.foot.map((f) => <li key={f}>{f}</li>)}</ul>
+              <figcaption>{s.card.note}</figcaption>
+            </figure>
+          )}
+          {s.checklist && <DocChecklist data={s.checklist} context={context} />}
+          {s.cta && (
+            <p className="guia-cta">
+              <TrackedLink className="btn btn-outline" href={s.cta.href} event={linkEvent(s.cta.href)} position="section" context={context}>
+                {s.cta.label}
+              </TrackedLink>
+            </p>
+          )}
+          {s.steps && <ol className="fases">{s.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
+        </section>
       ))}
-    </dl>
 
-    <h2 id="fim">{t.closing.h}</h2>
-    <p>{t.closing.p}</p>
-    {t.closing.p2 && <p>{t.closing.p2}</p>}
-    <ul className="guia-links">
-      {t.closing.links.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
-    </ul>
+      <h2>Preguntas frecuentes</h2>
+      <dl className="faq">
+        {t.faqs.map(([q, a]) => (
+          <div key={q}><dt>{q}</dt><dd>{a}</dd></div>
+        ))}
+      </dl>
 
-    <h2>{t.sourcesTitle}</h2>
-    <ul className="fontes">
-      {t.sources.map((s) => (
-        <li key={s.label + (s.detail ?? '')}>{s.label}{s.detail && <span>. {s.detail}</span>}</li>
-      ))}
-    </ul>
-  </ArticleBodyFrame>
-);
+      <h2 id="fim">{t.closing.h}</h2>
+      <p>{t.closing.p}</p>
+      {t.closing.p2 && <p>{t.closing.p2}</p>}
+      <ul className="guia-links">
+        {t.closing.links.map((l) => (
+          <li key={l.href}>
+            <TrackedLink href={l.href} event={linkEvent(l.href)} position="closing" context={context}>{l.label}</TrackedLink>
+          </li>
+        ))}
+      </ul>
+
+      <h2>{t.sourcesTitle}</h2>
+      <ul className="fontes">
+        {t.sources.map((s) => (
+          <li key={s.label + (s.detail ?? '')}>{s.label}{s.detail && <span>. {s.detail}</span>}</li>
+        ))}
+      </ul>
+    </ArticleBodyFrame>
+  );
+};

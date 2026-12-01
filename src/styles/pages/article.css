@@ -85,3 +85,28 @@
 .texto .informe ul{margin:0;gap:4px;font-size:14.5px;color:var(--muted)}
 .informe figcaption{margin-top:12px;font-size:13.5px;color:var(--muted);font-style:italic}
 @media (max-width:720px){.informe dl{grid-template-columns:1fr}}
+.pasos{margin:32px 0 8px;padding:22px;border-radius:var(--r-lg);background:#fff;box-shadow:0 0 0 1px var(--border)}
+.pasos-titulo{font:700 clamp(20px,2vw,24px)/1.25 var(--serif);color:var(--ink)}
+.pasos-sub{margin-top:6px;color:var(--muted);font-size:16px}
+.texto .pasos ol{list-style:none;counter-reset:paso;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.texto .pasos li{counter-increment:paso;padding:14px 14px 14px 52px;background:var(--purple-pale);border-radius:var(--r-md);display:grid;align-content:start;gap:4px;font-size:15.5px;line-height:1.45}
+.texto .pasos li::before{content:counter(paso);top:14px;left:14px;width:26px;height:26px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font:700 13px/1 var(--sans)}
+.pasos strong{color:var(--ink)}
+.pasos-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.pasos-aviso{margin-top:14px;font-size:14px;color:var(--muted)}
+.checklist{margin:24px 0 0;padding:20px;border-radius:var(--r-lg);background:var(--purple-pale)}
+.checklist-titulo{font:700 20px/1.3 var(--serif);color:var(--ink)}
+.checklist-sub{margin-top:4px;color:var(--muted);font-size:15.5px}
+.texto .checklist ul{margin:14px 0 0;gap:8px}
+.texto .checklist li{padding-left:0}
+.texto .checklist li::before{display:none}
+.checklist label{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;background:#fff;border-radius:var(--r-md);cursor:pointer;font-size:16px}
+.checklist input{width:20px;height:20px;accent-color:var(--purple);flex:none}
+.checklist-progreso{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700;font-size:14px;color:var(--purple)}
+.checklist-progreso .barra{flex:1;max-width:260px;height:8px;border-radius:99px;background:#fff;overflow:hidden}
+.checklist-progreso .barra i{display:block;height:100%;background:var(--purple);transition:width .25s}
+.checklist-ok{margin-top:12px;font-weight:600;color:var(--ink)}
+.checklist .btn{margin-top:16px}
+.guia-cta{margin-top:22px}
+@media (max-width:720px){.texto .pasos ol{grid-template-columns:1fr}.pasos-acoes .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.checklist-progreso .barra i{transition:none}}

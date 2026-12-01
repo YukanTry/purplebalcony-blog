@@ -93,7 +93,7 @@ const GuidePage = async ({ params }) => {
           <p className="meta-artigo">Purple Balcony · Guía {guide.n}</p>
         </div>
       </section>
-      <GuideBody locale={LOCALE} shared={shared} t={t} />
+      <GuideBody locale={LOCALE} shared={shared} t={t} n={guide.n} path={guidePath(guide)} />
       <FixedCta label={common.investNow} />
     </main>
   );
