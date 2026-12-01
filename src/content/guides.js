@@ -986,6 +986,99 @@ export const GUIDES = [
       ],
     },
   },
+  {
+    n: 14,
+    slug: 'como-tributan-los-rendimientos',
+    event: 88952,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: 'El rendimiento inmobiliario y su dimensión fiscal',
+      description: 'Conoce cómo tributan en el IRS portugués los rendimientos de una asociación en participación: categoría E, retención del 28 %, capital y declaración fiscal.',
+      h1: 'Del resultado del proyecto al rendimiento que recibes',
+      intro: [
+        'Cuando un proyecto inmobiliario de Purple Balcony genera una ganancia para el asociado, ese rendimiento se encuadra en la categoría E del IRS portugués y, en el régimen general, está sujeto a una retención del 28 %.',
+        'La restitución de tu aportación original no constituye por sí misma un rendimiento.',
+        'Esta guía se dirige a personas físicas residentes fiscales en Portugal continental que invierten fuera de una actividad empresarial o profesional.',
+        'La transformación de una vivienda tiene una dimensión económica que se concreta al cerrar las cuentas de la operación. Nosotros gestionamos la compra, la rehabilitación y la venta del inmueble, mientras tú participas en el resultado según las condiciones del contrato.',
+        'Conocer de antemano cómo se distingue el capital del rendimiento y cómo interviene el impuesto permite comprender mejor las cifras de una liquidación inmobiliaria y las obligaciones fiscales que pueden acompañarla.',
+      ],
+      sections: [
+        {
+          h: 'La diferencia entre tu aportación y el rendimiento del proyecto',
+          p: [
+            'Cuando finaliza una operación, el importe que corresponde al asociado se determina conforme al contrato y a las cuentas del proyecto.',
+            'Si existe una ganancia y se restituye íntegramente la aportación, la liquidación distingue ambos conceptos.',
+            'El artículo 5.2.l del Código del IRS, consultado en el Portal das Finanças el 1 de diciembre de 2026, clasifica los rendimientos de la asociación en participación como rentas de capital de la categoría E.',
+            'Imagina una aportación de 1.000 € y una ganancia bruta hipotética de 100 €. En este ejemplo, los 1.000 € corresponden a la restitución del capital y los 100 € al rendimiento sujeto a tributación.',
+            'Es una ilustración fiscal, no una previsión de resultados. El capital invertido no está garantizado y la operación puede generar pérdidas.',
+          ],
+          // Shown only while guide 9 is live in this environment.
+          guideCta: { n: 9, label: 'Conoce cómo se cierra una operación inmobiliaria' },
+        },
+        {
+          h: 'Del rendimiento bruto al importe que recibes',
+          p: [
+            'El artículo 71.1.a del Código del IRS establece la retención liberatoria general del 28 % para los rendimientos de capital obtenidos en Portugal y pagados por entidades con el nexo territorial y la contabilidad organizada exigidos por la norma.',
+            'Conforme al artículo 7.3.a.2, los rendimientos de esta modalidad tributan cuando se ponen a disposición del asociado.',
+            'En el funcionamiento descrito por Purple Balcony, nosotros practicamos la retención correspondiente y entregamos el impuesto a la administración tributaria.',
+            'Siguiendo el ejemplo anterior, sobre los 100 € de ganancia se retienen 28 €. El rendimiento neto es de 72 € y, si se devuelve íntegramente el capital, el importe recibido asciende a 1.072 €.',
+            'Las tasas y el tratamiento pueden variar en situaciones fiscales distintas.',
+          ],
+          // Static illustrative settlement; its figures come from the shared calculation (src/lib/liquidation.js).
+          settlement: {
+            label: 'Ejemplo ilustrativo',
+            title: 'Del capital al rendimiento neto',
+            contributedCapital: 1000,
+            grossIncome: 100,
+            scenario: { type: 'illustrative', taxResidence: 'Portugal continental', taxpayerType: 'individual', taxContext: 'general withholding regime' },
+            disclaimer: 'Ejemplo fiscal hipotético con restitución íntegra del capital y retención del 28 %. No representa una rentabilidad prevista ni garantizada. El impuesto definitivo puede variar si se opta por el englobamento.',
+            cta: { href: 'https://www.purplebalcony.com/investors', label: 'Descubrir las oportunidades de inversión' },
+          },
+        },
+        {
+          h: 'Una retención definitiva o la opción de integrar los rendimientos',
+          p: [
+            'Si mantienes la tributación liberatoria, el rendimiento sujeto a retención definitiva normalmente no debe incluirse en el Anexo E.',
+            'Esto no significa que estés dispensado de presentar la declaración anual: esa obligación depende de tu situación y de las condiciones del artículo 58.',
+            'Los artículos 71.9 y 71.10 permiten optar por el englobamento, es decir, integrar los rendimientos en el cálculo general del IRS.',
+            'La retención pasa a ser un pago a cuenta, y el artículo 22.5 exige incluir los demás rendimientos de la misma categoría.',
+            'El artículo 40-A contempla considerar únicamente el 50 % del rendimiento elegible si se opta por englobar, la entidad pagadora tiene sede o dirección efectiva portuguesa, está sujeta y no exenta de IRC y los rendimientos distribuidos han tributado efectivamente.',
+            'Su aplicación requiere comprobar las condiciones, no es automática.',
+          ],
+        },
+      ],
+      faqs: [
+        ['¿Pago IRS sobre el capital que me devuelven?', 'La mera restitución de la aportación original no constituye rendimiento de capital. En una liquidación con ganancia, el rendimiento se distingue del principal; otras operaciones, como una cesión, pueden tener un tratamiento diferente.'],
+        ['¿Quién entrega el impuesto al Estado?', 'En el régimen ordinario descrito para Purple Balcony, la entidad pagadora practica la retención sobre el rendimiento y la ingresa ante la administración tributaria portuguesa.'],
+        ['¿Tengo que declarar los rendimientos en el Anexo E?', 'Según el Portal das Finanças, normalmente se incluyen cuando no hubo retención o cuando eliges el englobamento. No incluir un rendimiento sometido a retención definitiva no implica quedar exento de presentar la declaración anual.'],
+        ['¿Englobar significa pagar impuestos únicamente sobre la mitad de la ganancia?', 'No necesariamente. El artículo 40-A.3 permite considerar el 50 % del rendimiento cuando se cumplen sus requisitos. No significa una reducción automática del impuesto final ni confirma que todos los proyectos reúnan esas condiciones.'],
+        ['¿Se aplican estas mismas reglas si vivo fuera de Portugal continental?', 'No necesariamente. La residencia fiscal, los regímenes regionales y los convenios internacionales pueden modificar el tratamiento. Las inversiones realizadas mediante sociedades también requieren un análisis distinto.'],
+        ['¿Cómo se tratan los impuestos si el proyecto termina con pérdidas?', 'Si no existe un rendimiento positivo distribuido, no hay una ganancia sobre la que aplicar la retención ilustrada. El posible tratamiento fiscal de una pérdida exige un análisis separado y no implica automáticamente una deducción en el IRS.'],
+      ],
+      closing: {
+        h: 'Conoce la dimensión económica de tu próxima inversión',
+        p: 'Explora las oportunidades inmobiliarias de Purple Balcony y conoce las condiciones de cada proyecto antes de participar.',
+        p2: 'En las siguientes guías explicamos la retención, el Anexo E, el englobamento, las pérdidas, los documentos fiscales y la inversión a través de sociedades. Consulta con tu profesional fiscal qué tratamiento corresponde a tu situación.',
+        links: [
+          { href: 'https://www.purplebalcony.com/investors', label: 'Descubrir las oportunidades de inversión' },
+          { href: 'https://www.purplebalcony.com/', label: 'Conocer nuestro modelo inmobiliario' },
+          { href: 'https://blog.purplebalcony.com/', label: 'Explorar las guías de inversión' },
+        ],
+        // Shown only while guide 8 / the calculator are live in this environment.
+        guideLinks: [{ n: 8, label: 'Descubre cómo participar en nuestros proyectos' }],
+        toolLink: 'Explora un ejemplo de liquidación inmobiliaria',
+      },
+      sourcesTitle: 'Fuentes fiscales',
+      sourcesNote: 'Normativa consultada en el Portal das Finanças el 1 de diciembre de 2026.',
+      sources: [
+        { label: 'Código del IRS portugués, Portal das Finanças', detail: 'Artículo 5.2.l: rendimientos de capital de categoría E. Artículo 7.3.a.2: momento de tributación. Artículo 22.5: englobamento de los rendimientos de la misma categoría. Artículo 40-A.3: consideración del 50 % del rendimiento elegible. Artículo 58: dispensa de presentación de la declaración. Artículo 71: retención liberatoria del 28 % y opción por el englobamento (71.9 y 71.10).' },
+        { label: 'Portal das Finanças', detail: 'Información sobre el tratamiento declarativo de los rendimientos de capital.' },
+        { label: 'Purple Balcony', detail: 'Información institucional, oportunidades de inversión, aplicación y blog.' },
+      ],
+    },
+  },
 ];
 
 // The folder each language uses for the cluster (only Spanish exists today).

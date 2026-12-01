@@ -2,6 +2,7 @@ import { ArticleBodyFrame } from '@/components/articles/ArticleBodyFrame';
 import { DocChecklist } from '@/components/guides/DocChecklist';
 import { RenovationShowcase } from '@/components/guides/RenovationShowcase';
 import { PropertyCycle } from '@/components/guides/PropertyCycle';
+import { SettlementBreakdown } from '@/components/guides/SettlementBreakdown';
 import { InvestmentModelPillars } from '@/components/guides/InvestmentModelPillars';
 import { INVESTMENT_MODEL_PILLARS } from '@/content/pillars';
 import { TrackedLink } from '@/components/guides/TrackedLink';
@@ -97,6 +98,7 @@ export const GuideBody = ({ locale, shared, t, n, path, toolHref, guideHref = ()
           )}
           {s.steps && <ol className="fases">{s.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
           {s.cycle && <PropertyCycle data={s.cycle} context={context} />}
+          {s.settlement && <SettlementBreakdown data={s.settlement} context={context} />}
           {s.pillars && (
             <InvestmentModelPillars
               content={INVESTMENT_MODEL_PILLARS[locale]}
@@ -128,9 +130,15 @@ export const GuideBody = ({ locale, shared, t, n, path, toolHref, guideHref = ()
             <TrackedLink href={g.href} event="investment_related_article_click" position="closing" context={context}>{g.label}</TrackedLink>
           </li>
         ))}
+        {t.closing.toolLink && toolHref && (
+          <li>
+            <TrackedLink href={toolHref} event="settlement_calculator_click" position="closing" context={context}>{t.closing.toolLink}</TrackedLink>
+          </li>
+        )}
       </ul>
 
       <h2>{t.sourcesTitle}</h2>
+      {t.sourcesNote && <p className="fontes-nota">{t.sourcesNote}</p>}
       <ul className="fontes">
         {t.sources.map((s) => (
           <li key={s.label + (s.detail ?? '')}>{s.label}{s.detail && <span>. {s.detail}</span>}</li>
