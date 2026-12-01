@@ -1,0 +1,443 @@
+// Cluster 1 guides ("El contrato y sus impuestos"). Spanish is the original; each text is the version approved
+// editorially in Tontin, verbatim. `legal: 'approved'` only after the lawyer/accountant and Pedro sign it off:
+// until then a guide stays out of production, the sitemap and the blog index (see isGuideLive).
+
+
+const CTA = [
+  { href: 'https://www.purplebalcony.com/investors', label: 'Consultar las oportunidades de inversión' },
+  { href: 'https://www.purplebalcony.com/', label: 'Conocer nuestro modelo de inversión' },
+  { href: 'https://blog.purplebalcony.com/', label: 'Explorar el blog de Purple Balcony' },
+];
+
+export const GUIDES = [
+  {
+    n: 3,
+    slug: "que-debe-incluir-el-contrato",
+    event: 88939,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: "Contrato de asociación en participación inmobiliario",
+      description: "Conoce qué debe incluir un contrato de asociación en participación inmobiliario en Portugal, qué cláusulas debes revisar y cómo funciona en Purple Balcony.",
+      h1: "Contrato de asociación en participación inmobiliario: qué debe incluir",
+      intro: [
+        "Antes de participar en un proyecto inmobiliario en Portugal, el contrato de asociación en participación te permite conocer las condiciones de tu aportación y cómo participarás en los resultados. Conviene comprobar el importe, el reparto de beneficios y pérdidas, los límites de responsabilidad, la duración del proyecto y la información que recibirás durante su desarrollo.",
+        "Imagina que has encontrado una vivienda que se va a rehabilitar y quieres participar en la operación sin adquirir directamente el inmueble. El siguiente paso es entender qué establece el contrato que vincula tu inversión con ese proyecto.",
+        "En Purple Balcony, cada inversión tiene su propio contrato, que puedes leer antes de transferir el dinero. Conocer las condiciones desde el principio te ayuda a entender qué papel tienes como asociado, cómo se gestionará la operación y de qué dependerá el resultado económico. Firmar un contrato no garantiza la recuperación del capital.",
+      ],
+      sections: [
+        {
+          h: "Qué exige la ley portuguesa para formalizar el contrato",
+          p: [
+            "La asociación en participación está regulada por los artículos 21 a 31 del Decreto-Lei 231/81, de 28 de julio, publicado en el Diário da República de Portugal.",
+            "El artículo 23.1 no impone una forma especial al contrato, excepto cuando la naturaleza de los bienes aportados la exige. Para una aportación dineraria, como las contempladas en Purple Balcony, esa excepción no resulta aplicable por la naturaleza del aporte.",
+            "Hay condiciones que merecen especial atención. Según el artículo 23.2, las cláusulas que excluyen al asociado de las pérdidas o establecen una responsabilidad ilimitada solo pueden probarse por escrito. El artículo 24.4 establece que debe atribuirse contractualmente un valor monetario a la aportación.",
+          ],
+        },
+        {
+          h: "Las cláusulas que conviene revisar antes de invertir",
+          p: [
+            "Comprueba cuánto debes aportar y cuándo, porque el retraso puede suspender tus derechos salvo pacto contrario (art. 24.5). Revisa cómo se distribuyen los beneficios y las pérdidas: si no se establece un criterio, entran en juego las reglas supletorias del artículo 25.3, que pueden llevar a un reparto por mitades.",
+            "El artículo 25.4 limita, como regla general, la participación en las pérdidas al valor de la aportación, aunque una cláusula escrita puede establecer una responsabilidad ilimitada.",
+            "Comprueba también el objeto y la duración de la operación: el artículo 27 contempla la extinción al completarse su objeto.",
+            "Finalmente, revisa las condiciones de información y rendición de cuentas previstas en los artículos 26 y 31. Estas cláusulas ayudan a comprender tanto las posibilidades económicas del proyecto como las obligaciones que asumes.",
+          ],
+          table: {
+            caption: "Consulta rápida de las cláusulas del contrato",
+            head: ["Cláusula", "Qué debe revisar el inversor", "Referencia"],
+            rows: [
+              ["Aportación", "Importe y condiciones de aportación", "Art. 24"],
+              ["Forma del contrato", "Formalización y cláusulas que requieren prueba escrita", "Art. 23"],
+              ["Beneficios", "Criterios de reparto", "Art. 25"],
+              ["Pérdidas", "Límites y excepciones contractuales", "Arts. 23 y 25"],
+              ["Duración", "Objeto y causas de extinción", "Art. 27"],
+              ["Información", "Derechos de información del asociado", "Art. 26"],
+              ["Rendición de cuentas", "Condiciones y periodicidad", "Art. 31"],
+            ],
+          },
+        },
+        {
+          h: "Cómo funciona el contrato de Purple Balcony",
+          p: [
+            "En Purple Balcony vinculamos cada inversión a un proyecto concreto mediante un contrato con plazo definido.",
+            "Puedes acceder al documento en la aplicación, leer las condiciones y firmarlo antes de realizar la transferencia. No publicamos un modelo genérico para descargar: cada inversor recibe el contrato correspondiente a su operación.",
+            "Durante la obra enviamos un informe el día 1 de cada mes y, al finalizar, presentamos la liquidación según el resultado del proyecto.",
+            "Este modelo no es un depósito bancario ni está cubierto por el Fondo de Garantía de Depósitos portugués. Tampoco se enmarca en el régimen de crowdfunding regulado por el Reglamento (UE) 2020/1503. El capital no está garantizado: puedes perderlo parcial o totalmente y permanece invertido hasta el final del proyecto.",
+          ],
+        },
+      ],
+      faqs: [
+        ["¿Tengo que firmar el contrato ante notario?", "La ley portuguesa no exige una forma especial por tratarse de una asociación en participación. Cuando la aportación es en dinero, no resulta aplicable la excepción por la naturaleza de los bienes del artículo 23.1."],
+        ["¿Puedo descargar un modelo de contrato de Purple Balcony?", "No publicamos un modelo genérico. Recibes el documento completo de tu proyecto en la aplicación antes de firmarlo."],
+        ["¿Qué ocurre si el contrato no indica cómo se reparten los beneficios?", "Se aplican las reglas supletorias del artículo 25 del Decreto-Lei 231/81. Conviene conocer el criterio concreto establecido para tu participación antes de aportar capital."],
+        ["¿Puede el contrato establecer pérdidas superiores a mi aportación?", "La regla general del artículo 25.4 limita las pérdidas al valor aportado. Una cláusula de responsabilidad ilimitada puede modificar ese límite y solo puede probarse por escrito, por lo que debes revisar las condiciones concretas."],
+        ["¿Cómo conozco la evolución de mi inversión?", "Purple Balcony envía un informe mensual durante la obra, el día 1 de cada mes. Al finalizar el proyecto se presenta la liquidación según su resultado."],
+        ["¿El contrato garantiza que recuperaré mi inversión?", "No. La existencia de un contrato no elimina los riesgos económicos de la operación ni garantiza la recuperación del capital."],
+      ],
+      closing: {
+        h: "Conoce las condiciones de tu próximo proyecto inmobiliario",
+        p: "Si te interesa participar en una rehabilitación inmobiliaria, puedes explorar las oportunidades de Purple Balcony y conocer las condiciones de cada proyecto. Antes de realizar cualquier aportación, tendrás acceso al contrato correspondiente. Comprender cómo se establece tu participación, qué información recibirás y qué riesgos asumes forma parte de conocer la oportunidad.",
+        links: [
+          { href: "https://blog.purplebalcony.com/es/artigo-contrato-associacao-participacao", label: "Conocer la asociación en participación" },
+          { href: "https://www.purplebalcony.com/investors", label: "Consultar las oportunidades de inversión" },
+          { href: "https://www.purplebalcony.com/", label: "Conocer el modelo de Purple Balcony" },
+        ],
+      },
+      sourcesTitle: "Fuentes jurídicas",
+      sources: [
+        { label: "Decreto-Lei 231/81, de 28 de julio, Diário da República de Portugal", detail: "Artículo 23: forma del contrato. Artículo 24: aportaciones del asociado. Artículo 25: participación en ganancias y pérdidas. Artículo 26: obligaciones del asociante. Artículo 27: extinción de la asociación. Artículo 31: rendición de cuentas." },
+        { label: "Reglamento (UE) 2020/1503" },
+      ],
+    },
+  },
+  {
+    n: 4,
+    slug: 'derechos-y-deberes-de-las-partes',
+    event: 88940,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: 'Asociante y asociado: derechos y deberes en Portugal',
+      description: 'Descubre qué obligaciones tiene Purple Balcony como asociante, qué derechos tienes como asociado y cómo se reparten las responsabilidades durante la inversión.',
+      h1: 'Asociante y asociado: derechos y deberes de cada parte',
+      intro: [
+        'En una asociación en participación inmobiliaria, el asociante gestiona la actividad económica y el asociado aporta capital y participa en sus resultados según el contrato. En Purple Balcony, nosotros gestionamos el proyecto inmobiliario, mientras tú tienes derecho a recibir información y a conocer las cuentas de la operación.',
+        'Imagina que participas en la rehabilitación de una vivienda. No necesitas coordinar personalmente a quienes ejecutan la obra ni encargarte de su posterior venta. Sin embargo, delegar la gestión no significa renunciar a conocer lo que sucede con el proyecto.',
+        'La legislación portuguesa establece obligaciones para quien dirige la actividad y reconoce determinados derechos a quien participa en ella. Entender esta relación te permite valorar qué responsabilidades asumes, cuáles corresponden a Purple Balcony y cómo puedes seguir la evolución de tu inversión sin intervenir en la gestión ordinaria del inmueble. La participación en los resultados conlleva riesgos económicos.',
+      ],
+      sections: [
+        {
+          h: 'Qué responsabilidades asumimos como asociante',
+          p: [
+            'El artículo 26 del Decreto-Lei 231/81, de 28 de julio, publicado en el Diário da República de Portugal, exige al asociante actuar con la diligencia de un gestor prudente y ordenado.',
+            'También debe preservar las bases esenciales de la asociación: no puede paralizar la actividad ni modificar su objeto o la forma jurídica de explotación sin consentimiento del asociado.',
+            'Debe abstenerse de competir con la actividad objeto de la asociación, salvo pacto permitido, y facilitar la información que justifiquen la naturaleza y el objeto del contrato.',
+            'Si el contrato exige consentimiento previo para determinados actos y el asociante actúa sin obtenerlo, responde por los daños causados, conforme al artículo 26.3.',
+            'Esta distribución de responsabilidades permite distinguir la gestión de la operación de los derechos contractuales del inversor.',
+          ],
+        },
+        {
+          h: 'Qué derechos y obligaciones tienes como asociado',
+          p: [
+            'Como asociado, debes realizar la aportación acordada. El artículo 24.5 prevé la suspensión de tus derechos si te retrasas en efectuarla, salvo pacto contrario.',
+            'Tu participación en los resultados se rige por el contrato. La regla general del artículo 25.4 limita las pérdidas al valor aportado, pero cabe pactar responsabilidad ilimitada, cuya prueba exige forma escrita según el artículo 23.2.',
+            'Los artículos 26 y 31 reconocen el derecho a recibir información y cuentas. Estas últimas deben presentarse en las fechas previstas para la participación y, al menos, anualmente.',
+            'También puedes dar o negar tu consentimiento cuando el contrato lo exija. Si participan varios asociados, cada uno puede ejercer individualmente los derechos de información y control, salvo regulación contractual distinta (artículo 22.2).',
+          ],
+        },
+        {
+          h: 'Cómo se traduce esta relación en un proyecto de Purple Balcony',
+          p: [
+            'En Purple Balcony nos encargamos de gestionar la rehabilitación y la venta del inmueble.',
+            'Como inversor, puedes seguir el desarrollo del proyecto mediante los informes mensuales, sin asumir la dirección cotidiana de la obra. El contrato establece las condiciones de tu participación y permite distinguir qué decisiones corresponden al gestor y cuáles requieren tu consentimiento.',
+            'Esta separación entre gestión y aportación de capital es una característica del modelo, pero no elimina los riesgos. El capital permanece invertido hasta el final del proyecto y no está garantizado: puedes perder parte o la totalidad de tu aportación.',
+            'Según el encuadre del modelo de Purple Balcony, no se trata de un depósito bancario ni está cubierto por el Fondo de Garantía de Depósitos portugués, y no se enmarca en el régimen de crowdfunding regulado por el Reglamento (UE) 2020/1503.',
+          ],
+        },
+      ],
+      faqs: [
+        ['¿Tengo que tomar decisiones sobre la obra como inversor?', 'No intervienes en la gestión ordinaria de la rehabilitación. Purple Balcony dirige la operación y tú puedes seguirla mediante los informes y ejercer los derechos que establezcan la ley y el contrato.'],
+        ['¿Qué ocurre si cambian los socios o administradores de Purple Balcony?', 'Según el artículo 26.4 del Decreto-Lei 231/81, esos cambios no afectan a la asociación en participación, salvo disposición legal o contractual en contrario.'],
+        ['¿Respondo por las obligaciones de otros inversores del proyecto?', 'El artículo 22.1 establece que la solidaridad entre asociados no se presume. Debes comprobar las condiciones de tu propio contrato.'],
+        ['¿Puedo solicitar información sin depender de otros asociados?', 'Sí. El artículo 22.2 permite ejercer individualmente los derechos de información y control, salvo que el contrato establezca otra regulación.'],
+        ['¿Qué ocurre si me retraso en realizar mi aportación?', 'El artículo 24.5 prevé la suspensión de tus derechos como asociado mientras exista el retraso, salvo pacto en contrario.'],
+        ['¿La obligación de gestionar con diligencia garantiza beneficios?', 'No. Las obligaciones del asociante no garantizan la rentabilidad ni la recuperación de tu capital. El resultado depende de la operación inmobiliaria.'],
+      ],
+      closing: {
+        h: 'Conoce las oportunidades de Purple Balcony',
+        p: 'Si te interesa participar en un proyecto inmobiliario sin encargarte personalmente de su gestión, puedes conocer las oportunidades de Purple Balcony. Revisar quién asume las responsabilidades de la operación, qué información recibirás y qué derechos establece el contrato te ayudará a comprender las condiciones y los riesgos de tu participación.',
+        links: CTA,
+      },
+      sourcesTitle: 'Fuentes jurídicas',
+      sources: [
+        { label: 'Decreto-Lei 231/81, de 28 de julio, publicado en el Diário da República de Portugal', detail: 'Artículo 22: pluralidad de asociados. Artículo 23: forma del contrato. Artículo 24: aportaciones del asociado. Artículo 25: participación en beneficios y pérdidas. Artículo 26: obligaciones del asociante. Artículo 31: rendición de cuentas.' },
+      ],
+    },
+  },
+  {
+    n: 5,
+    slug: 'asociacion-en-participacion-vs-sociedad',
+    event: 88941,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: 'Asociación en participación o sociedad: diferencias',
+      description: 'Descubre las diferencias entre una asociación en participación y una sociedad mercantil, y cómo puedes participar en un proyecto inmobiliario de Purple Balcony.',
+      h1: 'Asociación en participación o sociedad: las diferencias',
+      intro: [
+        'Una asociación en participación permite participar en los resultados de una actividad económica sin constituir una nueva sociedad ni adquirir acciones o participaciones sociales. En Purple Balcony utilizamos este contrato para vincular tu aportación a un proyecto inmobiliario concreto, sin que te conviertas en socio de nuestra empresa.',
+        'Imagina que encuentras una vivienda cuya rehabilitación te interesa como oportunidad de inversión. Puedes querer participar en el resultado de su transformación y venta sin entrar en el capital social de la promotora ni compartir la gestión de su actividad empresarial.',
+        'Esta distinción es precisamente lo que caracteriza a nuestro modelo contractual. Nosotros nos encargamos de desarrollar la operación inmobiliaria y tú participas en sus resultados conforme a las condiciones acordadas.',
+        'Entender la diferencia entre ser asociado y ser socio te ayuda a identificar qué derechos adquieres, qué responsabilidades asumes y a qué riesgos está expuesto tu capital.',
+      ],
+      sections: [
+        {
+          h: 'Participar en una actividad no es constituir una sociedad',
+          p: [
+            'En Portugal, el Decreto-Lei 231/81, de 28 de julio, regula la asociación en participación en sus artículos 21 a 31. Esta figura contractual no crea una persona jurídica independiente, ni exige constituir y registrar una nueva sociedad o establecer un capital social propio para la asociación.',
+            'En una sociedad mercantil constituida, en cambio, existe una personalidad jurídica propia, un registro y un capital social conforme al tipo societario. La gestión corresponde a sus órganos sociales.',
+            'El Supremo Tribunal de Justicia de Portugal distingue ambas figuras por la ausencia de patrimonio común y de voluntad de constituir una sociedad en la asociación en participación.',
+            'Por eso, participar en los resultados de una actividad no equivale jurídicamente a adquirir una parte de la empresa que la desarrolla.',
+          ],
+          table: {
+            caption: 'Asociación en participación y sociedad mercantil, comparadas',
+            head: ['Característica', 'Asociación en participación', 'Sociedad mercantil'],
+            rows: [
+              ['Personalidad jurídica propia', 'No', 'Sí'],
+              ['Registro societario propio', 'No', 'Sí'],
+              ['Capital social propio', 'No', 'Según tipo societario'],
+              ['Gestión', 'Asociante', 'Órganos sociales'],
+              ['Relación con terceros', 'Asociante', 'Sociedad'],
+              ['Acciones o participaciones sociales', 'No se adquieren', 'Según tipo societario'],
+              ['Responsabilidad por pérdidas', 'Limitada por regla general a la aportación, salvo pacto distinto', 'Según tipo societario'],
+            ],
+          },
+        },
+        {
+          h: 'Qué significa esta diferencia cuando participas en un proyecto',
+          p: [
+            'En una sociedad mercantil, es la propia sociedad la que actúa frente a terceros. En nuestro modelo de asociación en participación, Purple Balcony actúa en nombre propio: nosotros contratamos a los proveedores y gestionamos la venta del inmueble.',
+            'Tu posición es contractual y no implica adquirir derechos como accionista o titular de participaciones sociales.',
+            'También cambia el tratamiento de las pérdidas. El artículo 25.4 del Decreto-Lei 231/81 establece como regla general el límite de la aportación del asociado, aunque el artículo 23.2 contempla cláusulas de responsabilidad ilimitada cuya prueba debe constar por escrito.',
+            'En una sociedad, la responsabilidad de los socios depende del tipo societario y de las circunstancias aplicables.',
+            'Conviene distinguir estas reglas generales de las condiciones concretas de tu contrato: participar en el proyecto no garantiza recuperar el capital.',
+          ],
+        },
+        {
+          h: 'Por qué utilizamos la asociación en participación en Purple Balcony',
+          p: [
+            'Nuestro modelo vincula cada inversión a una operación inmobiliaria concreta mediante su propio contrato, sin necesidad de constituir una sociedad por cada rehabilitación.',
+            'Nos ocupamos de comprar, rehabilitar y vender el inmueble, y también aportamos capital propio a cada proyecto.',
+            'De esta manera, puedes participar en el resultado de la operación sin adquirir acciones de Purple Balcony ni asumir la gestión ordinaria de la actividad. Las condiciones económicas de tu participación quedan definidas en el contrato.',
+            'El capital permanece invertido hasta el final del proyecto y puedes perder parte o la totalidad de tu aportación.',
+            'Según el encuadre de nuestro modelo, no es un depósito bancario, no cuenta con la cobertura del Fondo de Garantía de Depósitos portugués y no se enmarca en el régimen de crowdfunding regulado por el Reglamento (UE) 2020/1503.',
+          ],
+        },
+      ],
+      faqs: [
+        ['¿Me convierto en socio de Purple Balcony al invertir?', 'No. No adquieres acciones ni participaciones sociales de Purple Balcony. Tu derecho a participar en el resultado del proyecto nace del contrato de asociación en participación.'],
+        ['¿Mi nombre figura en los contratos con proveedores o compradores?', 'No por tu condición de asociado. En las operaciones del proyecto, Purple Balcony actúa frente a proveedores y compradores en nombre propio.'],
+        ['¿La asociación en participación tributa como una empresa independiente?', 'La asociación en participación no constituye por sí misma un contribuyente independiente. La tributación de los resultados corresponde a las partes conforme al régimen fiscal aplicable a cada una.'],
+        ['¿Se crea una sociedad nueva para cada proyecto?', 'No mediante este contrato. La asociación en participación vincula al inversor con una actividad económica de Purple Balcony sin constituir una nueva persona jurídica.'],
+        ['¿Tengo derecho a votar como accionista de Purple Balcony?', 'La asociación en participación no te concede derechos de voto como accionista. Tus derechos de información, control y eventual consentimiento se rigen por la ley y el contrato.'],
+        ['¿No ser socio significa que mi aportación está protegida frente a las pérdidas?', 'No. La naturaleza contractual de la participación no garantiza la recuperación del capital. Debes conocer las condiciones de responsabilidad y participación en las pérdidas de tu contrato.'],
+      ],
+      closing: {
+        h: 'Participa en proyectos inmobiliarios concretos',
+        p: 'Si lo que te interesa es participar en una operación inmobiliaria concreta y no adquirir una parte de la empresa que la desarrolla, puedes conocer los proyectos de Purple Balcony. Explora las oportunidades, identifica el inmueble y consulta las condiciones contractuales que definen tu participación y los riesgos asociados a ella.',
+        links: CTA,
+      },
+      sourcesTitle: 'Fuentes jurídicas y fiscales',
+      sources: [
+        { label: 'Decreto-Lei 231/81, de 28 de julio (Diário da República de Portugal)', detail: 'Artículo 21: noción de asociación en participación. Artículo 22: pluralidad de asociados. Artículo 23: forma del contrato. Artículo 25: participación en ganancias y pérdidas. Artículo 26: obligaciones del asociante.' },
+        { label: 'Supremo Tribunal de Justicia de Portugal', detail: 'Jurisprudencia sobre la naturaleza jurídica de la asociación en participación y su distinción respecto de una sociedad.' },
+        { label: 'Ordem dos Contabilistas Certificados', detail: 'Referencia sobre la naturaleza de la asociación en participación.' },
+        { label: 'Ordem dos Contabilistas Certificados', detail: 'Referencia sobre el tratamiento contable y fiscal de la asociación en participación.' },
+      ],
+    },
+  },
+  {
+    n: 6,
+    slug: "no-es-deposito-ni-crowdfunding",
+    event: 88942,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: "Inversión inmobiliaria: ni depósito ni crowdfunding",
+      description: "Descubre qué diferencia la asociación en participación de un depósito, un préstamo y el crowdfunding regulado, y cómo funciona el modelo de Purple Balcony.",
+      h1: "No es depósito, ni préstamo, ni crowdfunding regulado: ¿qué es entonces?",
+      intro: [
+        "En Purple Balcony utilizamos un contrato de asociación en participación, una figura jurídica prevista en la legislación portuguesa que permite participar en los resultados de una actividad económica. Tu aportación está vinculada a un proyecto inmobiliario concreto, no a un depósito bancario ni a un préstamo con un interés fijo garantizado.",
+        "Imagina que te interesa una vivienda que va a ser rehabilitada y vendida. En lugar de comprarla personalmente, puedes participar en el resultado económico de esa operación mediante un contrato con la promotora que la desarrolla.",
+        "Nosotros nos encargamos de adquirir el inmueble, rehabilitarlo y venderlo. Esta relación directa con el proyecto es una característica de nuestro modelo.",
+        "Para entender qué estás contratando, conviene conocer tanto el origen del posible beneficio como las diferencias en materia de riesgos, disponibilidad del capital y condiciones de liquidación.",
+      ],
+      sections: [
+        {
+          h: "Qué diferencia nuestro modelo de otros productos financieros",
+          p: [
+            "Un depósito bancario y una participación en un proyecto inmobiliario tienen características distintas.",
+            "Nuestra modalidad no está cubierta por el Fondo de Garantía de Depósitos portugués ni ofrece un interés garantizado. Tampoco funciona como un préstamo a interés fijo: el resultado depende de la operación y la liquidación se realiza al finalizar el proyecto. El plazo previsto no garantiza una fecha cierta de devolución.",
+            "El crowdfunding regulado por el Reglamento (UE) 2020/1503 cuenta con un marco específico para los proveedores de servicios de financiación participativa.",
+            "Según el encuadre que comunicamos en nuestra web, el modelo de Purple Balcony no está comprendido en ese régimen. Actuamos como promotora inmobiliaria, no como intermediaria entre el inversor y otra promotora.",
+            "Esta diferencia no significa que la inversión esté libre de riesgos.",
+          ],
+          table: {
+            caption: "Depósito, préstamo y asociación en participación, comparados",
+            head: ["Característica", "Depósito bancario", "Préstamo a interés fijo", "Asociación en participación de Purple Balcony"],
+            rows: [
+              ["Origen del rendimiento", "Interés bancario", "Interés contractual", "Resultado del proyecto"],
+              ["Rendimiento fijo", "Según condiciones", "Pactado", "No garantizado"],
+              ["Vinculación con una rehabilitación", "No necesariamente", "No necesariamente", "Sí"],
+              ["Disponibilidad del capital", "Según condiciones", "Según vencimiento", "Hasta finalizar el proyecto"],
+              ["Fondo de Garantía de Depósitos", "Si reúne los requisitos", "No por ser un préstamo", "No"],
+              ["Riesgo de pérdida", "Según cobertura y condiciones", "Riesgo de impago", "Pérdida parcial o total posible"],
+            ],
+          },
+        },
+        {
+          h: "Una figura contractual reconocida por la legislación portuguesa",
+          p: [
+            "El artículo 21 del Decreto-Lei 231/81, de 28 de julio, publicado en el Diário da República de Portugal, regula la asociación en participación.",
+            "Este contrato vincula a una persona con la actividad económica que desarrolla otra. La participación en los beneficios constituye un elemento esencial del contrato, mientras que la participación en las pérdidas puede excluirse mediante pacto.",
+            "El artículo 25.4 establece como regla general que las pérdidas del asociado se limitan a su aportación. Sin embargo, el artículo 23.2 contempla cláusulas de responsabilidad ilimitada cuya prueba exige constancia escrita.",
+            "Por eso, es necesario conocer las condiciones de cada contrato. Que esta figura jurídica esté prevista por la ley no supone, por sí solo, una garantía de seguridad financiera ni una validación de cualquier operación que la utilice.",
+          ],
+        },
+        {
+          h: "Del contrato al inmueble: cómo funciona en Purple Balcony",
+          p: [
+            "En Purple Balcony vinculamos cada aportación a una operación inmobiliaria concreta.",
+            "Seleccionamos el inmueble, gestionamos su adquisición y rehabilitación, y nos encargamos de su posterior venta. También aportamos capital propio a cada proyecto.",
+            "Como asociado, tu participación económica se determina conforme a las condiciones contractuales y al resultado de la operación.",
+            "Así, el posible beneficio no procede de un interés bancario pactado como fijo, sino de la actividad inmobiliaria a la que se vincula tu contrato. Los costes de rehabilitación y el precio de venta influyen en ese resultado.",
+            "El capital permanece invertido hasta el final del proyecto y no está garantizado: puedes perder parte o la totalidad de tu aportación.",
+            "Las condiciones concretas de responsabilidad, duración y liquidación deben comprobarse en el contrato.",
+          ],
+          // Pending: Purple Balcony validates the exact operational order before this is published.
+          steps: [
+            "Selección y análisis del inmueble.",
+            "Adquisición.",
+            "Participación contractual del inversor.",
+            "Rehabilitación.",
+            "Venta.",
+            "Liquidación conforme al resultado y las condiciones contractuales.",
+          ],
+        },
+      ],
+      faqs: [
+        ["¿Es legal invertir mediante una asociación en participación en Portugal?", "La asociación en participación es una figura contractual prevista en el Decreto-Lei 231/81. La conformidad jurídica de cada operación depende también de su estructura, sus condiciones y la normativa aplicable."],
+        ["¿Está garantizado mi capital en Purple Balcony?", "No. La inversión no está cubierta por el Fondo de Garantía de Depósitos portugués y puedes perder parte o la totalidad de tu aportación."],
+        ["¿La rentabilidad prevista es un interés fijo?", "No. Es una previsión vinculada al resultado del proyecto inmobiliario. El importe que corresponda al inversor se determina conforme al contrato y se liquida al final del proyecto."],
+        ["¿Purple Balcony actúa como intermediaria de crowdfunding?", "Purple Balcony actúa como promotora de las operaciones inmobiliarias en las que participas. Según el encuadre que comunica la empresa, su modelo no se encuentra dentro del régimen de crowdfunding regulado por el Reglamento (UE) 2020/1503."],
+        ["¿Puedo recuperar mi dinero antes de la venta del inmueble?", "El modelo contempla mantener el capital invertido hasta la finalización del proyecto. Las condiciones de duración, liquidación y posibles supuestos de terminación se establecen en el contrato."],
+        ["¿Puedo asumir pérdidas superiores a lo que he aportado?", "Como regla general, la legislación portuguesa limita las pérdidas al valor aportado. Una cláusula de responsabilidad ilimitada puede modificar ese límite, por lo que debes comprobar las condiciones de tu contrato."],
+      ],
+      closing: {
+        h: "Descubre el proyecto inmobiliario que hay detrás de tu inversión",
+        p: "Si quieres conocer una forma de participar directamente, mediante contrato, en el resultado de una rehabilitación inmobiliaria, puedes explorar los proyectos de Purple Balcony.",
+        p2: "Descubre qué inmueble hay detrás de cada oportunidad, cómo se desarrolla la operación y qué condiciones definen tu participación. Conocer el proyecto y sus riesgos es parte de comprender la inversión.",
+        links: [
+          { href: "https://www.purplebalcony.com/investors", label: "Consultar las oportunidades de inversión" },
+          { href: "https://www.purplebalcony.com/who-we-are", label: "Conocer cómo trabajamos" },
+          { href: "https://www.purplebalcony.com/", label: "Conocer el modelo de Purple Balcony" },
+        ],
+      },
+      sourcesTitle: "Fuentes jurídicas e institucionales",
+      sources: [
+        { label: "Decreto-Lei 231/81, de 28 de julio, Diário da República de Portugal", detail: "Artículo 21: noción de asociación en participación. Artículo 23: forma del contrato y prueba escrita. Artículo 25: participación en ganancias y pérdidas." },
+        { label: "Reglamento (UE) 2020/1503", detail: "Reglamento relativo a los proveedores europeos de servicios de financiación participativa para empresas." },
+        { label: "Purple Balcony", detail: "Información institucional sobre el modelo comercial." },
+        { label: "Purple Balcony: quiénes somos", detail: "Información sobre la actividad de la promotora." },
+        { label: "Purple Balcony: oportunidades de inversión" },
+      ],
+    },
+  },
+  {
+    n: 7,
+    slug: 'informacion-durante-la-obra',
+    event: 88943,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: 'Rendición de cuentas e informes de obra en Purple Balcony',
+      // 163 characters as approved; a 153-character proposal is waiting for the team's OK.
+      description: 'Conoce cómo seguir tu inversión inmobiliaria en Purple Balcony, qué información recibes cada mes durante la rehabilitación y cómo se presentan las cuentas finales.',
+      h1: 'Qué información recibe el asociado durante la obra',
+      intro: [
+        'En Purple Balcony recibes un informe el día 1 de cada mes mientras dura la obra, tanto por correo electrónico como en el área del inversor de la aplicación. Puedes conocer el estado de la rehabilitación, los próximos pasos, las dificultades del mes y las novedades que comparte el gestor del proyecto.',
+        'Participar en una inversión inmobiliaria también significa querer saber qué está sucediendo con el inmueble después de firmar el contrato.',
+        'Imagina que has decidido participar en la rehabilitación de una vivienda: no tienes que desplazarte hasta la obra para gestionar los trabajos, pero sí te interesa saber cómo avanza la operación.',
+        'Nosotros nos encargamos de su gestión y te informamos durante el proceso. El seguimiento mensual permite conocer la evolución del proyecto, incluidos los aspectos que no avanzan según lo previsto.',
+        'Es una forma de mantener el contacto con la actividad inmobiliaria a la que está vinculada tu aportación.',
+      ],
+      sections: [
+        {
+          h: 'Qué puedes conocer a través de cada informe mensual',
+          p: [
+            'El informe comienza con un resumen del estado de la obra, que te sitúa en el momento actual de la rehabilitación. A continuación, recoge los próximos pasos para que puedas entender qué trabajos vienen después y cómo continúa el proyecto.',
+            'También incluye los desafíos del mes. No se trata únicamente de comunicar los avances, sino de explicar con claridad aquello que no va según lo previsto.',
+            'Por ejemplo, si hipotéticamente una intervención se retrasa, conocer esa dificultad ayuda a interpretar la evolución de la obra sin confundir el calendario inicial con un resultado asegurado.',
+            'Por último, incorporamos un mensaje del gestor del proyecto, la persona que sigue su desarrollo sobre el terreno.',
+            'Así puedes conocer la marcha de la rehabilitación desde la perspectiva de quien está a cargo de ella.',
+          ],
+          // Illustrative structure of the report, not a screenshot of the platform.
+          card: {
+            title: 'Purple Balcony',
+            subtitle: 'Informe mensual de seguimiento',
+            blocks: [
+              ['Resumen', 'Estado actual de la rehabilitación y situación del proyecto.'],
+              ['Próximos pasos', 'Trabajos previstos para la siguiente etapa de la rehabilitación.'],
+              ['Desafíos del mes', 'Dificultades y aspectos que requieren atención durante el desarrollo de la obra.'],
+              ['Mensaje del gestor', 'Información de la persona que sigue el proyecto sobre el terreno.'],
+            ],
+            foot: ['Periodicidad: día 1 de cada mes.', 'Canales: correo electrónico y área del inversor.', 'Idiomas: portugués, inglés, español y francés.'],
+            note: 'Representación ilustrativa de la estructura del informe.',
+          },
+        },
+        {
+          h: 'Sigue tu inversión desde el área del inversor',
+          p: [
+            'No necesitas estar cerca del inmueble para consultar el seguimiento de la obra.',
+            'Enviamos los informes por correo electrónico el día 1 de cada mes y también los dejamos disponibles en el área del inversor de la aplicación de Purple Balcony. Los informes se ofrecen en portugués, inglés, español o francés.',
+            'Puedes volver a consultar los informes anteriores porque quedan guardados en tu área del inversor.',
+            'Leerlos en conjunto permite comprender mejor el recorrido de la rehabilitación, desde los trabajos que se han comunicado hasta las dificultades y los próximos pasos de cada periodo.',
+            'La gestión de la obra sigue correspondiendo a Purple Balcony: tú puedes dedicar ese tiempo a conocer cómo se desarrolla el proyecto en el que participas.',
+          ],
+          steps: [
+            'Participación en el proyecto mediante contrato.',
+            'Recepción de informes mensuales durante la obra.',
+            'Consulta del historial en el área del inversor.',
+            'Finalización del proyecto.',
+            'Liquidación conforme al resultado y al contrato.',
+          ],
+        },
+        {
+          h: 'Del seguimiento de la obra a la rendición de cuentas',
+          p: [
+            'El artículo 26.1.d del Decreto-Lei 231/81, de 28 de julio, obliga al asociante a facilitar información acorde con la naturaleza y el objeto del contrato.',
+            'El artículo 31 establece la rendición de cuentas en las fechas previstas para la participación y, además, anualmente.',
+            'Nuestros informes mensuales complementan el seguimiento de la inversión, sin sustituir la rendición formal de cuentas.',
+            'Al finalizar el proyecto recibes la liquidación, con las cuentas de la operación, el tratamiento de tu capital y la parte del resultado que te corresponda según el contrato.',
+            'El capital permanece invertido hasta el final del proyecto y no está garantizado: puedes perder parte o la totalidad de la aportación.',
+            'No es un depósito bancario ni está cubierto por el Fondo de Garantía de Depósitos portugués. Según el encuadre comunicado por Purple Balcony, tampoco se enmarca en el crowdfunding regulado por el Reglamento (UE) 2020/1503.',
+          ],
+        },
+      ],
+      faqs: [
+        ['¿Cuándo recibo el informe de mi proyecto inmobiliario?', 'Recibes un informe el día 1 de cada mes mientras dura la obra. Lo enviamos por correo electrónico y queda disponible en el área del inversor.'],
+        ['¿En qué idioma recibo los informes de Purple Balcony?', 'Los informes están disponibles en portugués, inglés, español o francés.'],
+        ['¿Dónde puedo consultar los informes anteriores de mi inversión?', 'Los informes quedan guardados en el área del inversor de la aplicación de Purple Balcony. Puedes volver a consultarlos allí.'],
+        ['¿El informe incluye información sobre retrasos y dificultades?', 'Sí. Incluye los desafíos del mes y explica aquello que no avanza como estaba previsto, además del resumen, los próximos pasos y el mensaje del gestor.'],
+        ['¿El informe mensual sustituye la rendición de cuentas prevista por la ley?', 'No. El informe comunica la evolución de la obra, mientras que la rendición de cuentas responde a las obligaciones del artículo 31 del Decreto-Lei 231/81 y a las condiciones contractuales.'],
+        ['¿Qué información recibo al terminar el proyecto?', 'Recibes la liquidación con las cuentas del proyecto, el tratamiento del capital y la parte del resultado que te corresponda conforme al contrato. La recuperación de tu aportación no está garantizada.'],
+      ],
+      closing: {
+        h: 'Conoce cómo evoluciona tu inversión inmobiliaria',
+        p: 'Si te interesa participar en una rehabilitación inmobiliaria y conocer su evolución sin encargarte personalmente de la gestión, explora los proyectos de Purple Balcony.',
+        p2: 'Consulta las condiciones de cada oportunidad y descubre cómo se organiza el seguimiento de la obra. Conocer la actividad en la que participas también implica comprender sus riesgos.',
+        links: CTA,
+      },
+      sourcesTitle: 'Fuentes jurídicas e institucionales',
+      sources: [
+        { label: 'Decreto-Lei 231/81, de 28 de julio, Diário da República de Portugal', detail: 'Artículo 26.1.d: obligación del asociante de facilitar información conforme a la naturaleza y el objeto del contrato. Artículo 31: obligación de rendición de cuentas.' },
+        { label: 'Reglamento (UE) 2020/1503', detail: 'Referencia del aviso legal común del clúster.' },
+        { label: 'Purple Balcony', detail: 'Información institucional sobre el modelo de inversión, las oportunidades y la aplicación.' },
+      ],
+    },
+  },
+];
+
+// The folder each language uses for the cluster (only Spanish exists today).
+export const GUIDE_FOLDER = { es: '/contrato' };
+export const guidePath = (guide) => `${GUIDE_FOLDER.es}/${guide.slug}`;
+export const findGuide = (slug) => GUIDES.find((g) => g.slug === slug);
+export const isGuideApproved = (guide) => guide.legal === 'approved';
+
+// Production only serves approved guides; previews and local dev show all of them for review.
+export const isGuideLive = (guide, vercelEnv) => isGuideApproved(guide) || vercelEnv !== 'production';

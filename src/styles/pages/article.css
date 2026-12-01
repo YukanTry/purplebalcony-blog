@@ -56,3 +56,32 @@
 .caso > p{margin-top:14px;font-size:13.5px;color:var(--muted)}
 .caso .estado-dados{margin-top:16px;font-size:15px;color:var(--muted)}
 @media (max-width:720px){.texto{font-size:17px}.artigo-capa{margin-top:-40px;border-radius:var(--r-lg);aspect-ratio:16/10}.caso dl{grid-template-columns:1fr 1fr}}
+
+/* Guias do cluster 1: tabela, perguntas visíveis, ligações e fontes */
+.tabela-scroll{overflow-x:auto;margin-top:22px}
+.tabela{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45}
+.tabela caption{text-align:left;font-weight:600;color:var(--muted);font-size:14px;padding-bottom:8px}
+.tabela th,.tabela td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border)}
+.tabela thead th{color:var(--ink);background:var(--purple-pale);font-weight:700}
+.tabela tbody th{font-weight:600;color:var(--ink)}
+.texto .faq{margin:18px 0 0;display:grid;gap:18px}
+.texto .faq dt{font-weight:700;color:var(--ink)}
+.texto .faq dd{margin:6px 0 0}
+.texto .guia-links li::before,.texto .fontes li::before{background:var(--purple)}
+.texto .fontes{font-size:15.5px}
+.texto .fontes span{color:var(--muted)}
+@media (max-width:720px){.tabela{font-size:14px}.tabela th,.tabela td{padding:8px 6px}}
+.texto .fases{list-style:none;counter-reset:fase;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.texto .fases li{counter-increment:fase;padding:12px 14px 12px 52px;background:var(--purple-pale);border-radius:var(--r-md)}
+.texto .fases li::before{content:counter(fase);top:50%;left:14px;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font:700 13px/1 var(--sans)}
+.informe{margin:24px 0 0;background:#fff;border-radius:var(--r-lg);box-shadow:0 0 0 1px var(--border);padding:18px;font-size:15.5px;line-height:1.5}
+.informe header{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.informe header strong{color:var(--purple)}
+.informe header span{color:var(--muted)}
+.informe dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.informe dl div{background:var(--purple-pale);border-radius:var(--r-md);padding:12px 14px}
+.informe dt{font-weight:700;color:var(--ink)}
+.informe dd{margin:4px 0 0}
+.texto .informe ul{margin:0;gap:4px;font-size:14.5px;color:var(--muted)}
+.informe figcaption{margin-top:12px;font-size:13.5px;color:var(--muted);font-style:italic}
+@media (max-width:720px){.informe dl{grid-template-columns:1fr}}

@@ -6,6 +6,8 @@ const optional = (name) => process.env[name] || null;
 export const env = Object.freeze({
   SUPABASE_URL: optional('SUPABASE_URL'),
   SUPABASE_PUBLISHABLE_KEY: optional('SUPABASE_PUBLISHABLE_KEY'),
+  // Set by Vercel itself (production | preview | development); null locally.
+  VERCEL_ENV: optional('VERCEL_ENV'),
 });
 
 export const isSupabaseConfigured = Boolean(env.SUPABASE_URL && env.SUPABASE_PUBLISHABLE_KEY);

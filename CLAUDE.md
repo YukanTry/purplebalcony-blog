@@ -25,6 +25,8 @@
 - `src/content/articles.js` + `src/i18n/messages/*` (texts) · `src/server/*` (Supabase repository/controller) · `src/lib/*`.
 
 ## Current status
-- Blog ported from purplebalcony-site (branch `seo-programatico-next`) on `seo-programatico-00`: lint, tests, build pass.
+- Cluster 1 on `seo-programatico-01`: guides in `src/content/guides.js` (Spanish, verbatim from `estrategy-editorial.md`),
+  route `/es/contrato/[guide]`. `legal: 'pending'` = noindex, out of sitemap, 404 in production (visible in previews).
+- External sources are named, never linked; links only to blog/www/app purplebalcony.com.
 - Our scope: content (articles, programmatic SEO pages) + the SEO Programático tag (`blog.purplebalcony.com`, in TrackingHead).
 - Client's scope: Vercel (deploy, env vars), GSC and GA4 properties, CNAME, and the 301s from www.
