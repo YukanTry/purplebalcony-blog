@@ -719,8 +719,8 @@ export const GUIDES = [
   },
   {
     n: 11,
-    // Planned cluster URL kept (matches the main keyword); the brief's alternative was invertir-junto-a-purple-balcony.
-    slug: 'puedo-perder-mas-de-lo-invertido',
+    // Commercial slug chosen by the team (the cluster plan had puedo-perder-mas-de-lo-invertido; never published).
+    slug: 'invertir-junto-a-purple-balcony',
     event: 88948,
     legal: 'pending',
     published: '2026-12-01',
