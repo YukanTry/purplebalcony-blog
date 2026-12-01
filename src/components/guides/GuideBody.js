@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ArticleBodyFrame } from '@/components/articles/ArticleBodyFrame';
 import { DocChecklist } from '@/components/guides/DocChecklist';
 import { RenovationShowcase } from '@/components/guides/RenovationShowcase';
@@ -62,6 +63,12 @@ export const GuideBody = ({ locale, shared, t, n, path, cluster, toolHref, guide
         <section key={s.h} aria-label={s.h}>
           <h2>{s.h}</h2>
           {s.p.map((p) => <p key={p}>{p}</p>)}
+          {s.figure && (
+            <figure className="guia-figura">
+              <Image src={s.figure.src} alt={s.figure.alt} width={s.figure.width} height={s.figure.height} sizes="(max-width: 720px) 100vw, 680px" />
+              <figcaption>{s.figure.caption}</figcaption>
+            </figure>
+          )}
           {s.table && (
             <div className="tabela-scroll">
               <table className="tabela">

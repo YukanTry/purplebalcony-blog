@@ -32,6 +32,14 @@ export const COMMERCIAL_ARTICLES = [
             'Desde el Barreiro, desarrollamos nuestra actividad inmobiliaria desde 2019, en un territorio conectado con Lisboa y con identidad residencial propia.',
             'Conocer el entorno permite comprender mejor las posibilidades de transformación y comercialización de cada inmueble.',
           ],
+          // The Barreiro aerial already used on www and the blog home (Alburrica windmills); pending Pedro's OK.
+          figure: {
+            src: '/assets/p1.webp',
+            width: 1280,
+            height: 720,
+            alt: 'Vista aérea de los molinos de Alburrica, en Barreiro, junto al estuario del Tajo.',
+            caption: 'Barreiro, en la orilla sur del Tajo.',
+          },
         },
         {
           h: 'Mirar más allá de lo que existe',

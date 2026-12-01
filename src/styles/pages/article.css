@@ -228,6 +228,9 @@
 .desglose-filas dt{color:var(--muted)}
 .desglose-filas dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
 .desglose-comparativa{margin-top:22px}
+.guia-figura{margin:24px 0 8px}
+.guia-figura img{width:100%;height:auto;border-radius:var(--r-lg)}
+.guia-figura figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
 .decl-bloque{margin-top:16px}
 .decl-sub{font:700 16px var(--sans);color:var(--ink)}
 .decl-flecha{margin:10px 0 0;text-align:center;font-size:26px;line-height:1;color:var(--purple)}
