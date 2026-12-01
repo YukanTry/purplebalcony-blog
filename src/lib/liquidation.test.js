@@ -1,0 +1,62 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { calculateIllustrativeLiquidation as calc, convertResult, parseAmount } from './liquidation.js';
+
+// Mandatory cases from the Comodín 01 brief (simplified model, not historical or expected results). Cents.
+const CASES = [
+  [5000, 10, 50000, 14000, 36000, 536000],
+  [5000, 0, 0, 0, 0, 500000],
+  [5000, -20, -100000, 0, -100000, 400000],
+  [5000, -100, -500000, 0, -500000, 0],
+  [1000, 20, 20000, 5600, 14400, 114400],
+  [1000, 5, 5000, 1400, 3600, 103600],
+  [10000, 10, 100000, 28000, 72000, 1072000],
+];
+
+test('mandatory cases match the brief', () => {
+  for (const [capital, pct, gross, tax, net, liquidation] of CASES) {
+    const r = calc({ capital, result: pct, unit: 'percent' });
+    assert.ok(r.ok, `${capital} / ${pct}%`);
+    assert.deepEqual([r.gross, r.tax, r.net, r.liquidation], [gross, tax, net, liquidation], `${capital} / ${pct}%`);
+  }
+});
+
+test('euros and percent give the same result', () => {
+  assert.equal(calc({ capital: 5000, result: 500, unit: 'eur' }).liquidation, 536000);
+  assert.equal(convertResult({ capital: 5000, result: 10, from: 'percent', to: 'eur' }), 500);
+  assert.equal(convertResult({ capital: 5000, result: 500, from: 'eur', to: 'percent' }), 10);
+});
+
+test('decimals are exact to the cent', () => {
+  const r = calc({ capital: 1234.56, result: 7.5, unit: 'percent' });
+  assert.equal(r.gross, 9259); // 92.592 € → 92.59 €
+  assert.equal(r.tax, 2593); // 25.9252 € → 25.93 €
+  assert.equal(r.liquidation, 123456 + 9259 - 2593);
+});
+
+test('losses: recovered capital and no withholding', () => {
+  const r = calc({ capital: 5000, result: -20, unit: 'percent' });
+  assert.equal(r.recovered, 400000);
+  assert.equal(r.loss, 100000);
+  assert.equal(r.tax, 0);
+});
+
+test('invalid inputs are rejected', () => {
+  assert.equal(calc({ capital: null, result: 10 }).error, 'capital_required');
+  assert.equal(calc({ capital: 0, result: 10 }).error, 'capital_positive');
+  assert.equal(calc({ capital: 5000, result: null }).error, 'result_required');
+  assert.equal(calc({ capital: 5000, result: Number.NaN }).error, 'result_required');
+  assert.equal(calc({ capital: Number.POSITIVE_INFINITY, result: 10 }).error, 'capital_required');
+  assert.equal(calc({ capital: 5000, result: -120, unit: 'percent' }).error, 'loss_exceeds_capital');
+  assert.equal(calc({ capital: 5000, result: -6000, unit: 'eur' }).error, 'loss_exceeds_capital');
+});
+
+test('typed amounts are parsed in Spanish and plain formats', () => {
+  assert.equal(parseAmount('5.000'), 5000);
+  assert.equal(parseAmount('5000,50'), 5000.5);
+  assert.equal(parseAmount('1.234,56 €'), 1234.56);
+  assert.equal(parseAmount('-20'), -20);
+  assert.equal(parseAmount('7.5'), 7.5);
+  assert.equal(parseAmount(''), null);
+  assert.equal(parseAmount('abc'), null);
+});

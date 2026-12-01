@@ -542,6 +542,102 @@ export const GUIDES = [
       ],
     },
   },
+  {
+    n: 9,
+    slug: 'fin-del-proyecto-y-pago',
+    event: 88945,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: 'Fin del proyecto inmobiliario: cuentas y pago al inversor',
+      description: 'Descubre qué ocurre al vender el inmueble en Purple Balcony, cómo se cierran las cuentas del proyecto y cómo se calcula tu liquidación y la retención del IRS.',
+      h1: 'Qué pasa cuando termina el proyecto: cuentas finales y pago',
+      intro: [
+        'En Purple Balcony, cuando se vende el inmueble que constituye el objeto de la asociación en participación, cerramos las cuentas de la operación y calculamos el resultado que corresponde a cada inversor.',
+        'La liquidación se realiza mediante transferencia al IBAN indicado, conforme al contrato. Si el proyecto genera ganancias, el importe recibido distingue el capital recuperado del rendimiento y tiene en cuenta la retención fiscal aplicable.',
+        'Imagina que has seguido la rehabilitación de una vivienda a través de nuestros informes mensuales y llega el momento de su venta.',
+        'Es entonces cuando los ingresos de la operación y sus costes permiten determinar el resultado del proyecto.',
+        'Conocer cómo funciona este cierre te ayuda a entender qué estás financiando desde el principio y cómo se calcula tu participación. La venta no garantiza que recuperes todo el capital ni que obtengas la rentabilidad prevista.',
+      ],
+      sections: [
+        {
+          h: 'De la venta del inmueble al cierre de las cuentas',
+          p: [
+            'La venta del inmueble culmina la actividad inmobiliaria a la que está vinculada tu aportación.',
+            'En el modelo de Purple Balcony, es la realización del objeto del contrato, una de las causas de extinción de la asociación en participación previstas en el artículo 27.a del Decreto-Lei 231/81, de 28 de julio.',
+            'Después de la venta cerramos las cuentas del proyecto y determinamos su resultado.',
+            'El artículo 25.6 de ese decreto establece que la participación se refiere a los resultados calculados conforme a los criterios legales o los usos comerciales, teniendo en cuenta las circunstancias de la empresa.',
+            'El artículo 31 regula la rendición de cuentas del asociante.',
+            'Así, la liquidación refleja el resultado de la actividad inmobiliaria y las condiciones contractuales de tu participación.',
+          ],
+          steps: [
+            'Venta del inmueble.',
+            'Cierre de las cuentas del proyecto.',
+            'Determinación del resultado.',
+            'Cálculo de la participación del asociado.',
+            'Aplicación de las retenciones fiscales correspondientes.',
+            'Liquidación mediante transferencia al IBAN indicado, cuando exista un importe a pagar.',
+          ],
+        },
+        {
+          h: 'Qué recibes al finalizar: capital, ganancia y retención del IRS',
+          p: [
+            'El Código del IRS portugués clasifica los rendimientos del asociado como rendimientos de capital en su artículo 5.2.l.',
+            'Para una persona física residente fiscal en Portugal que invierte fuera de una actividad empresarial, consideremos el supuesto de la retención general del 28 %, prevista en el artículo 71.1.a.',
+            'Veamos un ejemplo ilustrativo: aportas 5.000 € y tu parte de la ganancia asciende a 500 €. Si recuperas íntegramente el capital y se aplica esa retención, descontamos 140 € de IRS sobre la ganancia.',
+            'Recibes 5.360 € por transferencia. La devolución de los 5.000 € aportados no constituye rendimiento en este supuesto.',
+            'Los importes sirven únicamente para explicar el cálculo. No corresponden a un proyecto real ni representan una previsión de rentabilidad. El tratamiento fiscal puede variar según la situación del inversor.',
+          ],
+          // Illustrative liquidation statement (static, readable without JavaScript), then the embedded calculator.
+          example: {
+            rows: [
+              ['Capital aportado y recuperado', '5.000 €'],
+              ['Ganancia bruta hipotética', '+500 €'],
+              ['Retención de IRS del 28 %', '−140 €'],
+              ['Ganancia neta', '360 €'],
+            ],
+            total: ['Liquidación total', '5.360 €'],
+            bar: { capital: 5000, net: 360 },
+            note: 'Ejemplo hipotético para una persona física residente fiscal en Portugal, suponiendo recuperación íntegra del capital y aplicación de la retención general. No representa una rentabilidad prevista ni un resultado histórico.',
+          },
+          calculator: true,
+        },
+        {
+          h: 'Cómo se realiza el pago y qué sucede si el resultado es negativo',
+          p: [
+            'Una vez cerradas las cuentas, efectuamos la liquidación mediante transferencia al IBAN que has indicado.',
+            'La venta y el pago son momentos distintos: el calendario de liquidación debe consultarse en las condiciones contractuales del proyecto.',
+            'Si la operación genera pérdidas, puedes recuperar menos de lo aportado o perder todo tu capital.',
+            'El artículo 25.4 del Decreto-Lei 231/81 establece como regla general el límite de la aportación, aunque el artículo 23.2 contempla cláusulas de responsabilidad ilimitada cuya prueba exige constancia escrita. Debes revisar las condiciones de tu contrato.',
+            'El capital permanece invertido hasta el final del proyecto y no está garantizado.',
+            'No es un depósito bancario ni está cubierto por el Fondo de Garantía de Depósitos portugués. Según el encuadre comunicado por Purple Balcony, tampoco se enmarca en el régimen de crowdfunding regulado por el Reglamento (UE) 2020/1503.',
+          ],
+        },
+      ],
+      faqs: [
+        ['¿Qué ocurre si el proyecto inmobiliario termina con pérdidas?', 'La liquidación refleja las pérdidas que te correspondan según el contrato. Puedes perder parte o todo el capital. La legislación establece como regla general el límite de la aportación, con la excepción contractual prevista en el artículo 23.2 del Decreto-Lei 231/81.'],
+        ['¿Recibo las cuentas finales del proyecto?', 'Sí. La rendición de cuentas es una obligación del asociante regulada por el artículo 31 del Decreto-Lei 231/81. Recibes la liquidación correspondiente a tu participación.'],
+        ['¿Tengo que declarar lo que recibo en el IRS portugués?', 'En el supuesto general descrito para residentes fiscales en Portugal, los rendimientos sujetos a retención definitiva normalmente no se incluyen en la declaración salvo que se opte por el englobamento, cuando esté permitido. Esto no implica estar dispensado de presentar la declaración por otros ingresos u obligaciones.'],
+        ['¿La retención se calcula también sobre el capital que recupero?', 'En el ejemplo de esta guía, el 28 % se aplica a la ganancia bruta, no a la devolución de la aportación original. El tratamiento depende del régimen fiscal aplicable.'],
+        ['¿Cuándo recibiré el dinero después de la venta?', 'La liquidación se realiza después del cierre de cuentas. Consulta las condiciones del contrato de tu proyecto, sin asumir que el pago se produce el mismo día de la venta.'],
+        ['¿En qué cuenta recibiré la liquidación de Purple Balcony?', 'El pago correspondiente se realiza por transferencia al IBAN indicado para tu inversión, según el resultado y las condiciones del contrato.'],
+      ],
+      closing: {
+        h: 'Conoce las oportunidades inmobiliarias de Purple Balcony',
+        p: 'Antes de participar en un proyecto inmobiliario de Purple Balcony, puedes conocer la operación que desarrollamos y consultar sus condiciones de inversión.',
+        p2: 'Comprender cómo se calculan las cuentas finales, qué parte del resultado te corresponde y qué riesgos asumes te permite valorar cada oportunidad desde el inicio hasta su liquidación.',
+        links: CTA,
+      },
+      sourcesTitle: 'Fuentes jurídicas y fiscales',
+      sources: [
+        { label: 'Decreto-Lei 231/81, de 28 de julio, Diário da República de Portugal', detail: 'Artículo 23.2: cláusulas de responsabilidad ilimitada y prueba escrita. Artículo 25.4: participación en las pérdidas. Artículo 25.6: criterios para determinar los resultados. Artículo 27.a: extinción por realización completa del objeto. Artículo 31: rendición de cuentas.' },
+        { label: 'Código del IRS portugués, Portal das Finanças', detail: 'Artículo 5: rendimientos de capital. Artículo 71: tasas liberatorias. Artículo 58: dispensa de presentación de declaración.' },
+        { label: 'Reglamento (UE) 2020/1503', detail: 'Referencia del aviso legal común.' },
+        { label: 'Purple Balcony', detail: 'Web institucional y oportunidades de inversión.' },
+      ],
+    },
+  },
 ];
 
 // The folder each language uses for the cluster (only Spanish exists today).

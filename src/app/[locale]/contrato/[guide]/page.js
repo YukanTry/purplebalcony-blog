@@ -1,8 +1,9 @@
 import '@/styles/pages/article.css';
-import { HTML_LANG } from '@/i18n/config';
+import { HTML_LANG, localePath } from '@/i18n/config';
 import { articlesMessages } from '@/i18n/messages/articles';
 import { commonMessages } from '@/i18n/messages/common';
 import { GUIDES, findGuide, guidePath, isGuideApproved, isGuideLive } from '@/content/guides';
+import { LIQUIDATION_TOOL, toolPath } from '@/content/tools';
 import { env } from '@/config/env';
 import { buildMetadata, absoluteUrl, SITE_URL } from '@/lib/seo';
 import { breadcrumbs, wwwUrl, ORGANIZATION_ID } from '@/lib/organization';
@@ -93,7 +94,14 @@ const GuidePage = async ({ params }) => {
           <p className="meta-artigo">Purple Balcony · Guía {guide.n}</p>
         </div>
       </section>
-      <GuideBody locale={LOCALE} shared={shared} t={t} n={guide.n} path={guidePath(guide)} />
+      <GuideBody
+        locale={LOCALE}
+        shared={shared}
+        t={t}
+        n={guide.n}
+        path={guidePath(guide)}
+        toolHref={isGuideLive(LIQUIDATION_TOOL, env.VERCEL_ENV) ? localePath(LOCALE, toolPath(LIQUIDATION_TOOL)) : null}
+      />
       <FixedCta label={common.investNow} />
     </main>
   );

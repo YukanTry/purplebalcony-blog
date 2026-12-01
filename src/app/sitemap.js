@@ -1,6 +1,7 @@
 import { LOCALES } from '@/i18n/config';
 import { ARTICLES } from '@/content/articles';
 import { GUIDES, guidePath, isGuideApproved } from '@/content/guides';
+import { LIQUIDATION_TOOL, toolPath } from '@/content/tools';
 import { absoluteUrl, languageAlternates } from '@/lib/seo';
 
 // Indexable pages only: the blog index and its articles (the 404 is noindex and stays out).
@@ -9,11 +10,15 @@ const PAGES = [
   ...ARTICLES.map((a) => ({ path: `/${a.slug}`, changeFrequency: 'monthly', priority: 0.8, lastModified: a.modified })),
 ];
 
-// Cluster 1 guides: Spanish only, and only once legally approved.
-const guideEntries = () => GUIDES.filter(isGuideApproved).map((g) => {
-  const url = absoluteUrl('es', guidePath(g));
-  return { url, changeFrequency: 'monthly', priority: 0.7, lastModified: g.modified, alternates: { languages: { es: url } } };
-});
+// Cluster 1 guides and the Comodín 01 calculator: Spanish only, and only once approved.
+const spanishEntry = (path, modified) => {
+  const url = absoluteUrl('es', path);
+  return { url, changeFrequency: 'monthly', priority: 0.7, lastModified: modified, alternates: { languages: { es: url } } };
+};
+const guideEntries = () => [
+  ...GUIDES.filter(isGuideApproved).map((g) => spanishEntry(guidePath(g), g.modified)),
+  ...(isGuideApproved(LIQUIDATION_TOOL) ? [spanishEntry(toolPath(LIQUIDATION_TOOL), LIQUIDATION_TOOL.modified)] : []),
+];
 
 // One <url> per locale, each listing every language version (hreflang) plus x-default.
 const sitemap = () => [

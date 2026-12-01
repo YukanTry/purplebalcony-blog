@@ -13,7 +13,7 @@ const SOLID_AFTER_PX = 40;
 // Every page except the blog lives on www: those are absolute links, the blog ones stay inside the subdomain.
 export const Nav = ({ locale, t }) => {
   const path = pagePath(usePathname());
-  const inBlog = path === '/' || path.startsWith('/artigo-') || path.startsWith('/contrato/');
+  const inBlog = path === '/' || path.startsWith('/artigo-') || path.startsWith('/contrato/') || path.startsWith('/herramientas/');
   const [openDrop, setOpenDrop] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);

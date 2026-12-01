@@ -1,6 +1,8 @@
 import { ArticleBodyFrame } from '@/components/articles/ArticleBodyFrame';
 import { DocChecklist } from '@/components/guides/DocChecklist';
 import { TrackedLink } from '@/components/guides/TrackedLink';
+import { LiquidationCalculator } from '@/components/tools/LiquidationCalculator';
+import { LiquidationExample } from '@/components/tools/LiquidationExample';
 import { guideContext } from '@/lib/track';
 
 // Click event by destination: our app or the opportunities page on www; anything else is a plain link.
@@ -13,7 +15,8 @@ const linkEvent = (href) => {
 // The approved text of a cluster guide, as plain strings: intro (with an optional process component),
 // H2 sections (optional table, report card, checklist, CTA or steps), visible FAQs, the closing with its
 // links, and the sources (named, never linked: no authority to other sites). The legal note comes from the frame.
-export const GuideBody = ({ locale, shared, t, n, path }) => {
+// `toolHref` is the calculator page when it is live in this environment (else no link to it).
+export const GuideBody = ({ locale, shared, t, n, path, toolHref }) => {
   const context = guideContext({ n, path });
   return (
     <ArticleBodyFrame locale={locale} shared={shared}>
@@ -67,6 +70,8 @@ export const GuideBody = ({ locale, shared, t, n, path }) => {
               <figcaption>{s.card.note}</figcaption>
             </figure>
           )}
+          {s.example && <LiquidationExample data={s.example} />}
+          {s.calculator && <LiquidationCalculator variant="embedded" location={`guide_${n}`} sourcePage={path} fullPageHref={toolHref} />}
           {s.checklist && <DocChecklist data={s.checklist} context={context} />}
           {s.cta && (
             <p className="guia-cta">

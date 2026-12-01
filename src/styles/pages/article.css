@@ -110,3 +110,47 @@
 .guia-cta{margin-top:22px}
 @media (max-width:720px){.texto .pasos ol{grid-template-columns:1fr}.pasos-acoes .btn{flex:1 1 100%}}
 @media (prefers-reduced-motion:reduce){.checklist-progreso .barra i{transition:none}}
+
+/* Calculadora de liquidação (guia 9 e Comodín 01) e exemplo estático */
+.liquidacao{margin:24px 0 0;padding:18px;background:#fff;border-radius:var(--r-lg);box-shadow:0 0 0 1px var(--border)}
+.liquidacao td,.liquidacao tfoot th{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.liquidacao tbody th,.liquidacao tfoot th:first-child{text-align:left}
+.liquidacao tfoot th,.liquidacao tfoot td{font-weight:800;color:var(--purple);font-size:18px;border-bottom:0}
+.liquidacao figcaption{margin-top:12px;font-size:13.5px;color:var(--muted);font-style:italic}
+.calc-barra{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--border);margin-top:14px}
+.calc-barra i{display:block;height:100%}
+.calc-barra .b-cap{background:var(--purple)}
+.calc-barra .b-gan{background:var(--gold)}
+.calc-barra .b-per{background:repeating-linear-gradient(45deg,#c9c3d6 0 6px,#e4e0ec 6px 12px)}
+.calc{margin:24px 0 0;display:grid;gap:18px;background:#fff;border-radius:var(--r-lg);box-shadow:0 0 0 1px var(--border);padding:20px;font-size:15.5px;line-height:1.5}
+.calc-standalone{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;max-width:980px;margin:0 auto;padding:clamp(18px,3vw,32px)}
+.calc-entrada{display:grid;gap:14px;align-content:start}
+.calc-campo{display:grid;gap:6px;font-weight:600;color:var(--ink)}
+.calc-input{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:var(--r-md);background:#fff;padding:0 12px}
+.calc-input:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px var(--purple-pale)}
+.calc-input input{flex:1;min-width:0;border:0;outline:0;font:600 17px var(--sans);padding:11px 0;background:transparent;color:var(--ink);font-variant-numeric:tabular-nums}
+.calc-input em{font-style:normal;color:var(--muted);font-weight:700}
+.calc-unidad{display:flex;gap:6px;flex-wrap:wrap}
+.calc-unidad button,.calc-escenarios button,.calc-reset{font:600 14px var(--sans);min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--border);background:#fff;color:var(--ink);cursor:pointer}
+.calc-unidad button[aria-checked="true"]{border-color:var(--purple);color:var(--purple);background:var(--purple-pale)}
+.calc-escenarios{display:flex;flex-wrap:wrap;gap:6px}
+.calc-escenarios p{flex-basis:100%;font-weight:600;color:var(--ink)}
+.calc-reset{justify-self:start}
+.calc-ejemplo{font-size:13.5px;color:var(--muted)}
+.calc-resultado{display:grid;gap:10px;align-content:start}
+.calc-total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;padding:14px;border-radius:var(--r-md);background:var(--purple-pale)}
+.calc-total strong{font:800 clamp(24px,3vw,30px)/1.1 var(--sans);color:var(--purple);font-variant-numeric:tabular-nums}
+.calc-resultado dl{margin:0;display:grid}
+.calc-resultado dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.calc-resultado dd{margin:0;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-legenda{font-size:14px;color:var(--muted)}
+.calc-erro{padding:12px;border-radius:var(--r-md);background:#fdecef;color:#8a1c3a;font-weight:600}
+.calc-aviso{font-size:13.5px;color:var(--muted)}
+.calc-resultado .btn{justify-self:start;margin-top:4px}
+.calc-mais{font-size:15px;font-weight:600}
+.texto .formulas{margin:18px 0 0;display:grid;gap:8px}
+.texto .formulas div{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:12px;padding:10px 12px;background:var(--purple-pale);border-radius:var(--r-md)}
+.texto .formulas dt{font-weight:700;color:var(--ink)}
+.texto .formulas dd{margin:0}
+@media (max-width:820px){.calc-standalone{grid-template-columns:1fr}.texto .formulas div{grid-template-columns:1fr;gap:2px}}
+.sec-intro{padding-bottom:16px}.sec-calc{padding-top:8px;padding-bottom:8px}.sec-pos{padding-top:24px}
