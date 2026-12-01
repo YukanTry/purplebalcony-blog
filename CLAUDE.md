@@ -29,6 +29,8 @@
   route `/es/contrato/[guide]`. `legal: 'pending'` = noindex, out of sitemap, 404 in production (visible in previews).
   Commercial articles: `src/content/commercial.js` at `/es/inversion-inmobiliaria/[article]` (same gate, shared
   `ClusterArticle`). Tax data per year: `src/content/irs.js` (IRS) and `src/content/irc.js` (IRC). Guides 3-20 done.
+  European Portuguese for all of them: `src/content/guides-pt.js` and `pt` in commercial.js (own slugs, /contrato and
+  /investimento-imobiliario); component labels in `src/i18n/messages/guideUi.js`. Never commit estrategy-editorial.md.
 - External sources are named, never linked; links only to blog/www/app purplebalcony.com.
 - Our scope: content (articles, programmatic SEO pages) + the SEO Programático tag (`blog.purplebalcony.com`, in TrackingHead).
 - Client's scope: Vercel (deploy, env vars), GSC and GA4 properties, CNAME, and the 301s from www.

@@ -7,6 +7,10 @@ const LINKS = [
   { href: 'https://www.purplebalcony.com/', label: 'Conocer nuestro modelo inmobiliario' },
   { href: 'https://blog.purplebalcony.com/', label: 'Explorar las guías de inversión' },
 ];
+const PT_LINKS = [
+  { href: 'https://www.purplebalcony.com/', label: 'Conhecer o nosso modelo imobiliário' },
+  { href: 'https://blog.purplebalcony.com/', label: 'Explorar os guias de investimento' },
+];
 
 export const COMMERCIAL_ARTICLES = [
   {
@@ -84,6 +88,74 @@ export const COMMERCIAL_ARTICLES = [
       },
       sources: [],
     },
+    // European Portuguese translation, same structure; pending the client's review like the Spanish text.
+    pt: {
+      slug: 'oportunidades-imobiliarias-portugal',
+      title: 'A arte de identificar oportunidades imobiliárias',
+      description: 'Descubra onde começa uma oportunidade imobiliária em Portugal e como a Purple Balcony transforma imóveis com potencial em projetos de investimento.',
+      h1: 'As grandes oportunidades começam antes da obra',
+      intro: [
+        'Uma habitação antiga, uma distribuição que admite melhorias ou um imóvel num bairro com atratividade residencial. Onde outros veem uma propriedade que precisa de obras, existe a possibilidade de desenvolver um novo projeto imobiliário.',
+        'Na Purple Balcony somos promotores imobiliários. A nossa atividade começa com a aquisição de imóveis que depois reabilitamos e comercializamos no mercado português.',
+      ],
+      sections: [
+        {
+          h: 'O valor de conhecer o território',
+          p: [
+            'A localização é um dos elementos fundamentais de uma operação imobiliária. Os serviços, as acessibilidades, o contexto urbano e as características do mercado residencial influenciam o potencial de uma habitação.',
+            'A partir do Barreiro, desenvolvemos a nossa atividade imobiliária desde 2019, num território ligado a Lisboa e com identidade residencial própria.',
+            'Conhecer o contexto permite compreender melhor as possibilidades de transformação e de comercialização de cada imóvel.',
+          ],
+          figure: {
+            src: '/assets/p1.webp',
+            width: 1280,
+            height: 720,
+            alt: 'Vista aérea dos moinhos de Alburrica, no Barreiro, junto ao estuário do Tejo.',
+            caption: 'Barreiro, na margem sul do Tejo.',
+          },
+        },
+        {
+          h: 'Olhar para além do que existe',
+          p: [
+            'Uma habitação não tem de manter para sempre o seu aspeto original.',
+            'Uma distribuição mais funcional, uma melhor iluminação ou a atualização das suas instalações podem mudar consideravelmente a experiência de quem nela vive.',
+            'O interesse económico de uma reabilitação está na relação entre o preço de aquisição, o custo da transformação e o valor que o mercado pode reconhecer ao imóvel concluído.',
+          ],
+          guideCta: { n: 'C02', label: 'O potencial de transformar uma habitação' },
+          cycle: {
+            title: 'Muito antes de se tornar um investimento',
+            stages: [
+              ['Localização', 'Compreender o contexto e as características do mercado residencial.'],
+              ['Potencial de transformação', 'Identificar as possibilidades de melhorar uma habitação.'],
+              ['Atividade imobiliária', 'Ligar aquisição, reabilitação e comercialização.'],
+            ],
+            cta: { href: 'https://www.purplebalcony.com/investors', label: 'Descubra as nossas oportunidades imobiliárias' },
+          },
+        },
+        {
+          h: 'Participar desde o início',
+          p: [
+            'Na Purple Balcony participamos com capital próprio nos projetos que desenvolvemos e oferecemos aos investidores a possibilidade de entrarem através de um contrato de associação em participação.',
+            'Cada oportunidade tem as suas próprias características económicas, duração prevista e condições de participação.',
+            'A maioria dos nossos projetos permite participar a partir de 1 000 €.',
+          ],
+          guideCta: { n: 8, label: 'Saiba como participar nos nossos projetos' },
+        },
+      ],
+      faqs: [],
+      closing: {
+        h: 'Descubra onde começa o seu próximo investimento',
+        p: 'Explore as nossas oportunidades imobiliárias e conheça os imóveis que fazem parte da nossa atividade em Portugal.',
+        links: [{ href: 'https://www.purplebalcony.com/investors', label: 'Descobrir os nossos projetos imobiliários' }, ...PT_LINKS],
+        guideLinks: [
+          { n: 18, label: 'Do preço de compra ao valor de venda' },
+          { n: 13, label: 'Como gerimos cada projeto imobiliário' },
+          { n: 20, label: 'Novas oportunidades imobiliárias para a sua empresa' },
+        ],
+        note: 'O investimento está sujeito às condições de cada projeto. O capital e os resultados não estão garantidos.',
+      },
+      sources: [],
+    },
   },
   {
     id: 'C02',
@@ -153,6 +225,70 @@ export const COMMERCIAL_ARTICLES = [
           { n: 13, label: 'Cómo gestionamos cada proyecto inmobiliario' },
         ],
         note: 'La evolución de cada proyecto y su resultado económico dependen de las condiciones de la operación. El capital invertido no está garantizado.',
+      },
+      sources: [],
+    },
+    pt: {
+      slug: 'investimento-reabilitacao-imobiliaria',
+      title: 'Uma nova vida para os imóveis',
+      description: 'Descubra como a Purple Balcony transforma habitações em Portugal através de projetos de reabilitação imobiliária e como pode participar nestas operações.',
+      h1: 'De uma habitação antiga a um novo começo',
+      intro: [
+        'Transformar um imóvel é muito mais do que renovar as suas paredes. É repensar os seus espaços, recuperar as suas possibilidades e adaptá-lo às necessidades de quem procura casa.',
+        'Na Purple Balcony desenvolvemos projetos imobiliários que percorrem todo esse processo: da aquisição à reabilitação e à venda.',
+        'Uma atividade imobiliária real na qual também pode participar.',
+      ],
+      showcase: {
+        title: 'Uma nova vida para cada espaço',
+        images: [
+          { src: '/assets/guias/apartamento-portugues-antes-rehabilitacion-ilustracion.webp', alt: 'Representação ilustrativa do interior de um apartamento português antes de uma reabilitação.', caption: 'Antes · Um espaço por transformar' },
+          { src: '/assets/guias/apartamento-portugues-despues-rehabilitacion-ilustracion.webp', alt: 'Representação ilustrativa do mesmo apartamento depois da reabilitação.', caption: 'Depois · Uma nova forma de o habitar' },
+        ],
+        imageNote: 'Apenas representação visual.',
+        disclaimer: 'Sequência gerada com inteligência artificial para ilustrar o conceito de reabilitação imobiliária. Não documenta uma obra real da Purple Balcony.',
+        cta: { href: 'https://www.purplebalcony.com/investors', label: 'Descubra os nossos projetos' },
+      },
+      sections: [
+        {
+          h: 'Uma nova forma de habitar o mesmo espaço',
+          p: [
+            'A reabilitação permite repensar a funcionalidade de uma habitação.',
+            'Uma cozinha integrada, espaços mais bem aproveitados, acabamentos contemporâneos ou instalações renovadas são exemplos de como uma intervenção pode mudar a perceção e o uso de um imóvel.',
+            'Cada propriedade apresenta possibilidades diferentes. O objetivo é desenvolver uma habitação que encontre o seu lugar no mercado residencial.',
+          ],
+        },
+        {
+          h: 'A transformação como atividade económica',
+          p: [
+            'O valor de uma reabilitação não se limita ao seu resultado estético.',
+            'O custo de aquisição, o investimento necessário para executar as obras e o preço de comercialização fazem parte de uma mesma operação económica.',
+            'A atividade da promotora consiste em gerir esse percurso, desde as primeiras decisões até à venda do imóvel.',
+            'O resultado dependerá dos custos efetivos, da execução do projeto e das condições do mercado.',
+          ],
+          guideCta: { n: 18, label: 'Como se determina o resultado de um projeto' },
+        },
+        {
+          h: 'Um investimento que ganha forma',
+          p: [
+            'Como associado, pode participar economicamente nos projetos desenvolvidos pela Purple Balcony sem assumir pessoalmente a gestão da reabilitação.',
+            'Durante as obras, os nossos relatórios mensais permitem conhecer a evolução de cada projeto, os trabalhos em curso e os próximos passos.',
+            'Nós gerimos a atividade imobiliária e participamos também com capital próprio.',
+          ],
+          guideCta: { n: 7, label: 'Descubra como acompanhamos a evolução de cada projeto' },
+        },
+      ],
+      faqs: [],
+      closing: {
+        h: 'Descubra o potencial da transformação',
+        p: 'Cada imóvel tem uma história e novas possibilidades.',
+        p2: 'Conheça os projetos da Purple Balcony e descubra como participar na nossa atividade imobiliária em Portugal.',
+        links: [{ href: 'https://www.purplebalcony.com/investors', label: 'Explorar as oportunidades de investimento' }, ...PT_LINKS],
+        guideLinks: [
+          { n: 'C01', label: 'Como identificamos oportunidades imobiliárias' },
+          { n: 8, label: 'Participar numa operação imobiliária' },
+          { n: 13, label: 'Como gerimos cada projeto imobiliário' },
+        ],
+        note: 'A evolução de cada projeto e o seu resultado económico dependem das condições da operação. O capital investido não está garantido.',
       },
       sources: [],
     },
