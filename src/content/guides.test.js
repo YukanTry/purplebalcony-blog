@@ -16,9 +16,9 @@ test('every guide follows the approved editorial structure', () => {
   }
 });
 
-test('cross-links point to existing pages or to the planned guides 19 and 20', async () => {
+test('cross-links point to existing pages', async () => {
   const { COMMERCIAL_ARTICLES } = await import('./commercial.js');
-  const keys = new Set([...GUIDES.map((g) => g.n), ...COMMERCIAL_ARTICLES.map((a) => a.id), 19, 20]);
+  const keys = new Set([...GUIDES.map((g) => g.n), ...COMMERCIAL_ARTICLES.map((a) => a.id)]);
   for (const e of [...GUIDES, ...COMMERCIAL_ARTICLES]) {
     const refs = [...e.es.sections.flatMap((s) => (s.guideCta ? [s.guideCta.n] : [])), ...(e.es.closing.guideLinks ?? []).map((g) => g.n)];
     for (const r of refs) assert.ok(keys.has(r), `${e.n ?? e.id}: link to unknown page ${r}`);

@@ -3,6 +3,7 @@
 // until then a guide stays out of production, the sitemap and the blog index (see isGuideLive).
 
 import { IRS_PT_MAINLAND_2026 as IRS_2026 } from './irs.js';
+import { IRC_PT_MAINLAND as IRC } from './irc.js';
 
 // Marginal rate of the guide 17 example: one of the 2026 brackets, taken from the central table.
 const EXAMPLE_MARGINAL_RATE_PCT = IRS_2026.marginalRates[5][1];
@@ -1078,6 +1079,7 @@ export const GUIDES = [
           { n: 16, label: 'Tu inversión en la declaración anual' },
           { n: 17, label: 'Retención definitiva o englobamento' },
           { n: 19, label: 'Los documentos de tu inversión' },
+          { n: 20, label: 'Invertir a través de una empresa' },
         ],
         toolLink: 'Explora un ejemplo de liquidación inmobiliaria',
       },
@@ -1440,6 +1442,7 @@ export const GUIDES = [
           { n: 14, label: 'Conoce cómo tributan los rendimientos de tu inversión' },
           { n: 18, label: 'Cómo se determina el resultado de un proyecto' },
           { n: 19, label: 'La documentación de tus rendimientos y retenciones' },
+          { n: 20, label: 'El tratamiento de los rendimientos en el IRC' },
         ],
         toolLink: 'Explora un ejemplo de liquidación inmobiliaria',
       },
@@ -1547,6 +1550,7 @@ export const GUIDES = [
           { n: 13, label: 'Cómo gestionamos cada proyecto inmobiliario' },
           { n: 17, label: 'Retención definitiva o englobamento' },
           { n: 19, label: 'La documentación fiscal de tu inversión' },
+          { n: 20, label: 'Participación empresarial en proyectos inmobiliarios' },
         ],
       },
       sourcesTitle: 'Fuentes jurídicas y fiscales',
@@ -1662,6 +1666,7 @@ export const GUIDES = [
           { n: 9, label: 'Descubre cómo se determina el resultado de tu participación' },
           { n: 17, label: 'Retención definitiva o englobamento' },
           { n: 18, label: 'Del precio de compra al valor de venta' },
+          { n: 20, label: 'Fiscalidad empresarial de la asociación en participación' },
         ],
         toolLink: 'Explora un ejemplo de liquidación inmobiliaria',
       },
@@ -1672,6 +1677,160 @@ export const GUIDES = [
         { label: 'Portaria 350/2024/1, de 23 de diciembre, Portal das Finanças', detail: 'Aprueba la declaración Modelo 39 y sus instrucciones.' },
         { label: 'Decreto-Lei 231/81, de 28 de julio, Diário da República', detail: 'Artículo 31: rendición de cuentas de la asociación en participación.' },
         { label: 'Modelo 3 del IRS, Anexo E, Portal das Finanças', detail: 'Cuadro 4B y código E10.' },
+        { label: 'Purple Balcony', detail: 'Información institucional, oportunidades de inversión, aplicación y blog.' },
+      ],
+    },
+  },
+  {
+    n: 20,
+    slug: 'invertir-a-traves-de-una-empresa',
+    event: 88958,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: 'Nuevos horizontes inmobiliarios para tu empresa',
+      description: 'Descubre cómo una empresa portuguesa puede participar en proyectos inmobiliarios, cómo tributan los rendimientos en el IRC y qué contempla el artículo 51.',
+      h1: 'El mercado inmobiliario, una nueva perspectiva para tu empresa',
+      intro: [
+        'Una empresa no necesita convertirse en promotora inmobiliaria para participar en la adquisición, rehabilitación y venta de viviendas.',
+        'Mediante una asociación en participación, una sociedad puede incorporarse económicamente a una actividad desarrollada por otra empresa y recibir la parte del resultado que le corresponda según el contrato.',
+        'En Portugal, estos rendimientos tienen su propio tratamiento en el IRC, incluido un régimen condicionado para evitar la doble tributación económica.',
+        'En Purple Balcony desarrollamos proyectos que buscan crear valor a través de la transformación de inmuebles, participando también con capital propio.',
+        'Para administradores y responsables financieros, conocer las características económicas, los plazos y la fiscalidad de cada oportunidad permite valorar su encaje en la estrategia empresarial.',
+        'Esta guía se centra en sociedades residentes fiscales en Portugal continental, sujetas al régimen general del IRC. La participación debe ajustarse a las necesidades de liquidez de la empresa y a las condiciones de cada proyecto.',
+      ],
+      sections: [
+        {
+          h: 'Una actividad inmobiliaria sin crear una nueva promotora',
+          p: [
+            'La asociación en participación permite que una sociedad aporte recursos a una operación económica gestionada por otra entidad.',
+            'Purple Balcony desarrolla la actividad de adquisición, rehabilitación y comercialización, mientras que la empresa asociada participa en el resultado en los términos acordados.',
+            'No es necesario constituir una nueva sociedad conjuntamente para cada operación.',
+            'El contrato no crea por sí mismo una persona jurídica ni un contribuyente fiscal autónomo. Cada parte reconoce las operaciones y rendimientos que le correspondan.',
+            'La empresa asociada debe revisar con su contabilista certificado la naturaleza de su participación y los derechos que adquiere.',
+            'Antes de formalizarla, conviene conocer la duración prevista, las condiciones de liquidación y el compromiso económico asumido. El capital y los resultados de la operación no están garantizados.',
+          ],
+          // B2B block with its own texts (same component as the institutional pillars). Photo pending Pedro.
+          pillars: {
+            title: 'Tu empresa. Nuevas oportunidades inmobiliarias.',
+            subtitle: 'Participa en una actividad dedicada a adquirir, transformar y comercializar inmuebles en Portugal.',
+            pillars: [
+              { key: 'activity', title: 'Actividad inmobiliaria especializada', text: 'Adquisición, rehabilitación y comercialización.' },
+              { key: 'participation', title: 'Participación empresarial', text: 'Una relación económica mediante asociación en participación.' },
+              { key: 'management', title: 'Gestión del proyecto', text: 'Sin necesidad de constituir conjuntamente una nueva promotora.' },
+              { key: 'tax', title: 'Fiscalidad empresarial', text: 'Tratamiento propio dentro del IRC portugués.' },
+            ],
+            cta: { href: 'https://www.purplebalcony.com/investors', label: 'Explorar oportunidades inmobiliarias' },
+            notice: 'Participación sujeta a las condiciones contractuales y de admisión. El capital y los resultados no están garantizados.',
+          },
+          // Shown only while guide 5 is live in this environment.
+          guideCta: { n: 5, label: 'Asociación en participación o sociedad: las diferencias' },
+        },
+        {
+          h: 'Del resultado inmobiliario a las cuentas de la empresa',
+          p: [
+            'El artículo 94 del Código del IRC establece, en el supuesto general descrito, una retención del 25 % sobre los rendimientos de capital, normalmente a cuenta del impuesto de la sociedad residente.',
+            'No debe confundirse con el tipo general del IRC, que es del 19 % para períodos impositivos iniciados en 2026, según la Ley 64/2025, de 7 de noviembre.',
+            'El impuesto definitivo depende del resultado fiscal de la empresa, los ajustes y los regímenes aplicables.',
+            'En un ejemplo hipotético con restitución íntegra de 10.000 € y un rendimiento bruto de 1.000 €, una retención del 25 % sería de 250 €.',
+            'La empresa recibiría 10.750 €.',
+            'Esa retención puede computarse en la liquidación anual del IRC conforme a los artículos 90 y 104.',
+            'El ejemplo no constituye una previsión de rentabilidad ni garantiza una devolución.',
+          ],
+          // Corporate variant of the guide 14 breakdown: the IRC withholding comes from src/content/irc.js.
+          settlement: {
+            label: 'Ejemplo ilustrativo',
+            title: 'Del proyecto a las cuentas de tu empresa',
+            viewEvent: 'corporate_settlement_example_view',
+            contributedCapital: 10000,
+            grossIncome: 1000,
+            ratePct: IRC.withholdingRatePct,
+            taxLabel: 'Retención a cuenta del IRC',
+            explanation: 'Los 250 € retenidos se consideran en la liquidación fiscal de la empresa cuando legalmente corresponda.',
+            disclaimer: 'Ejemplo hipotético con restitución íntegra del capital y retención ordinaria del 25 %. No constituye una previsión de rentabilidad ni garantiza la recuperación del capital. El impuesto definitivo depende de la situación fiscal de la empresa.',
+            cta: { href: 'https://www.purplebalcony.com/investors', label: 'Explorar oportunidades inmobiliarias' },
+          },
+          corporateRates: {
+            irc: IRC,
+            title: 'El IRC portugués, ejercicio a ejercicio',
+            caption: 'Tipo general del IRC según el inicio del período impositivo',
+            note: 'Tipos generales correspondientes a la legislación de referencia. No incluyen posibles derramas municipales o estatales ni las particularidades de otros regímenes fiscales. Los ejercicios futuros quedan sujetos a eventuales modificaciones legislativas.',
+            source: 'Código del IRC, artículo 87, y Ley 64/2025, de 7 de noviembre',
+          },
+        },
+        {
+          h: 'El artículo 51: una posibilidad fiscal que merece atención',
+          p: [
+            'El artículo 51.4 del Código del IRC contempla excluir del beneficio fiscalmente imponible los rendimientos elegibles de la asociación en participación, sin exigir un importe mínimo de aportación.',
+            'Entre las condiciones aplicables figuran la tributación efectiva de los rendimientos distribuidos, la residencia portuguesa de ambas entidades, el mantenimiento de la participación durante un año y los restantes requisitos legales pertinentes.',
+            'Un análisis publicado por la Ordem dos Contabilistas Certificados el 23 de octubre de 2026 explica este tratamiento y su posible reflejo en el cuadro 07, campo 771, del Modelo 22 cuando el rendimiento se haya incluido en el resultado y proceda la deducción fiscal.',
+            'La eventual dispensa de retención del artículo 97 requiere su propia comprobación.',
+            'La aplicación concreta a Purple Balcony debe confirmarse.',
+            'Conserva el contrato, las cuentas de liquidación y los justificantes fiscales para su revisión contable.',
+          ],
+          table: {
+            caption: 'Dos formas de participar, dos tratamientos fiscales',
+            head: ['Concepto', 'Persona física', 'Sociedad portuguesa'],
+            rows: [
+              ['Impuesto', 'IRS', 'IRC'],
+              ['Retención general', '28 %', `${IRC.withholdingRatePct} %`],
+              ['Naturaleza ordinaria', 'Liberatoria, salvo opción aplicable', 'Pago a cuenta'],
+              ['Declaración', 'Modelo 3', IRC.annualReturn],
+              ['Régimen condicionado', 'Artículo 40-A', 'Artículo 51.4'],
+              ['Tratamiento especial', 'Inclusión del 50 % del rendimiento elegible', 'Posible exclusión del rendimiento elegible del beneficio imponible'],
+            ],
+            note: 'Comparación de los regímenes generales descritos. Los tratamientos especiales están condicionados al cumplimiento de los requisitos legales y su aplicación a Purple Balcony está pendiente de validación.',
+          },
+          // Conditional on the accountant's confirmation; the zero is only this income's effect on taxable profit.
+          participationExemption: {
+            label: 'Ejemplo ilustrativo',
+            title: 'Tratamiento fiscal empresarial condicionado',
+            subtitle: 'Rendimiento bruto hipotético de 1.000 €.',
+            grossIncome: 1000,
+            ordinary: { label: 'Régimen ordinario', amountLabel: 'Rendimiento considerado', description: 'Rendimiento que participa en la determinación del beneficio imponible.' },
+            conditional: { label: 'Si resulta aplicable el artículo 51.4', amountLabel: 'Contribución de ese rendimiento elegible al beneficio fiscalmente imponible', description: 'Importe de ese rendimiento elegible que contribuiría al beneficio imponible, una vez aplicado el ajuste fiscal correspondiente.' },
+            disclaimer: 'Esto no significa que la empresa esté exenta del IRC sobre todos sus beneficios ni que exista automáticamente una dispensa de retención. La aplicabilidad a Purple Balcony no está confirmada.',
+            articles: [
+              ['Artículo 51.4', 'Posible exclusión fiscal del rendimiento elegible al determinar el beneficio imponible.'],
+              ['Artículo 97', 'Posible dispensa de retención en los supuestos legalmente previstos.'],
+            ],
+            articlesNote: 'La aplicación de uno no confirma automáticamente la aplicación del otro.',
+          },
+        },
+      ],
+      faqs: [
+        ['¿Una sociedad tiene que dedicarse al sector inmobiliario para participar?', 'La asociación en participación no exige por sí misma constituir una nueva promotora. Deben revisarse el objeto social, las facultades de sus representantes y las condiciones de admisión de la empresa inversora.'],
+        ['¿La retención para una empresa también es del 28 %?', 'No en el régimen general aquí descrito. El artículo 94 del Código del IRC prevé una retención del 25 %, normalmente a cuenta del impuesto de la sociedad residente, salvo dispensa u otro supuesto legal aplicable.'],
+        ['¿El 25 % retenido es el impuesto definitivo de mi empresa?', 'En el supuesto ordinario, no. La retención elegible se tiene en cuenta en la liquidación del IRC. Puede reducir el importe pendiente de pago o dar lugar a un reembolso si el resultado global cumple las condiciones legales.'],
+        ['¿Qué sucede si la participación dura menos de un año?', 'El requisito temporal del artículo 51 exige mantener la participación durante un año, incluido el supuesto de completar el plazo después de la distribución cuando sea posible. Si el contrato termina antes y no se cumple ese requisito, no debe presumirse la exclusión fiscal.'],
+        ['¿El artículo 51 exige adquirir acciones de Purple Balcony?', 'El apartado 4 contempla específicamente la asociación en participación, con independencia del valor aportado. No se trata de adquirir necesariamente una participación accionarial. Deben cumplirse los demás requisitos del régimen.'],
+        ['¿Qué documentación necesita el contabilista certificado?', 'El contrato, los justificantes de aportación, las cuentas de liquidación, los documentos de rendimientos y retenciones y, cuando se pretenda aplicar el artículo 51, los elementos que permitan acreditar sus condiciones. La declaración correspondiente a la sociedad es el Modelo 22.'],
+      ],
+      closing: {
+        h: 'Nuevas oportunidades inmobiliarias para tu empresa',
+        p: 'Conoce los proyectos de adquisición, rehabilitación y venta que desarrollamos en Purple Balcony.',
+        p2: 'Si estás explorando nuevas líneas de inversión para tu empresa, descubre las oportunidades disponibles y consulta las condiciones de participación empresarial. Revisa con tu equipo financiero el encaje de cada operación y su tratamiento contable y fiscal.',
+        links: [
+          { href: 'https://www.purplebalcony.com/investors', label: 'Descubrir las oportunidades de inversión' },
+          { href: 'https://www.purplebalcony.com/', label: 'Conocer nuestro modelo inmobiliario' },
+          { href: 'https://blog.purplebalcony.com/', label: 'Explorar las guías de inversión' },
+        ],
+        // Shown only while each guide is live. No calculator link: it covers individuals only.
+        guideLinks: [
+          { n: 8, label: 'Descubre cómo participar en nuestros proyectos' },
+          { n: 18, label: 'Conoce cómo se desarrolla una operación inmobiliaria' },
+          { n: 12, label: 'El horizonte de una inversión inmobiliaria' },
+          { n: 19, label: 'Los documentos que acompañan tu inversión' },
+        ],
+      },
+      sourcesTitle: 'Fuentes fiscales, jurídicas y profesionales',
+      sourcesNote: 'Normativa consultada el 1 de diciembre de 2026. Su aplicación a los contratos y a la entidad de Purple Balcony está pendiente de revisión profesional.',
+      sources: [
+        { label: 'Código del IRC portugués, Portal das Finanças', detail: 'Artículo 17: determinación del beneficio imponible. Artículo 51, apartados 1, 2 y 4: eliminación de la doble tributación económica y asociación en participación. Artículo 87: tipos generales y reducidos. Artículos 90 y 104: liquidación, deducción de retenciones y reembolsos. Artículo 94 (1.c, 3, 4 y 6): retención del 25 % como pago a cuenta. Artículo 97 (1.c y 1.j): dispensa de retención. Artículo 120: declaración Modelo 22. Artículo 128: obligaciones de las entidades pagadoras.' },
+        { label: 'Ley 64/2025, de 7 de noviembre, Diário da República', detail: 'Artículos 2 y 3: modificación del artículo 87 del Código del IRC y régimen transitorio de los tipos.' },
+        { label: 'Decreto-Lei 231/81, de 28 de julio, Diário da República', detail: 'Artículos 21 a 31: asociación en participación, participación en los resultados y rendición de cuentas.' },
+        { label: 'Ordem dos Contabilistas Certificados', detail: 'Análisis profesional sobre la tributación en IRC de los rendimientos de una asociación en participación (Elsa Marvanejo da Costa, Vida Económica, 23 de octubre de 2026).' },
         { label: 'Purple Balcony', detail: 'Información institucional, oportunidades de inversión, aplicación y blog.' },
       ],
     },

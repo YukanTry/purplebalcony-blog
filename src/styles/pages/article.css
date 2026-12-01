@@ -260,6 +260,8 @@
 .escenarios-barras .is-cond i{background:var(--purple)}
 .escenarios-barras .is-cond b{color:var(--purple)}
 .escenarios-barras p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.escenarios-barras li.is-cero i{width:100%!important;background:none;box-shadow:inset 0 0 0 1px var(--border)}
+.art51-normas{margin-top:14px}
 .tramos-sub{margin-top:4px;font-size:14px;color:var(--muted)}
 .tramos .tabela{margin-top:12px}
 .tramos tr.is-destaque th,.tramos tr.is-destaque td{background:var(--purple-pale);font-weight:700}

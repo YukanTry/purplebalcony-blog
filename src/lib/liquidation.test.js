@@ -68,6 +68,20 @@ test('guide 19 settlement and certificate stay consistent with guides 15 and 16'
   assert.deepEqual(example, g16);
 });
 
+// Guide 20: corporate variant at the 25 % IRC withholding (never the 19 % IRC rate, never the 28 % IRS one).
+test('guide 20 corporate settlement uses the IRC withholding', async () => {
+  const { GUIDES } = await import('../content/guides.js');
+  const { IRC_PT_MAINLAND } = await import('../content/irc.js');
+  const s = GUIDES.find((g) => g.n === 20).es.sections.find((x) => x.settlement).settlement;
+  assert.equal(s.ratePct, 25);
+  assert.notEqual(s.ratePct, IRC_PT_MAINLAND.generalRates.find(([y]) => y === 2026)[1]);
+  const r = calc({ capital: s.contributedCapital, result: s.grossIncome, unit: 'eur', ratePct: s.ratePct });
+  assert.deepEqual([r.tax, r.net, r.liquidation], [25000, 75000, 1075000]);
+  assert.equal(calc({ capital: 10000, result: 1000, unit: 'eur' }).tax, 28000); // individuals keep 28 %
+  assert.equal(IRC_PT_MAINLAND.article51.confirmedForPurpleBalcony, null);
+  assert.equal(IRC_PT_MAINLAND.article97.automaticDispensation, false);
+});
+
 test('euros and percent give the same result', () => {
   assert.equal(calc({ capital: 5000, result: 500, unit: 'eur' }).liquidation, 536000);
   assert.equal(convertResult({ capital: 5000, result: 10, from: 'percent', to: 'eur' }), 500);

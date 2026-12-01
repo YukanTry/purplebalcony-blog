@@ -8,6 +8,8 @@ import { TaxDeclarationIllustration } from '@/components/guides/TaxDeclarationIl
 import { TaxScenarioComparison } from '@/components/guides/TaxScenarioComparison';
 import { IncomeTaxBrackets } from '@/components/guides/IncomeTaxBrackets';
 import { SettlementToCertificate } from '@/components/guides/SettlementToCertificate';
+import { CorporateTaxRates } from '@/components/guides/CorporateTaxRates';
+import { ParticipationExemption } from '@/components/guides/ParticipationExemption';
 import { InvestmentModelPillars } from '@/components/guides/InvestmentModelPillars';
 import { INVESTMENT_MODEL_PILLARS } from '@/content/pillars';
 import { TrackedLink } from '@/components/guides/TrackedLink';
@@ -80,6 +82,7 @@ export const GuideBody = ({ locale, shared, t, n, path, cluster, toolHref, guide
                   ))}
                 </tbody>
               </table>
+              {s.table.note && <p className="desglose-aviso">{s.table.note}</p>}
             </div>
           )}
           {s.card && (
@@ -114,6 +117,16 @@ export const GuideBody = ({ locale, shared, t, n, path, cluster, toolHref, guide
           {s.brackets && <IncomeTaxBrackets irs={s.brackets.irs} highlightPct={s.brackets.highlightPct} data={s.brackets} />}
           {s.taxComparison && <TaxScenarioComparison data={s.taxComparison} context={context} />}
           {s.certificate && <SettlementToCertificate data={s.certificate} context={context} />}
+          {s.corporateRates && <CorporateTaxRates irc={s.corporateRates.irc} data={s.corporateRates} />}
+          {s.participationExemption && <ParticipationExemption data={s.participationExemption} context={context} />}
+          {/* `pillars: true` is the institutional block (src/content/pillars.js); an object brings its own texts. */}
+          {s.pillars && (
+            <InvestmentModelPillars
+              content={s.pillars === true ? INVESTMENT_MODEL_PILLARS[locale] : s.pillars}
+              links={Object.fromEntries((s.pillars === true ? INVESTMENT_MODEL_PILLARS[locale] : s.pillars).pillars.filter((p) => p.guide).map((p) => [p.guide, guideHref(p.guide)]))}
+              context={context}
+            />
+          )}
           {/* Link to a related page after the section's components, only while that page is live. */}
           {s.guideCta && guideHref(s.guideCta.n) && (
             <p className="guia-cta">
@@ -121,13 +134,6 @@ export const GuideBody = ({ locale, shared, t, n, path, cluster, toolHref, guide
                 {s.guideCta.label}
               </TrackedLink>
             </p>
-          )}
-          {s.pillars && (
-            <InvestmentModelPillars
-              content={INVESTMENT_MODEL_PILLARS[locale]}
-              links={Object.fromEntries(INVESTMENT_MODEL_PILLARS[locale].pillars.filter((p) => p.guide).map((p) => [p.guide, guideHref(p.guide)]))}
-              context={context}
-            />
           )}
         </section>
       ))}

@@ -78,6 +78,7 @@ export const COMMERCIAL_ARTICLES = [
         guideLinks: [
           { n: 18, label: 'Del precio de compra al valor de venta' },
           { n: 13, label: 'Cómo gestionamos cada proyecto inmobiliario' },
+          { n: 20, label: 'Nuevas oportunidades inmobiliarias para tu empresa' },
         ],
         note: 'La inversión está sujeta a las condiciones de cada proyecto. El capital y los resultados no están garantizados.',
       },

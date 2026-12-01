@@ -12,15 +12,18 @@ import { useTrackView } from '@/hooks/useTrackView';
 // The figures come from the shared calculation (cents, central 28% rate), never typed per page or per language.
 const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
 const money = (cents) => eur.format(cents / 100);
-const settle = (e) => calculateIllustrativeLiquidation({ capital: e.contributedCapital, result: e.grossIncome, unit: 'eur' });
-
+// `ratePct` and `taxLabel` give the corporate variant (guide 20: 25 % IRC withholding on account); by default the
+// individual one (central 28 % IRS rate).
 export const SettlementBreakdown = ({ data, context }) => {
-  const ref = useTrackView('settlement_breakdown_view', context);
+  const ref = useTrackView(data.viewEvent ?? 'settlement_breakdown_view', context);
+  const rate = data.ratePct ?? RATE;
+  const taxLabel = data.taxLabel ?? 'Retención IRS';
+  const settle = (e) => calculateIllustrativeLiquidation({ capital: e.contributedCapital, result: e.grossIncome, unit: 'eur', ratePct: rate });
   const examples = data.examples ?? [{ id: 'static', contributedCapital: data.contributedCapital, grossIncome: data.grossIncome }];
   const [selected, setSelected] = useState(data.initial ?? examples[0].id);
   const r = settle(examples.find((e) => e.id === selected) ?? examples[0]);
   const presets = examples.length > 1;
-  const netPct = 100 - RATE;
+  const netPct = 100 - rate;
 
   const select = (id) => {
     setSelected(id);
@@ -49,11 +52,11 @@ export const SettlementBreakdown = ({ data, context }) => {
       {/* Distribution of the gross income only (not of the capital), with text labels so colour is not needed. */}
       <div className="desglose-barra" aria-hidden="true">
         <i className="b-net" style={{ width: `${netPct}%` }} />
-        <i className="b-ret" style={{ width: `${RATE}%` }} />
+        <i className="b-ret" style={{ width: `${rate}%` }} />
       </div>
       <ul className="desglose-legenda">
         <li><span className="dot b-net" />Rendimiento después de retención: {money(r.net)}</li>
-        <li><span className="dot b-ret" />Retención IRS: {money(r.tax)}</li>
+        <li><span className="dot b-ret" />{taxLabel}: {money(r.tax)}</li>
       </ul>
       {presets ? (
         <dl className="desglose-filas">
@@ -67,7 +70,7 @@ export const SettlementBreakdown = ({ data, context }) => {
             <tbody>
               <tr><th scope="row">Capital aportado</th><td>{money(r.capital)}</td></tr>
               <tr><th scope="row">Rendimiento bruto hipotético</th><td>{money(r.gross)}</td></tr>
-              <tr><th scope="row">Retención IRS del {RATE} %</th><td>−{money(r.tax)}</td></tr>
+              <tr><th scope="row">{taxLabel} del {rate} %</th><td>−{money(r.tax)}</td></tr>
               <tr><th scope="row">Rendimiento después de retención</th><td>{money(r.net)}</td></tr>
               <tr><th scope="row">Restitución íntegra del capital</th><td>{money(r.recovered)}</td></tr>
               <tr><th scope="row">Importe total recibido</th><td>{money(r.liquidation)}</td></tr>
@@ -80,6 +83,7 @@ export const SettlementBreakdown = ({ data, context }) => {
         <strong>{money(r.liquidation)}</strong>
         <small>Incluye la restitución del capital ({money(r.recovered)}) y el rendimiento después de retención ({money(r.net)}).</small>
       </p>
+      {data.explanation && <p className="decl-nota">{data.explanation}</p>}
       <p className="desglose-aviso">{data.disclaimer}</p>
       <a
         className="btn btn-gold"
