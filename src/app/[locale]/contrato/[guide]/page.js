@@ -24,6 +24,12 @@ export const generateStaticParams = () => GUIDES
 
 const guideUrl = (guide) => absoluteUrl(LOCALE, guidePath(guide));
 
+// Path of guide n only while it is live here; null otherwise (no links to unpublished guides).
+const liveGuideHref = (n) => {
+  const target = GUIDES.find((g) => g.n === n);
+  return target && isGuideLive(target, env.VERCEL_ENV) ? localePath(LOCALE, guidePath(target)) : null;
+};
+
 export const generateMetadata = async ({ params }) => {
   const { guide: slug } = await params;
   const guide = findGuide(slug);
@@ -101,6 +107,7 @@ const GuidePage = async ({ params }) => {
         n={guide.n}
         path={guidePath(guide)}
         toolHref={isGuideLive(LIQUIDATION_TOOL, env.VERCEL_ENV) ? localePath(LOCALE, toolPath(LIQUIDATION_TOOL)) : null}
+        guideHref={liveGuideHref}
       />
       <FixedCta label={common.investNow} />
     </main>

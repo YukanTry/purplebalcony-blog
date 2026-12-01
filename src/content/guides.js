@@ -638,6 +638,85 @@ export const GUIDES = [
       ],
     },
   },
+  {
+    n: 10,
+    slug: 'retrasos-en-obra-o-venta',
+    event: 88946,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: '¿Qué pasa si se retrasa un proyecto inmobiliario?',
+      description: 'Descubre cómo afectan los retrasos de obra o venta a tu inversión inmobiliaria en Purple Balcony, qué información recibes y qué ocurre con el capital aportado.',
+      h1: '¿Y si la obra se atrasa o el inmueble tarda en venderse?',
+      intro: [
+        'Si la rehabilitación se retrasa o el inmueble tarda más de lo previsto en venderse, una inversión inmobiliaria en Purple Balcony puede prolongarse. El capital permanece invertido hasta la liquidación conforme al contrato, y el resultado final depende de los costes de la operación y del precio de venta.',
+        'Durante la obra, te comunicamos las dificultades y los avances mediante informes mensuales.',
+        'Una vivienda puede estar lista para salir al mercado y, aun así, necesitar más tiempo para encontrar comprador. También puede surgir una dificultad durante la rehabilitación que obligue a revisar el calendario de trabajo.',
+        'Son situaciones distintas, pero ambas pueden afectar al tiempo durante el cual tu capital está comprometido.',
+        'En Purple Balcony gestionamos la compra, la rehabilitación y la venta de los inmuebles, y aportamos capital propio a cada proyecto.',
+        'Conocer qué ocurre cuando los plazos cambian forma parte de comprender la inversión antes de participar.',
+      ],
+      sections: [
+        {
+          h: 'Un retraso puede cambiar el plazo y el resultado del proyecto',
+          p: [
+            'Que una obra necesite más tiempo no significa necesariamente que la operación vaya a terminar con pérdidas.',
+            'El resultado depende de los costes finales y del precio al que se venda el inmueble.',
+            'Por ejemplo, si una vivienda ya rehabilitada tarda en encontrar comprador, el inversor podría tener que esperar más tiempo para conocer el resultado. Una demora también puede aumentar los gastos de la operación y reducir su margen.',
+            'El artículo 27 del Decreto-Lei 231/81, de 28 de julio, contempla la realización completa del objeto de la asociación en participación como una de sus causas de extinción, junto con otras causas legales y contractuales.',
+            'Si se supera el plazo previsto, las consecuencias dependen del contrato. Un retraso no implica por sí mismo una prórroga automática ni un derecho a recuperar inmediatamente el capital.',
+          ],
+        },
+        {
+          h: 'Cómo te informamos cuando la rehabilitación no avanza según lo previsto',
+          p: [
+            'Durante la obra, enviamos un informe el día 1 de cada mes por correo electrónico y lo dejamos disponible en el área del inversor.',
+            'Incluye el resumen de la rehabilitación, los próximos pasos, los desafíos del mes y un mensaje del gestor del proyecto.',
+            'Las dificultades forman parte de esa comunicación, no solo los avances.',
+            'Como asociante, Purple Balcony conserva las obligaciones previstas en el artículo 26 del Decreto-Lei 231/81. Entre ellas están gestionar con diligencia, informar al asociado y preservar las bases esenciales de la asociación.',
+            'La ley exige el consentimiento del asociado para determinados cambios fundamentales, como suspender la actividad de la empresa o sustituir su objeto.',
+            'La información periódica permite conocer lo que sucede durante la obra, aunque no garantiza el cumplimiento del calendario previsto.',
+          ],
+          // Shown only while guide 7 is live in this environment.
+          guideCta: { n: 7, label: 'Descubre cómo seguimos la evolución de cada proyecto' },
+        },
+        {
+          h: 'El horizonte temporal de la inversión también importa',
+          p: [
+            'Al revisar las condiciones de un proyecto, conviene distinguir su duración prevista de la fecha efectiva de liquidación.',
+            'Nuestro modelo no contempla una retirada anticipada ordinaria del capital. Por eso, la posibilidad de que la operación dure algunos meses adicionales es relevante al valorar cuánto tiempo permanecerá comprometida una aportación.',
+            'El artículo 30.1 del Decreto-Lei 231/81 permite resolver anticipadamente un contrato de plazo determinado por justa causa.',
+            'Una demora no constituye automáticamente esa causa: deben examinarse las circunstancias y las condiciones contractuales.',
+            'El capital no está garantizado y existe riesgo de pérdida parcial o total.',
+            'No se trata de un depósito bancario ni está cubierto por el Fondo de Garantía de Depósitos portugués. Según el encuadre comunicado por Purple Balcony, tampoco se encuentra dentro del régimen de crowdfunding regulado por el Reglamento (UE) 2020/1503.',
+          ],
+        },
+      ],
+      faqs: [
+        ['¿Un retraso en la obra significa que perderé dinero?', 'No necesariamente. El resultado depende de los costes finales de la operación y del precio de venta. Una demora puede aumentar los gastos y afectar al resultado, pero no determina por sí sola que exista una pérdida.'],
+        ['¿Puedo retirar mi capital si el proyecto se retrasa?', 'El modelo no contempla una retirada anticipada ordinaria. El artículo 30.1 del Decreto-Lei 231/81 permite la resolución unilateral anticipada por justa causa. La existencia de esa causa depende de las circunstancias de cada caso.'],
+        ['¿Cómo sabré si hay retrasos durante la rehabilitación?', 'Durante la obra recibes un informe el día 1 de cada mes. En el apartado de desafíos se comunican las dificultades del periodo, junto con los avances y los próximos pasos.'],
+        ['¿Qué pasa si se supera la fecha prevista en el contrato?', 'Las consecuencias dependen de las cláusulas del contrato y de las causas legales de extinción. No debe suponerse que se produce una prórroga automática o que el capital se devuelve inmediatamente.'],
+        ['¿Cobraré más si la inversión dura más tiempo?', 'Una mayor duración no genera por sí misma una remuneración adicional. La participación económica se determina según el resultado y las condiciones contractuales del proyecto.'],
+        ['¿La venta del inmueble significa que recibiré el dinero ese mismo día?', 'No necesariamente. Después de la venta deben cerrarse las cuentas y realizarse la liquidación conforme al contrato. La fecha prevista de venta no equivale a una fecha garantizada de pago.'],
+      ],
+      closing: {
+        h: 'Conoce cómo gestionamos nuestros proyectos inmobiliarios',
+        p: 'Antes de participar en un proyecto de Purple Balcony, puedes explorar las oportunidades y conocer las condiciones de cada operación inmobiliaria.',
+        p2: 'Consulta el horizonte temporal, el funcionamiento de los informes y las cláusulas relativas al cierre del proyecto. Comprender cómo se gestiona una rehabilitación, también cuando surgen dificultades, ayuda a valorar sus posibilidades y sus riesgos.',
+        links: CTA,
+        // Shown only while guide 8 is live in this environment.
+        guideLinks: [{ n: 8, label: 'Conoce cómo empezar a invertir' }],
+      },
+      sourcesTitle: 'Fuentes jurídicas e institucionales',
+      sources: [
+        { label: 'Decreto-Lei 231/81, de 28 de julio, Diário da República de Portugal', detail: 'Artículo 26: obligaciones del asociante, diligencia e información. Artículo 27: causas de extinción de la asociación en participación. Artículo 30: resolución del contrato por justa causa.' },
+        { label: 'Reglamento (UE) 2020/1503', detail: 'Referencia del aviso legal común del clúster.' },
+        { label: 'Purple Balcony', detail: 'Información institucional sobre el modelo inmobiliario y oportunidades de inversión.' },
+      ],
+    },
+  },
 ];
 
 // The folder each language uses for the cluster (only Spanish exists today).

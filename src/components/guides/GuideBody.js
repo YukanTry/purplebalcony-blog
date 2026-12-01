@@ -15,9 +15,11 @@ const linkEvent = (href) => {
 // The approved text of a cluster guide, as plain strings: intro (with an optional process component),
 // H2 sections (optional table, report card, checklist, CTA or steps), visible FAQs, the closing with its
 // links, and the sources (named, never linked: no authority to other sites). The legal note comes from the frame.
-// `toolHref` is the calculator page when it is live in this environment (else no link to it).
-export const GuideBody = ({ locale, shared, t, n, path, toolHref }) => {
+// `toolHref` is the calculator page when it is live in this environment (else no link to it); `guideHref(n)`
+// gives another guide's path only while that guide is live, so no link ever points to an unpublished page.
+export const GuideBody = ({ locale, shared, t, n, path, toolHref, guideHref = () => null }) => {
   const context = guideContext({ n, path });
+  const guideLinks = (t.closing.guideLinks ?? []).map((g) => ({ ...g, href: guideHref(g.n) })).filter((g) => g.href);
   return (
     <ArticleBodyFrame locale={locale} shared={shared}>
       {t.intro.map((p, i) => <p key={p} className={i === 0 ? 'lead' : undefined}>{p}</p>)}
@@ -80,6 +82,13 @@ export const GuideBody = ({ locale, shared, t, n, path, toolHref }) => {
               </TrackedLink>
             </p>
           )}
+          {s.guideCta && guideHref(s.guideCta.n) && (
+            <p className="guia-cta">
+              <TrackedLink className="btn btn-outline" href={guideHref(s.guideCta.n)} event="investment_related_article_click" position="section" context={context}>
+                {s.guideCta.label}
+              </TrackedLink>
+            </p>
+          )}
           {s.steps && <ol className="fases">{s.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
         </section>
       ))}
@@ -98,6 +107,11 @@ export const GuideBody = ({ locale, shared, t, n, path, toolHref }) => {
         {t.closing.links.map((l) => (
           <li key={l.href}>
             <TrackedLink href={l.href} event={linkEvent(l.href)} position="closing" context={context}>{l.label}</TrackedLink>
+          </li>
+        ))}
+        {guideLinks.map((g) => (
+          <li key={g.n}>
+            <TrackedLink href={g.href} event="investment_related_article_click" position="closing" context={context}>{g.label}</TrackedLink>
           </li>
         ))}
       </ul>

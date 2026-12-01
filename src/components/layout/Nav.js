@@ -13,7 +13,10 @@ const SOLID_AFTER_PX = 40;
 // Every page except the blog lives on www: those are absolute links, the blog ones stay inside the subdomain.
 export const Nav = ({ locale, t }) => {
   const path = pagePath(usePathname());
-  const inBlog = path === '/' || path.startsWith('/artigo-') || path.startsWith('/contrato/') || path.startsWith('/herramientas/');
+  // Cluster 1 guides and tools exist only in Spanish for now: other languages go to their blog index, not a 404.
+  const spanishOnly = path.startsWith('/contrato/') || path.startsWith('/herramientas/');
+  const inBlog = path === '/' || path.startsWith('/artigo-') || spanishOnly;
+  const langHref = (l) => localePath(l, spanishOnly && l !== 'es' ? '/' : path);
   const [openDrop, setOpenDrop] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -77,7 +80,7 @@ export const Nav = ({ locale, t }) => {
             </button>
             <div className="drop">
               {LOCALES.map((l) => (
-                <a key={l} href={localePath(l, path)} hrefLang={HTML_LANG[l]} lang={HTML_LANG[l]} aria-current={l === locale ? 'true' : undefined}>
+                <a key={l} href={langHref(l)} hrefLang={HTML_LANG[l]} lang={HTML_LANG[l]} aria-current={l === locale ? 'true' : undefined}>
                   {LOCALE_NAMES[l]}
                 </a>
               ))}
