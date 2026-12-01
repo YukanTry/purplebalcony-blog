@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateIllustrativeLiquidation as calc, convertResult, parseAmount } from './liquidation.js';
+import { calculateIllustrativeLiquidation as calc, convertResult, illustrativeDeclaration, parseAmount } from './liquidation.js';
 
 // Mandatory cases from the Comodín 01 brief (simplified model, not historical or expected results). Cents.
 const CASES = [
@@ -19,6 +19,29 @@ test('mandatory cases match the brief', () => {
     assert.ok(r.ok, `${capital} / ${pct}%`);
     assert.deepEqual([r.gross, r.tax, r.net, r.liquidation], [gross, tax, net, liquidation], `${capital} / ${pct}%`);
   }
+});
+
+// Guide 15: the three fixed examples of the settlement selector and table must give the approved figures. Cents.
+test('guide 15 settlement examples match the brief', async () => {
+  const { GUIDES } = await import('../content/guides.js');
+  const { examples } = GUIDES.find((g) => g.n === 15).es.sections.find((s) => s.settlement).settlement;
+  const expected = { 'example-1000': [2800, 7200, 107200], 'example-5000': [14000, 36000, 536000], 'example-10000': [28000, 72000, 1072000] };
+  assert.deepEqual(examples.map((e) => e.id), Object.keys(expected));
+  for (const e of examples) {
+    const r = calc({ capital: e.contributedCapital, result: e.grossIncome, unit: 'eur' });
+    assert.deepEqual([r.tax, r.net, r.liquidation], expected[e.id], e.id);
+  }
+});
+
+// Guide 16: declared income 500 € / 250 € (art. 40-A), capital never declared, withholding 140 € in both. Cents.
+test('guide 16 declaration scenarios match the brief', async () => {
+  const { GUIDES } = await import('../content/guides.js');
+  const { example, scenarios, form } = GUIDES.find((g) => g.n === 16).es.sections.find((s) => s.declaration).declaration;
+  const got = scenarios.map((s) => illustrativeDeclaration({ ...example, inclusionPct: s.inclusionPct }));
+  assert.deepEqual(got.map((d) => [d.gross, d.declared, d.withheld, d.recovered]), [[50000, 50000, 14000, 500000], [50000, 25000, 14000, 500000]]);
+  assert.equal(scenarios[0].id, 'aggregation-standard');
+  assert.equal(form.incomeCode, 'E10');
+  assert.doesNotMatch(form.payerTaxId, /\d/);
 });
 
 test('euros and percent give the same result', () => {

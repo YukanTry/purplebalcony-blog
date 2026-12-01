@@ -3,6 +3,7 @@ import { DocChecklist } from '@/components/guides/DocChecklist';
 import { RenovationShowcase } from '@/components/guides/RenovationShowcase';
 import { PropertyCycle } from '@/components/guides/PropertyCycle';
 import { SettlementBreakdown } from '@/components/guides/SettlementBreakdown';
+import { TaxDeclarationIllustration } from '@/components/guides/TaxDeclarationIllustration';
 import { InvestmentModelPillars } from '@/components/guides/InvestmentModelPillars';
 import { INVESTMENT_MODEL_PILLARS } from '@/content/pillars';
 import { TrackedLink } from '@/components/guides/TrackedLink';
@@ -99,6 +100,14 @@ export const GuideBody = ({ locale, shared, t, n, path, toolHref, guideHref = ()
           {s.steps && <ol className="fases">{s.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
           {s.cycle && <PropertyCycle data={s.cycle} context={context} />}
           {s.settlement && <SettlementBreakdown data={s.settlement} context={context} />}
+          {s.numbered && (
+            <section className="pasos" aria-label={s.numbered.title}>
+              <p className="pasos-titulo">{s.numbered.title}</p>
+              <ol>{s.numbered.steps.map(([h, text]) => <li key={h}><strong>{h}</strong><span>{text}</span></li>)}</ol>
+              <p className="pasos-aviso">{s.numbered.note}</p>
+            </section>
+          )}
+          {s.declaration && <TaxDeclarationIllustration data={s.declaration} context={context} />}
           {s.pillars && (
             <InvestmentModelPillars
               content={INVESTMENT_MODEL_PILLARS[locale]}

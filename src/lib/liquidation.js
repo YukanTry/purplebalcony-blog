@@ -51,6 +51,15 @@ export const calculateIllustrativeLiquidation = ({ capital, result, unit = 'perc
   };
 };
 
+// Guide 16: what goes into Annex E (table 4B) for an illustrative settlement when the investor opts for englobamento.
+// The declared income is the gross income times the inclusion rate of the scenario (100 %, or 50 % under art. 40-A
+// only if all its conditions are met); the capital is never income and the withholding actually made is never reduced.
+// No final tax or refund is computed. Amounts in cents.
+export const illustrativeDeclaration = ({ capital, grossIncome, inclusionPct }) => {
+  const r = calculateIllustrativeLiquidation({ capital, result: grossIncome, unit: 'eur' });
+  return { ...r, declared: Math.round((Math.max(r.gross, 0) * inclusionPct) / 100), withheld: r.tax };
+};
+
 // Unit switch keeping the same economic result: euros ⇄ percent of capital.
 export const convertResult = ({ capital, result, from, to }) => {
   if (from === to || !isNumber(capital) || capital <= 0 || !isNumber(result)) return result;

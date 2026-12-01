@@ -209,5 +209,31 @@
 .desglose-total small{font-size:14px;color:var(--muted)}
 .desglose-aviso{margin-top:12px;font-size:14px;color:var(--muted)}
 .desglose .btn{margin-top:14px}
+.desglose-selector{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.desglose-selector span{font-size:14px;color:var(--muted);margin-right:4px}
+.desglose-selector button{font:600 15px var(--sans);padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.desglose-selector button[aria-pressed="true"]{background:var(--purple);border-color:var(--purple);color:#fff}
+.desglose-selector button:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.desglose-filas{margin:14px 0 0;display:grid;gap:6px}
+.desglose-filas div{display:flex;justify-content:space-between;gap:12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.desglose-filas dt{color:var(--muted)}
+.desglose-filas dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.desglose-comparativa{margin-top:22px}
+.decl-bloque{margin-top:16px}
+.decl-sub{font:700 16px var(--sans);color:var(--ink)}
+.decl-flecha{margin:10px 0 0;text-align:center;font-size:26px;line-height:1;color:var(--purple)}
+.decl-form{margin-top:12px;padding:16px;border-radius:var(--r-md);border:1px dashed var(--purple);background:var(--purple-pale)}
+.decl-form header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.decl-form header span{display:grid}
+.decl-form header strong{font:700 17px var(--sans);color:var(--ink)}
+.decl-form header small{font-size:14px;color:var(--muted)}
+.decl-codigo{font:800 22px/1 var(--sans);color:#fff;background:var(--purple);border-radius:var(--r-md);padding:8px 12px}
+.decl-form dl{margin:12px 0 0;display:grid;gap:8px}
+.decl-form dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.decl-form dt{font-weight:600;color:var(--ink);display:grid}
+.decl-form dt small{font-weight:400;font-size:13.5px;color:var(--muted)}
+.decl-form dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.decl-nota{margin-top:12px;font-size:15px}
+.decl-oficial{margin-top:12px;font-size:14px;color:var(--ink)}
 .fontes-nota{font-size:15px;color:var(--muted)}
 @media (max-width:560px){.desglose-top{grid-template-columns:1fr}.desglose .btn{width:100%}}
