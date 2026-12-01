@@ -27,6 +27,8 @@
 ## Current status
 - Cluster 1 on `seo-programatico-01`: guides in `src/content/guides.js` (Spanish, verbatim from `estrategy-editorial.md`),
   route `/es/contrato/[guide]`. `legal: 'pending'` = noindex, out of sitemap, 404 in production (visible in previews).
+  Commercial articles: `src/content/commercial.js` at `/es/inversion-inmobiliaria/[article]` (same gate, shared
+  `ClusterArticle`). IRS 2026 table: `src/content/irs.js`.
 - External sources are named, never linked; links only to blog/www/app purplebalcony.com.
 - Our scope: content (articles, programmatic SEO pages) + the SEO Programático tag (`blog.purplebalcony.com`, in TrackingHead).
 - Client's scope: Vercel (deploy, env vars), GSC and GA4 properties, CNAME, and the 301s from www.
