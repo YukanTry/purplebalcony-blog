@@ -25,8 +25,8 @@ const linkEvent = (href) => {
 // links, and the sources (named, never linked: no authority to other sites). The legal note comes from the frame.
 // `toolHref` is the calculator page when it is live in this environment (else no link to it); `guideHref(n)`
 // gives another guide's path only while that guide is live, so no link ever points to an unpublished page.
-export const GuideBody = ({ locale, shared, t, n, path, toolHref, guideHref = () => null }) => {
-  const context = guideContext({ n, path });
+export const GuideBody = ({ locale, shared, t, n, path, cluster, toolHref, guideHref = () => null }) => {
+  const context = guideContext({ n, path, cluster });
   const guideLinks = (t.closing.guideLinks ?? []).map((g) => ({ ...g, href: guideHref(g.n) })).filter((g) => g.href);
   return (
     <ArticleBodyFrame locale={locale} shared={shared}>
@@ -122,12 +122,16 @@ export const GuideBody = ({ locale, shared, t, n, path, toolHref, guideHref = ()
         </section>
       ))}
 
-      <h2>Preguntas frecuentes</h2>
-      <dl className="faq">
-        {t.faqs.map(([q, a]) => (
-          <div key={q}><dt>{q}</dt><dd>{a}</dd></div>
-        ))}
-      </dl>
+      {t.faqs.length > 0 && (
+        <>
+          <h2>Preguntas frecuentes</h2>
+          <dl className="faq">
+            {t.faqs.map(([q, a]) => (
+              <div key={q}><dt>{q}</dt><dd>{a}</dd></div>
+            ))}
+          </dl>
+        </>
+      )}
 
       <h2 id="fim">{t.closing.h}</h2>
       <p>{t.closing.p}</p>
@@ -149,14 +153,19 @@ export const GuideBody = ({ locale, shared, t, n, path, toolHref, guideHref = ()
           </li>
         )}
       </ul>
+      {t.closing.note && <p className="fontes-nota">{t.closing.note}</p>}
 
-      <h2>{t.sourcesTitle}</h2>
-      {t.sourcesNote && <p className="fontes-nota">{t.sourcesNote}</p>}
-      <ul className="fontes">
-        {t.sources.map((s) => (
-          <li key={s.label + (s.detail ?? '')}>{s.label}{s.detail && <span>. {s.detail}</span>}</li>
-        ))}
-      </ul>
+      {t.sources.length > 0 && (
+        <>
+          <h2>{t.sourcesTitle}</h2>
+          {t.sourcesNote && <p className="fontes-nota">{t.sourcesNote}</p>}
+          <ul className="fontes">
+            {t.sources.map((s) => (
+              <li key={s.label + (s.detail ?? '')}>{s.label}{s.detail && <span>. {s.detail}</span>}</li>
+            ))}
+          </ul>
+        </>
+      )}
     </ArticleBodyFrame>
   );
 };

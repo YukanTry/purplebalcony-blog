@@ -14,7 +14,7 @@ const SOLID_AFTER_PX = 40;
 export const Nav = ({ locale, t }) => {
   const path = pagePath(usePathname());
   // Cluster 1 guides and tools exist only in Spanish for now: other languages go to their blog index, not a 404.
-  const spanishOnly = path.startsWith('/contrato/') || path.startsWith('/herramientas/');
+  const spanishOnly = ['/contrato/', '/herramientas/', '/inversion-inmobiliaria/'].some((p) => path.startsWith(p));
   const inBlog = path === '/' || path.startsWith('/artigo-') || spanishOnly;
   const langHref = (l) => localePath(l, spanishOnly && l !== 'es' ? '/' : path);
   const [openDrop, setOpenDrop] = useState(null);

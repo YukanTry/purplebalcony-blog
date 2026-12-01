@@ -21,7 +21,7 @@ export const RenovationShowcase = ({ data, context }) => {
       </div>
       <p className="transformacao-aviso">{data.disclaimer}</p>
       <div className="transformacao-cta">
-        <p><strong>{data.ctaTitle}</strong> {data.ctaText}</p>
+        {data.ctaTitle && <p><strong>{data.ctaTitle}</strong> {data.ctaText}</p>}
         <a
           className="btn btn-gold"
           href={data.cta.href}

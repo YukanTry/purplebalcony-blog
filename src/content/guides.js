@@ -1436,6 +1436,7 @@ export const GUIDES = [
         // Shown only while each guide / the calculator is live in this environment (guide 19 does not exist yet).
         guideLinks: [
           { n: 14, label: 'Conoce cómo tributan los rendimientos de tu inversión' },
+          { n: 18, label: 'Cómo se determina el resultado de un proyecto' },
           { n: 19, label: 'La documentación de tus rendimientos y retenciones' },
         ],
         toolLink: 'Explora un ejemplo de liquidación inmobiliaria',
@@ -1445,6 +1446,111 @@ export const GUIDES = [
       sources: [
         { label: 'Código del IRS portugués, Portal das Finanças', detail: 'Artículo 22.5: alcance del englobamento. Artículo 40-A, apartados 1 a 3: inclusión del 50 % del rendimiento elegible. Artículo 68: tipos generales progresivos del ejercicio 2026, con la modificación del Decreto-Lei 212/2026, de 4 de noviembre. Artículo 68-A: tipos adicionales de solidaridad. Artículo 71: tasa liberatoria del 28 % (71.1.a), opción por el englobamento (71.9) y retención como pago a cuenta (71.10). Artículo 119: documentación de rendimientos y retenciones.' },
         { label: 'Modelo 3 del IRS, Anexo E, Portal das Finanças', detail: 'Declaración de los rendimientos cuando se opta por el englobamento.' },
+        { label: 'Purple Balcony', detail: 'Información institucional, oportunidades de inversión, aplicación y blog.' },
+      ],
+    },
+  },
+  {
+    // Reformulated by the team (commercial focus, replaces rejected Tontin event 88956; no new event yet).
+    // The planned /perdidas-en-la-declaracion was never published, so the new slug needs no redirect.
+    n: 18,
+    slug: 'resultado-economico-inversion-inmobiliaria',
+    event: null,
+    legal: 'pending',
+    published: '2026-12-01',
+    modified: '2026-12-01',
+    es: {
+      title: 'Del precio de compra al valor de venta',
+      description: 'Descubre cómo se determina el resultado de una inversión inmobiliaria en Portugal, cómo se compensan las pérdidas y qué tratamiento tienen en el IRS.',
+      h1: 'Del precio de compra al valor de venta',
+      intro: [
+        'Detrás de cada vivienda rehabilitada existe una operación inmobiliaria que comienza con la adquisición de una propiedad y culmina con su comercialización.',
+        'La diferencia entre el precio de compra, los costes de transformación y el importe final de venta permite determinar el resultado económico de la operación.',
+        'En Purple Balcony desarrollamos este modelo inmobiliario y ofrecemos a los inversores la posibilidad de participar en sus resultados mediante un contrato de asociación en participación.',
+      ],
+      sections: [
+        {
+          h: 'Cómo se construye el margen inmobiliario',
+          p: [
+            'Una operación inmobiliaria combina diferentes elementos económicos.',
+            'El precio de adquisición representa el punto de partida. A él se incorporan los gastos relacionados con la rehabilitación, la gestión y la comercialización del inmueble.',
+            'Cuando la propiedad se vende, las cuentas de la operación permiten determinar el resultado obtenido y calcular la participación que corresponde a cada asociado según las condiciones del contrato.',
+            'El atractivo del modelo reside en participar en una actividad que busca generar valor mediante la transformación de propiedades.',
+          ],
+          guideCta: { n: 'C02', label: 'La rehabilitación como actividad económica' },
+          // Schematic only: no amounts. Stage photos wait for Pedro's real, authorised material.
+          cycle: {
+            title: 'El ciclo de una inversión inmobiliaria',
+            stages: [
+              ['Adquisición', 'Una propiedad con posibilidades de transformación.'],
+              ['Rehabilitación', 'El desarrollo del proyecto inmobiliario.'],
+              ['Comercialización', 'Una vivienda preparada para llegar al mercado.'],
+              ['Resultado de la operación', 'Participación del asociado según las cuentas y condiciones contractuales.', [
+                'Precio de venta',
+                '− Precio de adquisición',
+                '− Costes de rehabilitación',
+                '− Gastos de gestión, comercialización y demás costes aplicables',
+                '= Resultado económico de la operación, según las cuentas y condiciones contractuales',
+              ]],
+            ],
+            cta: { href: 'https://www.purplebalcony.com/investors', label: 'Forma parte de nuestros proyectos' },
+            notice: 'El resultado depende de cada operación y no está garantizado.',
+          },
+        },
+        {
+          h: 'Del proyecto inmobiliario a tu participación económica',
+          p: [
+            'Como promotora, Purple Balcony gestiona la adquisición, la rehabilitación y la venta de los inmuebles, participando también con capital propio.',
+            'El asociado participa económicamente en el resultado de la operación conforme al contrato.',
+            'Cuando una asociación comprende varios ejercicios, el artículo 25.7 del Decreto-Lei 231/81 contempla compensar las pérdidas de ejercicios anteriores con los beneficios posteriores correspondientes al mismo contrato, dentro de los límites legales aplicables.',
+            'De esta forma, la participación económica se determina considerando el resultado contractual de la actividad.',
+            'Esta compensación no equivale automáticamente a una deducción fiscal.',
+          ],
+          guideCta: { n: 9, label: 'Conoce cómo se liquida un proyecto inmobiliario' },
+        },
+        {
+          h: 'El tratamiento fiscal del resultado inmobiliario',
+          p: [
+            'Para las personas físicas residentes fiscales en Portugal continental que participan fuera de una actividad empresarial o profesional, los rendimientos del asociado se clasifican en la categoría E del IRS.',
+            'Cuando existe un rendimiento positivo sujeto al régimen general de retención, se aplica el tratamiento fiscal explicado en nuestras guías anteriores.',
+            'La restitución pura del capital no constituye por sí misma un rendimiento.',
+            'Si la operación finaliza sin generar ganancias, no existe un rendimiento positivo sobre el que practicar esa retención.',
+            'Cuando se recupera menos capital del aportado, la diferencia representa una pérdida económica. El artículo 55 del Código del IRS no establece un mecanismo específico de compensación futura para esta pérdida de capital, por lo que su tratamiento debe comprobarse con un profesional fiscal.',
+          ],
+          guideCta: { n: 14, label: 'Descubre cómo tributan los rendimientos de tu inversión' },
+        },
+      ],
+      faqs: [
+        ['¿Cómo se determina el resultado de una inversión inmobiliaria?', 'A partir de las cuentas de la operación y las condiciones económicas establecidas en el contrato de asociación en participación.'],
+        ['¿Purple Balcony también participa económicamente en los proyectos?', 'Sí. Aportamos capital propio a los proyectos inmobiliarios que desarrollamos.'],
+        ['¿La devolución del capital tributa en el IRS?', 'La mera restitución de la aportación original no constituye un rendimiento sujeto a tributación.'],
+        ['¿Qué ocurre fiscalmente si no se obtiene una ganancia?', 'Si no existe un rendimiento positivo sujeto al IRS, no se practica una retención sobre ese rendimiento.'],
+        ['¿Puedo compensar una pérdida con otras inversiones?', 'La compensación contractual entre ejercicios del mismo contrato no implica que puedan deducirse automáticamente pérdidas de capital de otros rendimientos en el IRS.'],
+        ['¿Cuál es el alcance de mi participación económica?', 'Como regla general, el artículo 25.4 del Decreto-Lei 231/81 limita la participación en las pérdidas a la aportación. La legislación contempla excepciones contractuales, por lo que deben revisarse las condiciones concretas. El capital puede perderse parcial o totalmente.'],
+      ],
+      closing: {
+        h: 'Participa en la transformación del mercado inmobiliario',
+        p: 'Descubre los inmuebles que desarrollamos en Purple Balcony, sus características y las condiciones económicas de cada oportunidad.',
+        p2: 'Una forma de participar en una actividad inmobiliaria centrada en la adquisición, rehabilitación y venta de propiedades en Portugal.',
+        links: [
+          { href: 'https://www.purplebalcony.com/investors', label: 'Descubrir las oportunidades de inversión' },
+          { href: 'https://www.purplebalcony.com/', label: 'Conocer nuestro modelo inmobiliario' },
+          { href: 'https://blog.purplebalcony.com/', label: 'Explorar las guías de inversión' },
+        ],
+        // Shown only while each page is live in this environment (guide 19 does not exist yet).
+        guideLinks: [
+          { n: 'C01', label: 'Cómo identificamos oportunidades inmobiliarias' },
+          { n: 3, label: 'Las condiciones del contrato' },
+          { n: 11, label: 'El alcance de tu aportación' },
+          { n: 13, label: 'Cómo gestionamos cada proyecto inmobiliario' },
+          { n: 17, label: 'Retención definitiva o englobamento' },
+          { n: 19, label: 'La documentación fiscal de tu inversión' },
+        ],
+      },
+      sourcesTitle: 'Fuentes jurídicas y fiscales',
+      sources: [
+        { label: 'Decreto-Lei 231/81, de 28 de julio, Diário da República', detail: 'Artículo 23.2: constancia escrita de la responsabilidad ilimitada. Artículo 25.1: participación contractual en los resultados. Artículo 25.4: límite general de participación en las pérdidas. Artículo 25.7: pérdidas de ejercicios anteriores del mismo contrato. Artículo 31: rendición de cuentas.' },
+        { label: 'Código del IRS portugués, Portal das Finanças', detail: 'Artículo 5.2.l: rendimientos de la asociación en participación. Artículo 55: resultados fiscales negativos. Artículo 71: retención aplicable a los rendimientos sujetos a tributación.' },
         { label: 'Purple Balcony', detail: 'Información institucional, oportunidades de inversión, aplicación y blog.' },
       ],
     },

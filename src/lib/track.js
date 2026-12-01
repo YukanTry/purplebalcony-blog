@@ -9,9 +9,9 @@ export const track = (event, props = {}) => {
 };
 
 // Shared properties of every guide event.
-export const guideContext = ({ n, path }) => ({
+export const guideContext = ({ n, path, cluster = 'contrato' }) => ({
   source_page: path,
   guide_number: n,
-  content_cluster: 'contrato',
+  content_cluster: cluster,
   content_locale: 'es',
 });

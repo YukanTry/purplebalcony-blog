@@ -1,6 +1,7 @@
 import { LOCALES } from '@/i18n/config';
 import { ARTICLES } from '@/content/articles';
 import { GUIDES, guidePath, isGuideApproved } from '@/content/guides';
+import { COMMERCIAL_ARTICLES, commercialPath } from '@/content/commercial';
 import { LIQUIDATION_TOOL, toolPath } from '@/content/tools';
 import { absoluteUrl, languageAlternates } from '@/lib/seo';
 
@@ -17,6 +18,7 @@ const spanishEntry = (path, modified) => {
 };
 const guideEntries = () => [
   ...GUIDES.filter(isGuideApproved).map((g) => spanishEntry(guidePath(g), g.modified)),
+  ...COMMERCIAL_ARTICLES.filter(isGuideApproved).map((a) => spanishEntry(commercialPath(a), a.modified)),
   ...(isGuideApproved(LIQUIDATION_TOOL) ? [spanishEntry(toolPath(LIQUIDATION_TOOL), LIQUIDATION_TOOL.modified)] : []),
 ];
 
